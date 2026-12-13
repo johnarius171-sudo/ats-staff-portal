@@ -309,33 +309,64 @@
             </div>
           </div>
         </div>
-        <!-- Time In / Time Out Banner (No manual video count dropdown; auto-tracked from Studio/Tickets!) -->
-        <div class="ats-glass rounded-2xl p-4 sm:p-6 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+        <!-- Owner Attendance Monitor Banner (Owner is Free For Use - No Time In/Out or Daily Limit) -->
+        <div id="ownerAttendanceBanner" class="hidden ats-glass rounded-2xl p-4 sm:p-6 flex flex-col lg:flex-row lg:items-center justify-between gap-4 border border-amber-400/30">
           <div>
-            <div class="inline-flex items-center gap-2 px-2.5 py-1 rounded-full bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 text-xs font-semibold mb-2">
-              <i data-lucide="activity" class="w-3.5 h-3.5"></i>
-              Auto-Tracked Daily Target: <span id="bannerDailyLimit">10</span> Videos / Day
+            <div class="inline-flex items-center gap-2 px-2.5 py-1 rounded-full bg-amber-500/15 border border-amber-400/35 text-amber-300 text-xs font-semibold mb-2">
+              <i data-lucide="crown" class="w-3.5 h-3.5"></i>
+              Owner Account • Free For Use (No Daily Limit)
             </div>
-            <h2 class="text-xl sm:text-2xl font-bold text-white">Attendance (Time In / Time Out)</h2>
-            <p id="attendanceStatusDesc" class="text-sm text-emerald-200/80 mt-1">
-              Click Time In to start your shift. Completed videos are counted automatically as you finish them under your Ticket.
+            <h2 class="text-xl sm:text-2xl font-bold text-white">Team Attendance &amp; Daily Output Monitor</h2>
+            <p class="text-sm text-emerald-200/80 mt-1">
+              Owner account does not require Time In / Time Out or video limits. Review your translators' shifts, daily video counts, and leave requests below.
             </p>
           </div>
-
-          <div class="flex flex-wrap items-center gap-3">
-            <button type="button" id="quickCheckInBtn" class="px-5 py-3 rounded-xl bg-gradient-to-r from-emerald-400 to-emerald-600 hover:from-emerald-300 hover:to-emerald-500 text-emerald-950 font-bold text-sm shadow-lg shadow-emerald-500/25 transition flex items-center gap-2">
-              <i data-lucide="log-in" class="w-4 h-4"></i>
-              Time In (စဝင်မည်)
-            </button>
-            <button type="button" id="quickCheckOutBtn" class="px-5 py-3 rounded-xl bg-amber-500/20 hover:bg-amber-500/30 border border-amber-400/40 text-amber-200 font-bold text-sm transition flex items-center gap-2 disabled:opacity-40 disabled:cursor-not-allowed">
-              <i data-lucide="log-out" class="w-4 h-4"></i>
-              Time Out (အလုပ်သိမ်းမည်)
-            </button>
+          <div class="grid grid-cols-3 gap-2.5 sm:gap-3 shrink-0">
+            <div class="ats-card rounded-xl px-3.5 py-2.5 text-center">
+              <div class="text-[11px] text-emerald-300/75">Active Today</div>
+              <div id="ownerActiveTodayCount" class="text-lg font-bold text-cyan-300 mt-0.5">0</div>
+            </div>
+            <div class="ats-card rounded-xl px-3.5 py-2.5 text-center">
+              <div class="text-[11px] text-emerald-300/75">Timed Out</div>
+              <div id="ownerCheckedOutTodayCount" class="text-lg font-bold text-emerald-300 mt-0.5">0</div>
+            </div>
+            <div class="ats-card rounded-xl px-3.5 py-2.5 text-center">
+              <div class="text-[11px] text-emerald-300/75">Pending Leaves</div>
+              <div id="ownerPendingLeavesCount" class="text-lg font-bold text-amber-300 mt-0.5">0</div>
+            </div>
           </div>
         </div>
 
-        <!-- KPI Summary Cards -->
-        <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+        <!-- Translator Time In / Time Out Banner (Hidden for Owner; 1 shift record per day across sessions) -->
+        <div id="translatorAttendanceBanner" class="ats-glass rounded-2xl p-4 sm:p-6 space-y-4">
+          <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+            <div>
+              <div class="inline-flex items-center gap-2 px-2.5 py-1 rounded-full bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 text-xs font-semibold mb-2">
+                <i data-lucide="activity" class="w-3.5 h-3.5"></i>
+                Auto-Tracked Daily Target: <span id="bannerDailyLimit">10</span> Videos / Day
+              </div>
+              <h2 class="text-xl sm:text-2xl font-bold text-white">Attendance (Time In / Time Out)</h2>
+              <p id="attendanceStatusDesc" class="text-sm text-emerald-200/80 mt-1">
+                တစ်နေ့လျှင် Time In တစ်ကြိမ်သာ နှိပ်ရန်လိုအပ်ပါသည်။ App ပိတ်ပြီး ပြန်ဖွင့်တိုင်း ထပ်နှိပ်ရန်မလိုဘဲ အားလုံးပြီးမှ Time Out နှိပ်နိုင်ပါသည်။
+              </p>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-3">
+              <button type="button" id="quickCheckInBtn" class="px-5 py-3 rounded-xl bg-gradient-to-r from-emerald-400 to-emerald-600 hover:from-emerald-300 hover:to-emerald-500 text-emerald-950 font-bold text-sm shadow-lg shadow-emerald-500/25 transition flex items-center gap-2 disabled:opacity-40 disabled:cursor-not-allowed">
+                <i data-lucide="log-in" class="w-4 h-4"></i>
+                Time In (စဝင်မည်)
+              </button>
+              <button type="button" id="quickCheckOutBtn" class="px-5 py-3 rounded-xl bg-amber-500/20 hover:bg-amber-500/30 border border-amber-400/40 text-amber-200 font-bold text-sm transition flex items-center gap-2 disabled:opacity-40 disabled:cursor-not-allowed">
+                <i data-lucide="log-out" class="w-4 h-4"></i>
+                Time Out (အလုပ်သိမ်းမည်)
+              </button>
+            </div>
+          </div>
+          <div id="timeOutResultBanner" class="hidden rounded-xl px-4 py-3 text-sm font-semibold border"></div>
+        </div>
+
+        <!-- KPI Summary Cards (Translator Only) -->
+        <div id="translatorKpiGrid" class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
           <div class="ats-card rounded-xl p-4">
             <div class="text-xs text-emerald-300/75 font-medium">Today's Shift</div>
             <div id="kpiTodayStatus" class="text-lg font-bold text-white mt-1">Not Clocked In</div>
@@ -383,6 +414,10 @@
               <button type="button" id="exportAttendanceCsvBtn" class="px-3 py-1.5 rounded-lg bg-emerald-900/60 hover:bg-emerald-800/70 border border-emerald-500/30 text-xs font-semibold text-emerald-200 flex items-center gap-1.5 transition">
                 <i data-lucide="download" class="w-3.5 h-3.5"></i>
                 Export CSV
+              </button>
+              <button type="button" id="clearAllAttendanceBtn" class="hidden px-3 py-1.5 rounded-lg bg-rose-950/60 hover:bg-rose-900/70 border border-rose-500/40 text-xs font-semibold text-rose-300 flex items-center gap-1.5 transition">
+                <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+                <span>Clear All (အကုန်ဖျက်မည်)</span>
               </button>
             </div>
           </div>
@@ -507,8 +542,18 @@
               <input id="ticketTitle" type="text" required placeholder="e.g. Hidden Billionaire" class="w-full px-3 py-2 rounded-xl bg-[#031913] border border-emerald-500/30 text-white" />
             </div>
             <div>
-              <label class="block font-semibold text-emerald-300 mb-1">Total Episodes (e.g. 77 or 80)</label>
-              <input id="ticketTotalEps" type="number" min="1" max="500" value="77" required class="w-full px-3 py-2 rounded-xl bg-[#031913] border border-emerald-500/30 text-white" />
+              <label class="block font-semibold text-emerald-300 mb-1">Episode Range (အပိုင်းအစ – အဆုံး)</label>
+              <div class="grid grid-cols-2 gap-2">
+                <div class="relative">
+                  <span class="absolute left-2.5 top-1/2 -translate-y-1/2 text-[10px] text-emerald-400/80">Start</span>
+                  <input id="ticketStartEp" type="number" min="1" max="999" value="1" required class="w-full pl-11 pr-2 py-2 rounded-xl bg-[#031913] border border-emerald-500/30 text-white" />
+                </div>
+                <div class="relative">
+                  <span class="absolute left-2.5 top-1/2 -translate-y-1/2 text-[10px] text-emerald-400/80">End</span>
+                  <input id="ticketEndEp" type="number" min="1" max="999" value="77" required class="w-full pl-9 pr-2 py-2 rounded-xl bg-[#031913] border border-emerald-500/30 text-white" />
+                </div>
+              </div>
+              <div id="ticketRangeSummary" class="text-[11px] text-emerald-300/80 mt-1">Total: 77 episodes (Ep 1 - 77)</div>
             </div>
             <div>
               <label class="block font-semibold text-emerald-300 mb-1">TikTok / Source Download Link</label>
@@ -536,7 +581,13 @@
               <i data-lucide="history" class="w-4 h-4 text-emerald-400"></i>
               Completed Video History (Auto-Recorded)
             </h3>
-            <span class="text-xs text-emerald-300/75" id="historyCountBadge">0 exports</span>
+            <div class="flex items-center gap-2">
+              <span class="text-xs text-emerald-300/75" id="historyCountBadge">0 exports</span>
+              <button type="button" id="clearAllWorkHistoryBtn" class="hidden px-3 py-1.5 rounded-lg bg-rose-950/60 hover:bg-rose-900/70 border border-rose-500/40 text-xs font-semibold text-rose-300 flex items-center gap-1.5 transition">
+                <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+                <span>Clear All (အကုန်ဖျက်မည်)</span>
+              </button>
+            </div>
           </div>
           <div class="overflow-x-auto">
             <table class="w-full text-left border-collapse text-xs">
@@ -547,6 +598,7 @@
                   <th class="py-2 px-3">Ticket / Drama</th>
                   <th class="py-2 px-3">Episode / File</th>
                   <th class="py-2 px-3">Saved To</th>
+                  <th id="workHistoryActionTh" class="hidden py-2 px-3 text-right">Action</th>
                 </tr>
               </thead>
               <tbody id="workHistoryBody" class="divide-y divide-emerald-500/10"></tbody>
@@ -1439,7 +1491,7 @@
                 username: 'owner',
                 displayName: 'Owner (John Arius)',
                 isOwner: true,
-                dailyLimit: 10,
+                dailyLimit: null,
                 permits: { studio: true, export: true, leave: true }
               };
             } else {
@@ -1481,7 +1533,7 @@
               username: 'owner',
               displayName: 'Owner (John Arius)',
               isOwner: true,
-              dailyLimit: 10,
+              dailyLimit: null,
               permits: { studio: true, export: true, leave: true }
             };
           } else {
@@ -1508,7 +1560,7 @@
 
         loginError.classList.add('hidden');
         document.getElementById('currentUserName').textContent = currentUser.displayName;
-        document.getElementById('currentUserRole').textContent = currentUser.isOwner ? 'Owner (Full Access)' : `Translator • ${currentUser.dailyLimit}/day`;
+        document.getElementById('currentUserRole').textContent = currentUser.isOwner ? 'Owner • Free Use (Unlimited)' : `Translator • ${currentUser.dailyLimit}/day`;
         document.getElementById('leaveTranslatorInput').value = currentUser.displayName;
         document.getElementById('leaveStartDate').value = getTodayISO();
         document.getElementById('leaveEndDate').value = getTodayISO();
@@ -1811,13 +1863,13 @@
       // ==================== TAB 1: AUTO-COUNTED ATTENDANCE & LEAVE ====================
       function getMyDailyLimit() {
         if (!currentUser) return 10;
-        if (currentUser.isOwner) return 10;
+        if (currentUser.isOwner) return null; // Owner is Free For Use (no daily limit)
         const adm = adminAccounts.find((a) => a.username === currentUser.username);
-        return adm ? Number(adm.dailyLimit || 10) : currentUser.dailyLimit;
+        return adm ? Number(adm.dailyLimit || 10) : Number(currentUser.dailyLimit || 10);
       }
 
       function autoIncrementAttendanceToday() {
-        if (!currentUser) return;
+        if (!currentUser || currentUser.isOwner) return; // Owner has no daily limit or attendance record
         const today = getTodayISO();
         const limit = getMyDailyLimit();
         let rec = attendanceRecords.find((r) => r.username === currentUser.username && r.date === today);
@@ -1837,15 +1889,33 @@
         }
         rec.videosDone = Number(rec.videosDone || 0) + 1;
         rec.dailyLimit = limit;
+        if (rec.outTime) {
+          rec.status = rec.videosDone >= limit ? 'Completed (ပြီးသွားပါပြီ)' : 'Incomplete (မပြည့်သေးပါ)';
+        }
         saveStorage(STORAGE_ATT_KEY, attendanceRecords);
         renderAttendance();
+      }
+
+      function showTimeOutResultBanner(done, limit) {
+        const banner = document.getElementById('timeOutResultBanner');
+        if (!banner) return;
+        const shortfall = Math.max(0, limit - done);
+        banner.classList.remove('hidden', 'bg-emerald-500/15', 'border-emerald-400/40', 'text-emerald-200', 'bg-amber-500/15', 'border-amber-400/40', 'text-amber-200');
+        if (shortfall > 0) {
+          banner.classList.add('bg-amber-500/15', 'border-amber-400/40', 'text-amber-200');
+          banner.textContent = `⚠️ Limit မပြည့်သေးပါ — ယနေ့ ${done} / ${limit} ပုဒ်သာ ပြီးသေးပါသည် (${shortfall} ပုဒ် လိုအပ်ပါသေးသည်)။`;
+        } else {
+          banner.classList.add('bg-emerald-500/15', 'border-emerald-400/40', 'text-emerald-200');
+          banner.textContent = `✅ ပြီးသွားပါပြီ — ယနေ့သတ်မှတ်ထားသော Limit (${done} / ${limit} ပုဒ်) ပြည့်သွားပါပြီ။`;
+        }
       }
 
       function renderAttendance() {
         const filterVal = document.getElementById('filterTranslator').value;
         const tbody = document.getElementById('attendanceTableBody');
+        const isOwner = Boolean(currentUser && currentUser.isOwner);
         let list = attendanceRecords;
-        if (currentUser && !currentUser.isOwner) {
+        if (currentUser && !isOwner) {
           list = list.filter((r) => r.username === currentUser.username);
         } else if (filterVal !== 'ALL') {
           list = list.filter((r) => r.username === filterVal);
@@ -1860,6 +1930,12 @@
             const limit = Number(rec.dailyLimit || 10);
             const shortfall = Math.max(0, limit - done);
             const met = shortfall === 0;
+            const statusText = rec.status || 'Active';
+            const statusCls = (statusText.startsWith('Completed') || statusText === 'Checked Out')
+              ? 'bg-emerald-500/20 text-emerald-300'
+              : statusText.startsWith('Incomplete')
+                ? 'bg-amber-500/20 text-amber-300'
+                : 'bg-cyan-500/20 text-cyan-300';
             const tr = document.createElement('tr');
             tr.className = 'hover:bg-emerald-900/25';
             tr.innerHTML = `
@@ -1878,18 +1954,50 @@
                 ${shortfall > 0 ? `-${shortfall} missing` : 'Target Met'}
               </td>
               <td class="py-2.5 px-3">
-                <span class="px-2 py-0.5 rounded-full text-[11px] font-semibold ${rec.status === 'Checked Out' ? 'bg-emerald-500/20 text-emerald-300' : 'bg-cyan-500/20 text-cyan-300'}">${escapeHtml(rec.status)}</span>
+                <span class="px-2 py-0.5 rounded-full text-[11px] font-semibold ${statusCls}">${escapeHtml(statusText)}</span>
               </td>
               <td class="py-2.5 px-3 text-right">
-                ${currentUser?.isOwner ? `<button type="button" data-del-att="${rec.id}" class="text-rose-400 hover:text-rose-300 text-xs font-semibold">Delete</button>` : '—'}
+                ${isOwner ? `<button type="button" data-del-att="${rec.id}" title="Delete record" class="inline-flex items-center justify-center p-1.5 rounded-lg bg-rose-950/50 hover:bg-rose-900/70 border border-rose-500/30 text-rose-300 transition"><i data-lucide="trash-2" class="w-3.5 h-3.5"></i></button>` : '—'}
               </td>
             `;
             tbody.appendChild(tr);
           });
         }
 
+        const clearAttBtn = document.getElementById('clearAllAttendanceBtn');
+        if (clearAttBtn) {
+          clearAttBtn.classList.toggle('hidden', !isOwner || attendanceRecords.length === 0);
+        }
+        if (window.lucide) lucide.createIcons();
+
         const today = getTodayISO();
-        const myLimit = getMyDailyLimit();
+        const ownerBanner = document.getElementById('ownerAttendanceBanner');
+        const transBanner = document.getElementById('translatorAttendanceBanner');
+        const transKpiGrid = document.getElementById('translatorKpiGrid');
+
+        if (isOwner) {
+          ownerBanner?.classList.remove('hidden');
+          transBanner?.classList.add('hidden');
+          transKpiGrid?.classList.add('hidden');
+
+          const todayRecs = attendanceRecords.filter((r) => r.date === today);
+          const activeToday = todayRecs.filter((r) => !r.outTime).length;
+          const outToday = todayRecs.filter((r) => Boolean(r.outTime)).length;
+          const pendingLeaves = leaveRecords.filter((l) => l.status === 'Pending').length;
+          const elActive = document.getElementById('ownerActiveTodayCount');
+          const elOut = document.getElementById('ownerCheckedOutTodayCount');
+          const elPending = document.getElementById('ownerPendingLeavesCount');
+          if (elActive) elActive.textContent = String(activeToday);
+          if (elOut) elOut.textContent = String(outToday);
+          if (elPending) elPending.textContent = String(pendingLeaves);
+          return;
+        }
+
+        ownerBanner?.classList.add('hidden');
+        transBanner?.classList.remove('hidden');
+        transKpiGrid?.classList.remove('hidden');
+
+        const myLimit = getMyDailyLimit() || 10;
         document.getElementById('bannerDailyLimit').textContent = String(myLimit);
         const myToday = currentUser ? attendanceRecords.find((r) => r.username === currentUser.username && r.date === today) : null;
         const myDone = myToday ? Number(myToday.videosDone || 0) : 0;
@@ -1897,27 +2005,28 @@
 
         document.getElementById('kpiVideoQuota').textContent = `${myDone} / ${myLimit} Videos`;
         document.getElementById('kpiVideoQuotaBar').style.width = `${Math.min(100, (myDone / myLimit) * 100)}%`;
-        document.getElementById('kpiShortfall').textContent = myShortfall > 0 ? `${myShortfall} remaining` : 'Target Met ✓';
+        document.getElementById('kpiShortfall').textContent = myShortfall > 0 ? `${myShortfall} remaining` : 'ပြီးသွားပါပြီ ✓';
 
         const kpiStatus = document.getElementById('kpiTodayStatus');
         const quickIn = document.getElementById('quickCheckInBtn');
         const quickOut = document.getElementById('quickCheckOutBtn');
+        const resultBanner = document.getElementById('timeOutResultBanner');
 
         if (myToday && !myToday.outTime) {
           kpiStatus.textContent = `In at ${myToday.inTime}`;
           quickIn.disabled = true;
-          quickIn.classList.add('opacity-40', 'cursor-not-allowed');
           quickOut.disabled = false;
+          resultBanner?.classList.add('hidden');
         } else if (myToday && myToday.outTime) {
           kpiStatus.textContent = `${myToday.inTime} – ${myToday.outTime}`;
-          quickIn.disabled = false;
-          quickIn.classList.remove('opacity-40', 'cursor-not-allowed');
+          quickIn.disabled = true; // 1 record per day: prevent duplicate Time In rows
           quickOut.disabled = true;
+          showTimeOutResultBanner(myDone, myLimit);
         } else {
           kpiStatus.textContent = 'Not Clocked In';
           quickIn.disabled = false;
-          quickIn.classList.remove('opacity-40', 'cursor-not-allowed');
           quickOut.disabled = true;
+          resultBanner?.classList.add('hidden');
         }
       }
 
@@ -1925,21 +2034,51 @@
 
       document.getElementById('attendanceTableBody').addEventListener('click', (e) => {
         const btn = e.target.closest('[data-del-att]');
-        if (!btn) return;
+        if (!btn || !currentUser?.isOwner) return;
         attendanceRecords = attendanceRecords.filter((r) => r.id !== btn.dataset.delAtt);
         saveStorage(STORAGE_ATT_KEY, attendanceRecords);
         renderAttendance();
-        showToast('Attendance record deleted.');
+        showToast('Attendance record ဖျက်ပြီးပါပြီ။');
+      });
+
+      let clearAttConfirmTimer = null;
+      document.getElementById('clearAllAttendanceBtn')?.addEventListener('click', (e) => {
+        if (!currentUser?.isOwner) return;
+        const btn = e.currentTarget;
+        if (btn.dataset.confirming !== '1') {
+          btn.dataset.confirming = '1';
+          btn.querySelector('span').textContent = 'သေချာလား? (Confirm Clear)';
+          clearTimeout(clearAttConfirmTimer);
+          clearAttConfirmTimer = setTimeout(() => {
+            btn.dataset.confirming = '0';
+            btn.querySelector('span').textContent = 'Clear All (အကုန်ဖျက်မည်)';
+          }, 4000);
+          return;
+        }
+        clearTimeout(clearAttConfirmTimer);
+        btn.dataset.confirming = '0';
+        btn.querySelector('span').textContent = 'Clear All (အကုန်ဖျက်မည်)';
+        attendanceRecords = [];
+        saveStorage(STORAGE_ATT_KEY, attendanceRecords);
+        renderAttendance();
+        showToast('Daily Attendance History အားလုံး ဖျက်ပြီးပါပြီ။');
       });
 
       document.getElementById('quickCheckInBtn').addEventListener('click', () => {
-        if (!currentUser) return;
+        if (!currentUser || currentUser.isOwner) return;
+        const today = getTodayISO();
+        const existingToday = attendanceRecords.find((r) => r.username === currentUser.username && r.date === today);
+        if (existingToday) {
+          showToast('ယနေ့အတွက် Time In ဝင်ပြီးသားဖြစ်ပါသည် (1 record/day)');
+          renderAttendance();
+          return;
+        }
         const nowTime = getCurrentHHMM();
         attendanceRecords.unshift({
           id: 'att-' + Date.now(),
           username: currentUser.username,
           translator: currentUser.displayName,
-          date: getTodayISO(),
+          date: today,
           inTime: nowTime,
           outTime: '',
           videosDone: 0,
@@ -1948,18 +2087,27 @@
         });
         saveStorage(STORAGE_ATT_KEY, attendanceRecords);
         renderAttendance();
-        showToast(`Time In recorded at ${nowTime}`);
+        showToast(`Time In ဝင်ပြီးပါပြီ (${nowTime})`);
       });
 
       document.getElementById('quickCheckOutBtn').addEventListener('click', () => {
-        if (!currentUser) return;
+        if (!currentUser || currentUser.isOwner) return;
         const rec = attendanceRecords.find((r) => r.username === currentUser.username && r.date === getTodayISO() && !r.outTime);
         if (!rec) return;
+        const limit = Number(getMyDailyLimit() || rec.dailyLimit || 10);
+        const done = Number(rec.videosDone || 0);
+        rec.dailyLimit = limit;
         rec.outTime = getCurrentHHMM();
-        rec.status = 'Checked Out';
+        const met = done >= limit;
+        rec.status = met ? 'Completed (ပြီးသွားပါပြီ)' : 'Incomplete (မပြည့်သေးပါ)';
         saveStorage(STORAGE_ATT_KEY, attendanceRecords);
         renderAttendance();
-        showToast(`Time Out at ${rec.outTime} (${rec.videosDone}/${rec.dailyLimit} videos done)`);
+        showTimeOutResultBanner(done, limit);
+        if (met) {
+          showToast(`ပြီးသွားပါပြီ (${done}/${limit} ပုဒ်)`);
+        } else {
+          showToast(`Limit မပြည့်သေးပါ (${done}/${limit} ပုဒ်)`);
+        }
       });
 
       document.getElementById('exportAttendanceCsvBtn').addEventListener('click', () => {
@@ -1976,7 +2124,10 @@
       function renderLeaves() {
         const tbody = document.getElementById('leaveTableBody');
         tbody.innerHTML = '';
-        document.getElementById('kpiPendingLeaves').textContent = String(leaveRecords.filter((l) => l.status === 'Pending').length);
+        const pendingCount = leaveRecords.filter((l) => l.status === 'Pending').length;
+        document.getElementById('kpiPendingLeaves').textContent = String(pendingCount);
+        const ownerPendingEl = document.getElementById('ownerPendingLeavesCount');
+        if (ownerPendingEl) ownerPendingEl.textContent = String(pendingCount);
 
         const list = (currentUser && !currentUser.isOwner)
           ? leaveRecords.filter((l) => l.username === currentUser.username)
@@ -2054,6 +2205,19 @@
         document.getElementById('ownerCreateTicketBox').classList.add('hidden');
       });
 
+      function updateTicketRangePreview() {
+        const startEl = document.getElementById('ticketStartEp');
+        const endEl = document.getElementById('ticketEndEp');
+        const sumEl = document.getElementById('ticketRangeSummary');
+        if (!startEl || !endEl || !sumEl) return;
+        const s = Math.max(1, Number(startEl.value || 1));
+        const e = Math.max(s, Number(endEl.value || s));
+        const count = e - s + 1;
+        sumEl.textContent = `Total: ${count} episodes (Ep ${s} - ${e})`;
+      }
+      document.getElementById('ticketStartEp')?.addEventListener('input', updateTicketRangePreview);
+      document.getElementById('ticketEndEp')?.addEventListener('input', updateTicketRangePreview);
+
       document.getElementById('createTicketForm').addEventListener('submit', (e) => {
         e.preventDefault();
         const assigneeUser = document.getElementById('ticketAssignee').value;
@@ -2062,15 +2226,19 @@
         const file = fileInput.files[0];
 
         const finalizeTicket = (coverDataUrl) => {
-          const totalEps = Math.max(1, Number(document.getElementById('ticketTotalEps').value || 1));
+          const startEp = Math.max(1, Number(document.getElementById('ticketStartEp').value || 1));
+          const endEp = Math.max(startEp, Number(document.getElementById('ticketEndEp').value || startEp));
+          const totalEps = endEp - startEp + 1;
           const newTkt = {
             id: 'tkt-' + Date.now(),
             title: document.getElementById('ticketTitle').value.trim(),
             assignedTo: adm ? adm.displayName : assigneeUser,
             assignedUsername: assigneeUser,
+            startEp,
+            endEp,
             totalEps,
             doneEps: 0,
-            epRange: `Ep 1 - ${totalEps}`,
+            epRange: `Ep ${startEp} - ${endEp}`,
             sourceUrl: document.getElementById('ticketSourceUrl').value.trim(),
             coverDataUrl,
             createdAt: getTodayISO()
@@ -2079,8 +2247,9 @@
           saveStorage(STORAGE_TICKETS_KEY, tickets);
           renderTickets();
           e.target.reset();
+          updateTicketRangePreview();
           document.getElementById('ownerCreateTicketBox').classList.add('hidden');
-          showToast(`Ticket "${newTkt.title}" issued to ${newTkt.assignedTo}!`);
+          showToast(`Ticket "${newTkt.title}" (${newTkt.epRange}) issued to ${newTkt.assignedTo}!`);
         };
 
         if (file) {
@@ -2106,8 +2275,13 @@
         }
 
         visibleTickets.forEach((t) => {
-          const pct = Math.min(100, Math.round((t.doneEps / Math.max(1, t.totalEps)) * 100));
-          const remain = Math.max(0, t.totalEps - t.doneEps);
+          const startEp = Number(t.startEp || 1);
+          const endEp = Number(t.endEp || t.totalEps || 1);
+          const totalEps = Number(t.totalEps || Math.max(1, endEp - startEp + 1));
+          const epRangeLabel = t.epRange || `Ep ${startEp} - ${endEp}`;
+          const nextEpNum = startEp + Number(t.doneEps || 0);
+          const pct = Math.min(100, Math.round((t.doneEps / Math.max(1, totalEps)) * 100));
+          const remain = Math.max(0, totalEps - t.doneEps);
           const coverHtml = t.coverDataUrl
             ? `<img src="${t.coverDataUrl}" class="w-16 h-20 object-cover rounded-xl border border-emerald-400/30 shrink-0" alt="Cover" />`
             : `<div class="w-16 h-20 rounded-xl bg-[#031913] border border-emerald-500/25 flex items-center justify-center shrink-0"><i data-lucide="film" class="w-6 h-6 text-emerald-400/60"></i></div>`;
@@ -2119,15 +2293,15 @@
               ${coverHtml}
               <div class="min-w-0 flex-1">
                 <div class="flex items-center justify-between gap-1">
-                  <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">${escapeHtml(t.epRange)}</span>
+                  <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">${escapeHtml(epRangeLabel)}</span>
                   <span class="text-[10px] text-emerald-400/70">${escapeHtml(t.createdAt)}</span>
                 </div>
                 <h3 class="font-bold text-white text-sm mt-1 truncate">${escapeHtml(t.title)}</h3>
                 <p class="text-[11px] text-emerald-300/80 mt-0.5">Assigned: <strong class="text-white">${escapeHtml(t.assignedTo)}</strong></p>
                 <div class="mt-2">
                   <div class="flex justify-between text-[11px] mb-1">
-                    <span class="text-emerald-300 font-semibold">${t.doneEps} / ${t.totalEps} Done</span>
-                    <span class="text-amber-300">${remain} left</span>
+                    <span class="text-emerald-300 font-semibold">${t.doneEps} / ${totalEps} Done</span>
+                    <span class="text-amber-300">${remain > 0 ? `Next: Ep ${nextEpNum} (${remain} left)` : 'Completed ✓'}</span>
                   </div>
                   <div class="w-full h-1.5 bg-[#031913] rounded-full overflow-hidden">
                     <div class="h-full bg-emerald-400 rounded-full" style="width: ${pct}%"></div>
@@ -2211,7 +2385,8 @@
         const nameEl = document.getElementById('studioActiveTicketName');
         const progEl = document.getElementById('studioActiveTicketProgress');
         if (tkt) {
-          nameEl.textContent = `${tkt.title} (${tkt.assignedTo})`;
+          const epLabel = tkt.epRange || `Ep ${tkt.startEp || 1} - ${tkt.endEp || tkt.totalEps}`;
+          nameEl.textContent = `${tkt.title} (${epLabel}) • ${tkt.assignedTo}`;
           progEl.textContent = `${tkt.doneEps} / ${tkt.totalEps}`;
         } else {
           nameEl.textContent = 'No ticket selected (Open one from Tickets tab)';
@@ -2244,14 +2419,21 @@
 
       function renderWorkHistory() {
         const tbody = document.getElementById('workHistoryBody');
-        const list = (currentUser && !currentUser.isOwner)
+        const isOwner = Boolean(currentUser && currentUser.isOwner);
+        const list = (currentUser && !isOwner)
           ? workHistory.filter((h) => h.username === currentUser.username)
           : workHistory;
 
         document.getElementById('historyCountBadge').textContent = `${list.length} completed`;
+        document.getElementById('workHistoryActionTh')?.classList.toggle('hidden', !isOwner);
+        const clearHistBtn = document.getElementById('clearAllWorkHistoryBtn');
+        if (clearHistBtn) {
+          clearHistBtn.classList.toggle('hidden', !isOwner || workHistory.length === 0);
+        }
+
         tbody.innerHTML = '';
         if (list.length === 0) {
-          tbody.innerHTML = '<tr><td colspan="5" class="py-5 text-center text-emerald-400/60">No completed episodes logged yet.</td></tr>';
+          tbody.innerHTML = `<tr><td colspan="${isOwner ? 6 : 5}" class="py-5 text-center text-emerald-400/60">No completed episodes logged yet.</td></tr>`;
           return;
         }
         list.forEach((h) => {
@@ -2263,10 +2445,44 @@
             <td class="py-2 px-3 text-emerald-200">${escapeHtml(h.ticketTitle)}</td>
             <td class="py-2 px-3 text-white">${escapeHtml(h.episodeName)}</td>
             <td class="py-2 px-3"><span class="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 font-semibold">${escapeHtml(h.savedTo)}</span></td>
+            ${isOwner ? `<td class="py-2 px-3 text-right"><button type="button" data-del-hist="${h.id}" title="Delete history" class="inline-flex items-center justify-center p-1.5 rounded-lg bg-rose-950/50 hover:bg-rose-900/70 border border-rose-500/30 text-rose-300 transition"><i data-lucide="trash-2" class="w-3.5 h-3.5"></i></button></td>` : ''}
           `;
           tbody.appendChild(tr);
         });
+        if (window.lucide) lucide.createIcons();
       }
+
+      document.getElementById('workHistoryBody').addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-del-hist]');
+        if (!btn || !currentUser?.isOwner) return;
+        workHistory = workHistory.filter((h) => h.id !== btn.dataset.delHist);
+        saveStorage(STORAGE_HISTORY_KEY, workHistory);
+        renderWorkHistory();
+        showToast('Video history record ဖျက်ပြီးပါပြီ။');
+      });
+
+      let clearHistConfirmTimer = null;
+      document.getElementById('clearAllWorkHistoryBtn')?.addEventListener('click', (e) => {
+        if (!currentUser?.isOwner) return;
+        const btn = e.currentTarget;
+        if (btn.dataset.confirming !== '1') {
+          btn.dataset.confirming = '1';
+          btn.querySelector('span').textContent = 'သေချာလား? (Confirm Clear)';
+          clearTimeout(clearHistConfirmTimer);
+          clearHistConfirmTimer = setTimeout(() => {
+            btn.dataset.confirming = '0';
+            btn.querySelector('span').textContent = 'Clear All (အကုန်ဖျက်မည်)';
+          }, 4000);
+          return;
+        }
+        clearTimeout(clearHistConfirmTimer);
+        btn.dataset.confirming = '0';
+        btn.querySelector('span').textContent = 'Clear All (အကုန်ဖျက်မည်)';
+        workHistory = [];
+        saveStorage(STORAGE_HISTORY_KEY, workHistory);
+        renderWorkHistory();
+        showToast('Completed Video History အားလုံး ဖျက်ပြီးပါပြီ။');
+      });
 
       // ==================== TAB 3: CAPCUT-STYLE STUDIO ====================
       const studioVideo = document.getElementById('studioVideo');
