@@ -1094,6 +1094,10 @@
       const STORAGE_REVOKED_KEY = 'ats_revoked_v3';
 
       // ==================== PWA APP MODE & INSTALL PROMPT ====================
+      if ('serviceWorker' in navigator && window.location.protocol.startsWith('http')) {
+        navigator.serviceWorker.register('./sw.js').catch(() => {});
+      }
+
       (function setupPwaAppMode() {
 
         const isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
