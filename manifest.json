@@ -1,0 +1,25 @@
+{
+  "name": "ATS Translator Portal",
+  "short_name": "ATS Portal",
+  "description": "ATS Company Portal, Attendance, Tickets & Subtitle Studio",
+  "start_url": "https://johnarius171-sudo.github.io/ats-staff-portal/",
+  "scope": "https://johnarius171-sudo.github.io/ats-staff-portal/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#031510",
+  "theme_color": "#031510",
+  "icons": [
+    {
+      "src": "https://johnarius171-sudo.github.io/ats-staff-portal/ats-icon.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "https://johnarius171-sudo.github.io/ats-staff-portal/ats-icon.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
