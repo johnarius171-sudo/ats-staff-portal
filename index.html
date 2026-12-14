@@ -398,19 +398,26 @@
               Owner account does not require Time In / Time Out or video limits. Daily shifts auto-close &amp; summarize at <strong class="text-amber-300">12:00 AM MMT</strong> (<span id="ownerMidnightCountdown" class="font-mono text-emerald-300">--:--:--</span> left).
             </p>
           </div>
-          <div class="grid grid-cols-3 gap-2.5 sm:gap-3 shrink-0">
-            <div class="ats-card rounded-xl px-3.5 py-2.5 text-center">
-              <div class="text-[11px] text-emerald-300/75">Active Today</div>
-              <div id="ownerActiveTodayCount" class="text-lg font-bold text-cyan-300 mt-0.5">0</div>
+          <div class="flex flex-col gap-2.5 shrink-0">
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 sm:gap-3">
+              <div class="ats-card rounded-xl px-3.5 py-2.5 text-center">
+                <div class="text-[11px] text-emerald-300/75">Active Today</div>
+                <div id="ownerActiveTodayCount" class="text-lg font-bold text-cyan-300 mt-0.5">0</div>
+              </div>
+              <div class="ats-card rounded-xl px-3.5 py-2.5 text-center">
+                <div class="text-[11px] text-emerald-300/75">Timed Out</div>
+                <div id="ownerCheckedOutTodayCount" class="text-lg font-bold text-emerald-300 mt-0.5">0</div>
+              </div>
+              <div class="ats-card rounded-xl px-3.5 py-2.5 text-center">
+                <div class="text-[11px] text-emerald-300/75">Pending Leaves</div>
+                <div id="ownerPendingLeavesCount" class="text-lg font-bold text-amber-300 mt-0.5">0</div>
+              </div>
+              <div class="ats-card rounded-xl px-3.5 py-2.5 text-center border border-amber-400/30 bg-amber-500/10">
+                <div class="text-[11px] text-amber-200/85">Today's Bonus</div>
+                <div id="ownerBonusTodayCount" class="text-lg font-bold text-amber-300 mt-0.5">+0</div>
+              </div>
             </div>
-            <div class="ats-card rounded-xl px-3.5 py-2.5 text-center">
-              <div class="text-[11px] text-emerald-300/75">Timed Out</div>
-              <div id="ownerCheckedOutTodayCount" class="text-lg font-bold text-emerald-300 mt-0.5">0</div>
-            </div>
-            <div class="ats-card rounded-xl px-3.5 py-2.5 text-center">
-              <div class="text-[11px] text-emerald-300/75">Pending Leaves</div>
-              <div id="ownerPendingLeavesCount" class="text-lg font-bold text-amber-300 mt-0.5">0</div>
-            </div>
+            <div id="ownerBonusTodayList" class="hidden flex flex-wrap items-center gap-1.5 text-[11px] text-amber-200/90"></div>
           </div>
         </div>
 
@@ -445,6 +452,7 @@
               </button>
             </div>
           </div>
+          <div id="quotaReachedBanner" class="hidden rounded-xl px-4 py-3 text-sm font-semibold border"></div>
           <div id="timeOutResultBanner" class="hidden rounded-xl px-4 py-3 text-sm font-semibold border"></div>
         </div>
 
@@ -466,7 +474,7 @@
             </div>
           </div>
           <div class="ats-card rounded-xl p-4">
-            <div class="text-xs text-emerald-300/75 font-medium">Shortfall (လိုအပ်သေးသည့်ပုဒ်ရေ)</div>
+            <div class="text-xs text-emerald-300/75 font-medium">Shortfall / Overtime Bonus</div>
             <div id="kpiShortfall" class="text-base sm:text-lg font-bold text-amber-300 mt-1">10 remaining</div>
           </div>
           <div class="ats-card rounded-xl p-4 col-span-2 lg:col-span-1">
@@ -522,7 +530,7 @@
                   <th class="py-2.5 px-3">Time In / Out (Sessions)</th>
                   <th class="py-2.5 px-3">Active (24h)</th>
                   <th class="py-2.5 px-3">Auto Done / Limit</th>
-                  <th class="py-2.5 px-3">Shortfall</th>
+                  <th class="py-2.5 px-3">Shortfall / Bonus</th>
                   <th class="py-2.5 px-3">Status</th>
                   <th class="py-2.5 px-3 text-right">Action</th>
                 </tr>
@@ -2166,10 +2174,20 @@
         normalizeAttendanceRecord(rec);
         rec.videosDone = Number(rec.videosDone || 0) + 1;
         rec.dailyLimit = limit;
+        const bonusCount = Math.max(0, rec.videosDone - limit);
         if (!hasOpenSession(rec)) {
-          rec.status = rec.videosDone >= limit ? 'Target Met (24h Open)' : 'Paused (Can Re-In)';
+          if (bonusCount > 0) {
+            rec.status = `Target Met +${bonusCount} Bonus (24h Open)`;
+          } else {
+            rec.status = rec.videosDone >= limit ? 'Target Met (24h Open)' : 'Paused (Can Re-In)';
+          }
         }
         saveStorage(STORAGE_ATT_KEY, attendanceRecords);
+        if (rec.videosDone === limit) {
+          showToast(`🎉 ယနေ့ Limit (${limit}/${limit} ပုဒ်) ပြည့်ပါပြီ! ဆက်တင်ပါက +1, +2, +3 Bonus အဖြစ် ရေတွက်ပေးပါမည်။`, 'success');
+        } else if (bonusCount > 0) {
+          showToast(`✨ Overtime Bonus +${bonusCount} (စုစုပေါင်း ${rec.videosDone}/${limit} ပုဒ်) မှတ်တမ်းတင်ပြီးပါပြီ!`, 'success');
+        }
         renderAttendance();
         renderMonthlySummary();
       }
@@ -2178,13 +2196,17 @@
         const banner = document.getElementById('timeOutResultBanner');
         if (!banner) return;
         const shortfall = Math.max(0, limit - done);
+        const bonus = Math.max(0, done - limit);
         banner.classList.remove('hidden', 'bg-emerald-500/15', 'border-emerald-400/40', 'text-emerald-200', 'bg-amber-500/15', 'border-amber-400/40', 'text-amber-200');
         if (shortfall > 0) {
           banner.classList.add('bg-amber-500/15', 'border-amber-400/40', 'text-amber-200');
           banner.textContent = `⏸️ Time Out မှတ်ထားပါသည် — ယနေ့ ${done} / ${limit} ပုဒ်ပြီးထားပြီး (${shortfall} ပုဒ်လိုသေးသည်)။ ည ၁၂:၀၀ နာရီ (MMT) မတိုင်ခင် Time In ပြန်နှိပ်ပြီး ဆက်လုပ်နိုင်ပါသည်။`;
+        } else if (bonus > 0) {
+          banner.classList.add('bg-amber-500/15', 'border-amber-400/40', 'text-amber-200');
+          banner.textContent = `🌟 ယနေ့ Limit (${limit} ပုဒ်) ကျော်လွန်ပြီး ${done} / ${limit} (+${bonus} Bonus) ပြီးထားပါသည်။ ထပ်မံဆက်လုပ်ပါကလည်း Bonus ထပ်တိုးပေးသွားပါမည်။`;
         } else {
           banner.classList.add('bg-emerald-500/15', 'border-emerald-400/40', 'text-emerald-200');
-          banner.textContent = `✅ ယနေ့ Limit (${done} / ${limit} ပုဒ်) ပြည့်သွားပါပြီ။ ည ၁၂:၀၀ နာရီ (MMT) တွင် ၂၄ နာရီစာ စာရင်း Auto ချုပ်ပေးပါမည်။`;
+          banner.textContent = `✅ ယနေ့ Limit (${done} / ${limit} ပုဒ်) ပြည့်သွားပါပြီ။ ဆက်လုပ်ပါက +1, +2, +3 Bonus အဖြစ် ရေတွက်ပေးပြီး ည ၁၂:၀၀ နာရီ (MMT) တွင် Auto ချုပ်ပေးပါမည်။`;
         }
       }
 
@@ -2209,6 +2231,7 @@
             const done = Number(rec.videosDone || 0);
             const limit = Number(rec.dailyLimit || 10);
             const shortfall = Math.max(0, limit - done);
+            const bonus = Math.max(0, done - limit);
             const met = shortfall === 0;
             const activeMins = getRecordActiveMinutes(rec, true);
             const activeStr = formatMinutesHM(activeMins);
@@ -2231,12 +2254,12 @@
               </td>
               <td class="py-2.5 px-3 font-mono text-xs text-cyan-300 font-semibold">${activeStr} <span class="text-[10px] text-emerald-400/60">/ 24h</span></td>
               <td class="py-2.5 px-3">
-                <span class="px-2 py-0.5 rounded-md text-[11px] font-bold ${met ? 'bg-emerald-500/25 text-emerald-300 border border-emerald-400/40' : 'bg-cyan-500/20 text-cyan-300 border border-cyan-400/30'}">
-                  ${done} / ${limit} ${met ? '✓' : ''}
+                <span class="px-2 py-0.5 rounded-md text-[11px] font-bold ${bonus > 0 ? 'bg-amber-500/20 text-amber-300 border border-amber-400/40' : (met ? 'bg-emerald-500/25 text-emerald-300 border border-emerald-400/40' : 'bg-cyan-500/20 text-cyan-300 border border-cyan-400/30')}">
+                  ${done} / ${limit} ${bonus > 0 ? `(+${bonus})` : (met ? '✓' : '')}
                 </span>
               </td>
-              <td class="py-2.5 px-3 text-xs ${shortfall > 0 ? 'text-amber-300 font-semibold' : 'text-emerald-400'}">
-                ${shortfall > 0 ? `-${shortfall} missing` : 'Target Met'}
+              <td class="py-2.5 px-3 text-xs ${bonus > 0 ? 'text-amber-300 font-bold' : (shortfall > 0 ? 'text-amber-300 font-semibold' : 'text-emerald-400')}">
+                ${bonus > 0 ? `<span class="px-2 py-0.5 rounded-full bg-amber-500/20 border border-amber-400/40 text-amber-200">+${bonus} Bonus</span>` : (shortfall > 0 ? `-${shortfall} missing` : 'Target Met ✓')}
               </td>
               <td class="py-2.5 px-3">
                 <span class="px-2 py-0.5 rounded-full text-[11px] font-semibold ${statusCls}">${escapeHtml(statusText)}</span>
@@ -2272,9 +2295,32 @@
           const elActive = document.getElementById('ownerActiveTodayCount');
           const elOut = document.getElementById('ownerCheckedOutTodayCount');
           const elPending = document.getElementById('ownerPendingLeavesCount');
+          const elBonusToday = document.getElementById('ownerBonusTodayCount');
+          const elBonusList = document.getElementById('ownerBonusTodayList');
           if (elActive) elActive.textContent = String(activeToday);
           if (elOut) elOut.textContent = String(outToday);
           if (elPending) elPending.textContent = String(pendingLeaves);
+
+          const bonusRecs = todayRecs.filter((r) => {
+            const d = Number(r.videosDone || 0);
+            const l = Number(r.dailyLimit || 10);
+            return d > l;
+          });
+          const totalBonusToday = bonusRecs.reduce((sum, r) => sum + (Number(r.videosDone || 0) - Number(r.dailyLimit || 10)), 0);
+          if (elBonusToday) elBonusToday.textContent = `+${totalBonusToday}`;
+          if (elBonusList) {
+            if (bonusRecs.length > 0) {
+              elBonusList.classList.remove('hidden');
+              elBonusList.innerHTML = `<span class="text-amber-300/80 font-semibold mr-1">Overtime Today:</span>` + bonusRecs.map((r) => {
+                const d = Number(r.videosDone || 0);
+                const l = Number(r.dailyLimit || 10);
+                return `<span class="px-2 py-0.5 rounded-full bg-amber-500/15 border border-amber-400/35 text-amber-200 font-semibold">${escapeHtml(r.translator)}: ${d}/${l} (+${d - l})</span>`;
+              }).join('');
+            } else {
+              elBonusList.classList.add('hidden');
+              elBonusList.innerHTML = '';
+            }
+          }
           return;
         }
 
@@ -2288,12 +2334,31 @@
         if (myToday) normalizeAttendanceRecord(myToday);
         const myDone = myToday ? Number(myToday.videosDone || 0) : 0;
         const myShortfall = Math.max(0, myLimit - myDone);
+        const myBonus = Math.max(0, myDone - myLimit);
         const myActiveMins = myToday ? getRecordActiveMinutes(myToday, true) : 0;
 
         document.getElementById('kpiActiveHours').textContent = `${formatMinutesHM(myActiveMins)} / 24h`;
-        document.getElementById('kpiVideoQuota').textContent = `${myDone} / ${myLimit} Videos`;
+        document.getElementById('kpiVideoQuota').textContent = myBonus > 0
+          ? `${myDone} / ${myLimit} Videos (+${myBonus} Bonus)`
+          : `${myDone} / ${myLimit} Videos`;
         document.getElementById('kpiVideoQuotaBar').style.width = `${Math.min(100, (myDone / myLimit) * 100)}%`;
-        document.getElementById('kpiShortfall').textContent = myShortfall > 0 ? `${myShortfall} remaining` : 'ပြီးသွားပါပြီ ✓';
+        document.getElementById('kpiShortfall').textContent = myBonus > 0
+          ? `+${myBonus} Bonus 🌟`
+          : (myShortfall > 0 ? `${myShortfall} remaining` : 'Target Met ✓ (Bonus Ready)');
+
+        const quotaBanner = document.getElementById('quotaReachedBanner');
+        if (quotaBanner) {
+          quotaBanner.classList.remove('hidden', 'bg-emerald-500/15', 'border-emerald-400/40', 'text-emerald-200', 'bg-amber-500/15', 'border-amber-400/40', 'text-amber-200');
+          if (myBonus > 0) {
+            quotaBanner.classList.add('bg-amber-500/15', 'border-amber-400/40', 'text-amber-200');
+            quotaBanner.textContent = `🌟 နေ့စဉ် Limit (${myLimit}/${myLimit} ပုဒ်) ပြည့်ပြီး +${myBonus} Overtime Bonus ရရှိထားပါသည် (စုစုပေါင်း ${myDone} ပုဒ်) — ဆက်လုပ်သမျှ +${myBonus + 1}, +${myBonus + 2} ... Bonus အဖြစ် အကန့်အသတ်မရှိ ဆက်တိုးပေးသွားပါမည်။`;
+          } else if (myDone >= myLimit && myLimit > 0) {
+            quotaBanner.classList.add('bg-emerald-500/15', 'border-emerald-400/40', 'text-emerald-200');
+            quotaBanner.textContent = `🔔 Limit ပြည့်ပါပြီ (${myDone}/${myLimit} ပုဒ်)! ယနေ့အတွက် ပစ်မှတ်ပြည့်သွားပြီဖြစ်သော်လည်း Block မဖြစ်ဘဲ ဆက်လက်လုပ်ဆောင်နိုင်ပြီး ထပ်တင်သမျှကို +1, +2, +3 Bonus အဖြစ် ရေတွက်ပေးပါမည်။`;
+          } else {
+            quotaBanner.classList.add('hidden');
+          }
+        }
 
         const kpiStatus = document.getElementById('kpiTodayStatus');
         const quickIn = document.getElementById('quickCheckInBtn');
@@ -2523,6 +2588,11 @@
           const totalMins = attList.reduce((acc, r) => acc + getRecordActiveMinutes(r, true), 0);
           const totalVideos = attList.reduce((acc, r) => acc + Number(r.videosDone || 0), 0);
           const totalTarget = attList.reduce((acc, r) => acc + Number(r.dailyLimit || adm.dailyLimit || 10), 0);
+          const totalBonus = attList.reduce((acc, r) => {
+            const d = Number(r.videosDone || 0);
+            const l = Number(r.dailyLimit || adm.dailyLimit || 10);
+            return acc + Math.max(0, d - l);
+          }, 0);
 
           const myLeaves = leaveRecords.filter((l) => l.username === adm.username && l.status !== 'Rejected');
           const leaveDatesSet = new Set();
@@ -2543,6 +2613,7 @@
             <td class="py-2.5 px-3">
               <span class="px-2 py-0.5 rounded-md text-[11px] font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-400/30">${totalVideos} videos</span>
               <span class="text-[11px] text-emerald-400/70 ml-1">/ ${totalTarget || 0} target</span>
+              ${totalBonus > 0 ? `<span class="ml-1.5 px-2 py-0.5 rounded-full text-[11px] font-bold bg-amber-500/20 text-amber-300 border border-amber-400/35">+${totalBonus} Bonus</span>` : ''}
             </td>
             <td class="py-2.5 px-3 text-xs ${leaveDates.length > 0 ? 'text-amber-300 font-semibold' : 'text-emerald-400/70'}">${escapeHtml(leaveShort)}</td>
             <td class="py-2.5 px-3 text-right">
@@ -2595,7 +2666,10 @@
             const leaveInfo = leaveMap[d];
             const activeStr = rec ? formatMinutesHM(getRecordActiveMinutes(rec, true)) : '0h 0m';
             const sessStr = rec ? rec.sessions.map((s) => `${s.inTime}–${s.outTime || 'Now'}`).join(', ') : '—';
-            const vidStr = rec ? `${rec.videosDone} / ${rec.dailyLimit || 10}` : '0 / 0';
+            const dayDone = rec ? Number(rec.videosDone || 0) : 0;
+            const dayLimit = rec ? Number(rec.dailyLimit || 10) : 0;
+            const dayBonus = rec ? Math.max(0, dayDone - dayLimit) : 0;
+            const vidStr = rec ? (dayBonus > 0 ? `${dayDone} / ${dayLimit} (+${dayBonus} Bonus)` : `${dayDone} / ${dayLimit}`) : '0 / 0';
             const statusStr = leaveInfo ? `Leave: ${leaveInfo}` : (rec ? rec.status : '—');
             const tr = document.createElement('tr');
             tr.innerHTML = `
