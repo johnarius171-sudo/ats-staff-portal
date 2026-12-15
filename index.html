@@ -342,6 +342,10 @@
             <i data-lucide="file-signature" class="w-3.5 h-3.5"></i>
             <span>Agreement</span>
           </button>
+          <button type="button" data-tab="idcard" class="nav-tab px-2 sm:px-3 py-1.5 rounded-lg text-[11px] sm:text-xs font-semibold transition flex items-center gap-1 text-emerald-200 hover:bg-emerald-900/50 whitespace-nowrap">
+            <i data-lucide="id-card" class="w-3.5 h-3.5"></i>
+            <span>ID Card</span>
+          </button>
           <button type="button" id="ownerAdminsTabBtn" data-tab="admins" class="hidden nav-tab px-2 sm:px-3 py-1.5 rounded-lg text-[11px] sm:text-xs font-semibold transition flex items-center gap-1 text-amber-300 hover:bg-emerald-900/50 whitespace-nowrap">
             <i data-lucide="shield" class="w-3.5 h-3.5"></i>
             <span>Admins</span>
@@ -398,31 +402,31 @@
               Owner account does not require Time In / Time Out or video limits. Daily shifts auto-close &amp; summarize at <strong class="text-amber-300">12:00 AM MMT</strong> (<span id="ownerMidnightCountdown" class="font-mono text-emerald-300">--:--:--</span> left).
             </p>
           </div>
-          <div class="flex flex-col gap-2.5 shrink-0">
-            <div class="grid grid-cols-2 sm:grid-cols-5 gap-2.5 sm:gap-3">
-              <div class="ats-card rounded-xl px-3.5 py-2.5 text-center">
-                <div class="text-xs text-emerald-300/80">Active Today</div>
-                <div id="ownerActiveTodayCount" class="text-xl font-bold text-cyan-300 mt-0.5">0</div>
+          <div class="flex flex-col gap-3 shrink-0">
+            <div class="grid grid-cols-2 sm:grid-cols-5 gap-3 sm:gap-3.5">
+              <div class="ats-card rounded-xl px-4 py-3.5 text-center">
+                <div class="text-xs sm:text-sm font-medium text-emerald-300/90">Active Today</div>
+                <div id="ownerActiveTodayCount" class="text-2xl sm:text-3xl font-extrabold text-cyan-300 mt-1">0</div>
               </div>
-              <div class="ats-card rounded-xl px-3.5 py-2.5 text-center">
-                <div class="text-xs text-emerald-300/80">Timed Out</div>
-                <div id="ownerCheckedOutTodayCount" class="text-xl font-bold text-emerald-300 mt-0.5">0</div>
+              <div class="ats-card rounded-xl px-4 py-3.5 text-center">
+                <div class="text-xs sm:text-sm font-medium text-emerald-300/90">Timed Out</div>
+                <div id="ownerCheckedOutTodayCount" class="text-2xl sm:text-3xl font-extrabold text-emerald-300 mt-1">0</div>
               </div>
-              <div class="ats-card rounded-xl px-3.5 py-2.5 text-center">
-                <div class="text-xs text-emerald-300/80">Pending Leaves</div>
-                <div id="ownerPendingLeavesCount" class="text-xl font-bold text-amber-300 mt-0.5">0</div>
+              <div class="ats-card rounded-xl px-4 py-3.5 text-center">
+                <div class="text-xs sm:text-sm font-medium text-emerald-300/90">Pending Leaves</div>
+                <div id="ownerPendingLeavesCount" class="text-2xl sm:text-3xl font-extrabold text-amber-300 mt-1">0</div>
               </div>
-              <div class="ats-card rounded-xl px-3.5 py-2.5 text-center border border-rose-400/30 bg-rose-500/10">
-                <div class="text-xs text-rose-200/90">Today's Shortfall</div>
-                <div id="ownerShortfallTodayCount" class="text-xl font-bold text-rose-300 mt-0.5">0</div>
+              <div class="ats-card rounded-xl px-4 py-3.5 text-center border border-rose-400/30 bg-rose-500/10">
+                <div class="text-xs sm:text-sm font-medium text-rose-200/95">Today's Shortfall</div>
+                <div id="ownerShortfallTodayCount" class="text-2xl sm:text-3xl font-extrabold text-rose-300 mt-1">0</div>
               </div>
-              <div class="ats-card rounded-xl px-3.5 py-2.5 text-center border border-amber-400/30 bg-amber-500/10 col-span-2 sm:col-span-1">
-                <div class="text-xs text-amber-200/90">Today's Bonus</div>
-                <div id="ownerBonusTodayCount" class="text-xl font-bold text-amber-300 mt-0.5">+0</div>
+              <div class="ats-card rounded-xl px-4 py-3.5 text-center border border-amber-400/30 bg-amber-500/10 col-span-2 sm:col-span-1">
+                <div class="text-xs sm:text-sm font-medium text-amber-200/95">Today's Bonus</div>
+                <div id="ownerBonusTodayCount" class="text-2xl sm:text-3xl font-extrabold text-amber-300 mt-1">+0</div>
               </div>
             </div>
-            <div id="ownerBonusTodayList" class="hidden flex flex-wrap items-center gap-2 text-xs text-amber-200/95"></div>
-            <div id="ownerShortfallTodayList" class="hidden flex flex-wrap items-center gap-2 text-xs text-rose-200/95"></div>
+            <div id="ownerBonusTodayList" class="hidden flex flex-wrap items-center gap-2.5 text-sm text-amber-200/95"></div>
+            <div id="ownerShortfallTodayList" class="hidden flex flex-wrap items-center gap-2.5 text-sm text-rose-200/95"></div>
           </div>
         </div>
 
@@ -505,42 +509,42 @@
         </div>
 
         <!-- SUB-PANEL A: ATTENDANCE LOG (Owner sees all; Translator sees own) -->
-        <div id="subPanelTime" class="ats-glass rounded-2xl p-4 sm:p-5 space-y-4">
+        <div id="subPanelTime" class="ats-glass rounded-2xl p-5 sm:p-6 space-y-5">
           <div class="flex flex-wrap items-center justify-between gap-3">
-            <h3 class="text-base font-bold text-white flex items-center gap-2">
-              <i data-lucide="list-checks" class="w-4 h-4 text-emerald-400"></i>
+            <h3 class="text-lg sm:text-xl font-bold text-white flex items-center gap-2.5">
+              <i data-lucide="list-checks" class="w-5 h-5 text-emerald-400"></i>
               Daily Attendance &amp; Auto-Counted Output Log
             </h3>
-            <div class="flex flex-wrap items-center gap-2">
-              <select id="filterTranslator" class="px-3 py-1.5 rounded-lg bg-[#031913] border border-emerald-500/30 text-xs text-emerald-100">
+            <div class="flex flex-wrap items-center gap-2.5">
+              <select id="filterTranslator" class="px-3.5 py-2 rounded-xl bg-[#031913] border border-emerald-500/30 text-sm text-emerald-100 font-medium">
                 <option value="ALL">All Translators</option>
               </select>
-              <button type="button" id="exportAttendanceCsvBtn" class="px-3 py-1.5 rounded-lg bg-emerald-900/60 hover:bg-emerald-800/70 border border-emerald-500/30 text-xs font-semibold text-emerald-200 flex items-center gap-1.5 transition">
-                <i data-lucide="download" class="w-3.5 h-3.5"></i>
+              <button type="button" id="exportAttendanceCsvBtn" class="px-3.5 py-2 rounded-xl bg-emerald-900/60 hover:bg-emerald-800/70 border border-emerald-500/30 text-sm font-semibold text-emerald-200 flex items-center gap-1.5 transition">
+                <i data-lucide="download" class="w-4 h-4"></i>
                 Export CSV
               </button>
-              <button type="button" id="clearAllAttendanceBtn" class="hidden px-3 py-1.5 rounded-lg bg-rose-950/60 hover:bg-rose-900/70 border border-rose-500/40 text-xs font-semibold text-rose-300 flex items-center gap-1.5 transition">
-                <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+              <button type="button" id="clearAllAttendanceBtn" class="hidden px-3.5 py-2 rounded-xl bg-rose-950/60 hover:bg-rose-900/70 border border-rose-500/40 text-sm font-semibold text-rose-300 flex items-center gap-1.5 transition">
+                <i data-lucide="trash-2" class="w-4 h-4"></i>
                 <span>Clear All (အကုန်ဖျက်မည်)</span>
               </button>
             </div>
           </div>
 
-          <div class="overflow-x-auto">
-            <table class="w-full text-left border-collapse text-sm sm:text-base leading-relaxed min-w-[780px]">
+          <div class="overflow-x-auto rounded-xl border border-emerald-500/15">
+            <table class="w-full text-left border-collapse text-base sm:text-lg leading-relaxed min-w-[940px]">
               <thead>
-                <tr class="border-b border-emerald-500/25 text-emerald-300/90 text-xs sm:text-sm uppercase tracking-wide bg-emerald-950/40">
-                  <th class="py-3.5 px-4">Translator</th>
-                  <th class="py-3.5 px-4">Date</th>
-                  <th class="py-3.5 px-4">Time In / Out (Sessions)</th>
-                  <th class="py-3.5 px-4">Active (24h)</th>
-                  <th class="py-3.5 px-4">Auto Done / Limit</th>
-                  <th class="py-3.5 px-4">Shortfall / Bonus</th>
-                  <th class="py-3.5 px-4">Status</th>
-                  <th class="py-3.5 px-4 text-right">Action</th>
+                <tr class="border-b border-emerald-500/25 text-emerald-300 text-sm sm:text-base font-bold uppercase tracking-wide bg-emerald-950/50">
+                  <th class="py-4 px-5">Translator</th>
+                  <th class="py-4 px-5">Date</th>
+                  <th class="py-4 px-5">Time In / Out (Sessions)</th>
+                  <th class="py-4 px-5">Active (24h)</th>
+                  <th class="py-4 px-5">Auto Done / Limit</th>
+                  <th class="py-4 px-5">Shortfall / Bonus</th>
+                  <th class="py-4 px-5">Status</th>
+                  <th class="py-4 px-5 text-right">Action</th>
                 </tr>
               </thead>
-              <tbody id="attendanceTableBody" class="divide-y divide-emerald-500/15"></tbody>
+              <tbody id="attendanceTableBody" class="divide-y divide-emerald-500/20"></tbody>
             </table>
           </div>
         </div>
@@ -548,40 +552,46 @@
         <!-- SUB-PANEL B: LEAVE REQUEST FORM -->
         <div id="subPanelLeave" class="hidden grid grid-cols-1 lg:grid-cols-3 gap-6">
           <div class="ats-glass rounded-2xl p-5 space-y-4 h-fit">
-            <h3 class="text-base font-bold text-white flex items-center gap-2">
-              <i data-lucide="file-plus-2" class="w-4 h-4 text-emerald-400"></i>
-              ခွင့်တင်ရန်ဖောင် (Leave Request)
-            </h3>
+            <div>
+              <h3 class="text-base font-bold text-white flex items-center gap-2">
+                <i data-lucide="file-plus-2" class="w-4 h-4 text-emerald-400"></i>
+                တစ်ရက်လုံးစာ ခွင့်တင်ရန်ဖောင် (Full-Day Leave)
+              </h3>
+              <p class="text-xs text-amber-300/90 mt-1.5 bg-amber-500/10 border border-amber-500/25 rounded-xl px-3 py-2 leading-relaxed">
+                ၂၄ နာရီ Video Limit စနစ်ဖြစ်သဖြင့် နေ့တစ်ဝက်ခွင့် / အခြားခွင့်များ မရှိပါ — <strong class="text-amber-200">တစ်ရက်လုံးစာ ခွင့် (Full-Day Leave)</strong> တစ်မျိုးတည်းသာ တင်နိုင်ပါသည်။
+              </p>
+            </div>
             <form id="leaveRequestForm" class="space-y-3.5">
               <div>
                 <label class="block text-xs font-semibold text-emerald-300 mb-1">Translator</label>
                 <input id="leaveTranslatorInput" type="text" readonly class="w-full px-3 py-2 rounded-xl bg-[#031913]/80 border border-emerald-500/20 text-sm text-emerald-200" />
               </div>
               <div>
-                <label class="block text-xs font-semibold text-emerald-300 mb-1">ခွင့်အမျိုးအစား (Leave Type)</label>
-                <select id="leaveType" class="w-full px-3 py-2 rounded-xl bg-[#031913] border border-emerald-500/30 text-sm text-white focus:outline-none focus:border-emerald-400">
-                  <option value="Casual Leave (ရှောင်တခင်ခွင့်)">Casual Leave (ရှောင်တခင်ခွင့်)</option>
-                  <option value="Sick Leave (နေမကောင်းခွင့်)">Sick Leave (နေမကောင်းခွင့်)</option>
-                  <option value="Emergency Leave (အရေးပေါ်ခွင့်)">Emergency Leave (အရေးပေါ်ခွင့်)</option>
-                  <option value="Half Day (နေ့တစ်ဝက်ခွင့်)">Half Day (နေ့တစ်ဝက်ခွင့်)</option>
-                </select>
-              </div>
-              <div class="grid grid-cols-2 gap-3">
-                <div>
-                  <label class="block text-xs font-semibold text-emerald-300 mb-1">Start Date</label>
-                  <input id="leaveStartDate" type="date" required class="w-full px-3 py-2 rounded-xl bg-[#031913] border border-emerald-500/30 text-sm text-white focus:outline-none focus:border-emerald-400" />
-                </div>
-                <div>
-                  <label class="block text-xs font-semibold text-emerald-300 mb-1">End Date</label>
-                  <input id="leaveEndDate" type="date" required class="w-full px-3 py-2 rounded-xl bg-[#031913] border border-emerald-500/30 text-sm text-white focus:outline-none focus:border-emerald-400" />
+                <label class="block text-xs font-semibold text-emerald-300 mb-1">ခွင့်ပုံစံ (Leave Mode)</label>
+                <div class="w-full px-3 py-2 rounded-xl bg-emerald-500/10 border border-emerald-500/30 text-sm font-bold text-emerald-300 flex items-center justify-between">
+                  <span>တစ်ရက်လုံးစာ ခွင့် (Full-Day Leave)</span>
+                  <span class="text-[11px] px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-200">24 Hours</span>
                 </div>
               </div>
               <div>
-                <label class="block text-xs font-semibold text-emerald-300 mb-1">အကြောင်းပြချက် (Reason)</label>
-                <textarea id="leaveReason" rows="3" required placeholder="ခွင့်ယူရသည့် အကြောင်းအရင်း..." class="w-full px-3 py-2 rounded-xl bg-[#031913] border border-emerald-500/30 text-sm text-white placeholder-emerald-500/40 focus:outline-none focus:border-emerald-400"></textarea>
+                <label class="block text-xs font-semibold text-emerald-300 mb-1">ခွင့်အကြောင်းအရာ အမျိုးအစား (၄ မျိုး)</label>
+                <select id="leaveType" class="w-full px-3 py-2 rounded-xl bg-[#031913] border border-emerald-500/30 text-sm text-white focus:outline-none focus:border-emerald-400">
+                  <option value="နေမကောင်း / ကျန်းမာရေးကိစ္စ (Sick / Health)">နေမကောင်း / ကျန်းမာရေးကိစ္စ (Sick / Health)</option>
+                  <option value="အပြင်သွားစရာရှိ / ကိုယ်ရေးကိုယ်တာကိစ္စ (Personal / Errand)">အပြင်သွားစရာရှိ / ကိုယ်ရေးကိုယ်တာကိစ္စ (Personal / Errand)</option>
+                  <option value="မိသားစုကိစ္စ (Family Matter)">မိသားစုကိစ္စ (Family Matter)</option>
+                  <option value="အရေးပေါ်ကိစ္စ (Emergency)">အရေးပေါ်ကိစ္စ (Emergency)</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-emerald-300 mb-1">ခွင့်ယူမည့်ရက် (Leave Date - Full Day)</label>
+                <input id="leaveDate" type="date" required class="w-full px-3 py-2 rounded-xl bg-[#031913] border border-emerald-500/30 text-sm text-white focus:outline-none focus:border-emerald-400" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-emerald-300 mb-1">အသေးစိတ် အကြောင်းအရာ (Description / Details)</label>
+                <textarea id="leaveReason" rows="3" required placeholder="ဥပမာ - နေမကောင်းဖြစ်၍ / အပြင်သွားစရာကိစ္စရှိ၍ တစ်ရက်လုံး နားလိုပါသည်..." class="w-full px-3 py-2 rounded-xl bg-[#031913] border border-emerald-500/30 text-sm text-white placeholder-emerald-500/40 focus:outline-none focus:border-emerald-400"></textarea>
               </div>
               <button type="submit" class="w-full py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-emerald-950 font-bold text-sm transition">
-                Submit Leave Request
+                Submit Full-Day Leave Request
               </button>
             </form>
           </div>
@@ -589,17 +599,17 @@
           <div class="lg:col-span-2 ats-glass rounded-2xl p-5 flex flex-col">
             <h3 class="text-base font-bold text-white flex items-center gap-2 mb-4">
               <i data-lucide="clipboard-list" class="w-4 h-4 text-emerald-400"></i>
-              Leave Requests List
+              Leave Requests List (တစ်ရက်လုံးစာ ခွင့်မှတ်တမ်း)
             </h3>
             <div class="overflow-x-auto flex-1">
-              <table class="w-full text-left border-collapse text-xs sm:text-sm">
+              <table class="w-full text-left border-collapse text-sm">
                 <thead>
                   <tr class="border-b border-emerald-500/20 text-emerald-300/80 text-xs uppercase">
-                    <th class="py-2.5 px-3">Translator</th>
-                    <th class="py-2.5 px-3">Type &amp; Dates</th>
-                    <th class="py-2.5 px-3">Reason</th>
-                    <th class="py-2.5 px-3">Status</th>
-                    <th class="py-2.5 px-3 text-right">Action</th>
+                    <th class="py-3 px-3.5">Translator</th>
+                    <th class="py-3 px-3.5">Reason Type &amp; Date</th>
+                    <th class="py-3 px-3.5">Details</th>
+                    <th class="py-3 px-3.5">Status</th>
+                    <th class="py-3 px-3.5 text-right">Action</th>
                   </tr>
                 </thead>
                 <tbody id="leaveTableBody" class="divide-y divide-emerald-500/10"></tbody>
@@ -609,61 +619,61 @@
         </div>
 
         <!-- SUB-PANEL C: AUTO MONTH-END SUMMARY (28/29/30/31 MMT) -->
-        <div id="subPanelMonthly" class="hidden space-y-5">
-          <div class="ats-glass rounded-2xl p-4 sm:p-5 space-y-4">
-            <div class="flex flex-wrap items-center justify-between gap-3">
+        <div id="subPanelMonthly" class="hidden space-y-6">
+          <div class="ats-glass rounded-2xl p-5 sm:p-6 space-y-5">
+            <div class="flex flex-wrap items-center justify-between gap-4">
               <div>
-                <h3 class="text-base font-bold text-white flex items-center gap-2">
-                  <i data-lucide="calendar-check-2" class="w-4 h-4 text-emerald-400"></i>
+                <h3 class="text-lg sm:text-xl font-bold text-white flex items-center gap-2.5">
+                  <i data-lucide="calendar-check-2" class="w-5 h-5 text-emerald-400"></i>
                   Monthly Auto Summary (လကုန် Auto စာရင်းချုပ်)
                 </h3>
-                <p id="monthlyAutoStatusDesc" class="text-xs text-emerald-300/80 mt-0.5">
+                <p id="monthlyAutoStatusDesc" class="text-sm sm:text-base text-emerald-300/85 mt-1.5 leading-relaxed">
                   လတစ်လ၏ နောက်ဆုံးရက် (၂၈/၂၉/၃၀/၃၁) မြန်မာစံတော်ချိန် ည ၁၂:၀၀ နာရီတွင် တစ်လစာ Active နာရီ၊ ပြီးစီးသည့် Video နှင့် ခွင့်ရက်များကို Auto ချုပ်ပေးပါသည်။
                 </p>
               </div>
-              <div class="flex flex-wrap items-center gap-2">
-                <span id="monthlyAutoBadge" class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-cyan-500/15 border border-cyan-400/35 text-cyan-200">Live Accumulating</span>
-                <select id="monthlySummarySelect" class="px-3 py-1.5 rounded-lg bg-[#031913] border border-emerald-500/30 text-xs text-emerald-100 font-semibold"></select>
-                <button type="button" id="exportMonthlyCsvBtn" class="px-3 py-1.5 rounded-lg bg-emerald-900/60 hover:bg-emerald-800/70 border border-emerald-500/30 text-xs font-semibold text-emerald-200 flex items-center gap-1.5 transition">
-                  <i data-lucide="download" class="w-3.5 h-3.5"></i>
+              <div class="flex flex-wrap items-center gap-2.5">
+                <span id="monthlyAutoBadge" class="px-3 py-1.5 rounded-full text-xs sm:text-sm font-bold bg-cyan-500/15 border border-cyan-400/35 text-cyan-200">Live Accumulating</span>
+                <select id="monthlySummarySelect" class="px-3.5 py-2 rounded-xl bg-[#031913] border border-emerald-500/30 text-sm text-emerald-100 font-semibold"></select>
+                <button type="button" id="exportMonthlyCsvBtn" class="px-3.5 py-2 rounded-xl bg-emerald-900/60 hover:bg-emerald-800/70 border border-emerald-500/30 text-sm font-semibold text-emerald-200 flex items-center gap-1.5 transition">
+                  <i data-lucide="download" class="w-4 h-4"></i>
                   Export Month CSV
                 </button>
               </div>
             </div>
 
-            <div class="overflow-x-auto">
-              <table class="w-full text-left border-collapse text-sm sm:text-base leading-relaxed min-w-[720px]">
+            <div class="overflow-x-auto rounded-xl border border-emerald-500/15">
+              <table class="w-full text-left border-collapse text-base sm:text-lg leading-relaxed min-w-[880px]">
                 <thead>
-                  <tr class="border-b border-emerald-500/25 text-emerald-300/90 text-xs sm:text-sm uppercase tracking-wide bg-emerald-950/40">
-                    <th class="py-3.5 px-4">Translator</th>
-                    <th class="py-3.5 px-4">Active Days &amp; Hours</th>
-                    <th class="py-3.5 px-4">Videos Done / Target</th>
-                    <th class="py-3.5 px-4">Leave Dates (ခွင့်ယူခဲ့သည့်ရက်များ)</th>
-                    <th class="py-3.5 px-4 text-right">Daily Breakdown</th>
+                  <tr class="border-b border-emerald-500/25 text-emerald-300 text-sm sm:text-base font-bold uppercase tracking-wide bg-emerald-950/50">
+                    <th class="py-4 px-5">Translator</th>
+                    <th class="py-4 px-5">Active Days &amp; Hours</th>
+                    <th class="py-4 px-5">Videos Done / Target</th>
+                    <th class="py-4 px-5">Leave Dates (ခွင့်ယူခဲ့သည့်ရက်များ)</th>
+                    <th class="py-4 px-5 text-right">Daily Breakdown</th>
                   </tr>
                 </thead>
-                <tbody id="monthlySummaryTableBody" class="divide-y divide-emerald-500/15"></tbody>
+                <tbody id="monthlySummaryTableBody" class="divide-y divide-emerald-500/20"></tbody>
               </table>
             </div>
           </div>
 
-          <div id="monthlyDailyDetailCard" class="hidden ats-glass rounded-2xl p-5 sm:p-6 space-y-4 border border-emerald-400/30">
-            <div class="flex items-center justify-between gap-2">
-              <h4 id="monthlyDailyDetailTitle" class="text-base sm:text-lg font-bold text-white">Daily Breakdown</h4>
-              <button type="button" id="closeMonthlyDetailBtn" class="px-3 py-1.5 rounded-lg bg-emerald-900/60 border border-emerald-500/30 text-xs sm:text-sm text-emerald-200 font-semibold">Close</button>
+          <div id="monthlyDailyDetailCard" class="hidden ats-glass rounded-2xl p-5 sm:p-6 space-y-5 border border-emerald-400/35">
+            <div class="flex items-center justify-between gap-3">
+              <h4 id="monthlyDailyDetailTitle" class="text-lg sm:text-xl font-bold text-white">Daily Breakdown</h4>
+              <button type="button" id="closeMonthlyDetailBtn" class="px-4 py-2 rounded-xl bg-emerald-900/60 hover:bg-emerald-800/70 border border-emerald-500/30 text-sm text-emerald-200 font-semibold transition">Close</button>
             </div>
-            <div class="overflow-x-auto">
-              <table class="w-full text-left border-collapse text-sm sm:text-base leading-relaxed min-w-[680px]">
+            <div class="overflow-x-auto rounded-xl border border-emerald-500/15">
+              <table class="w-full text-left border-collapse text-base sm:text-lg leading-relaxed min-w-[820px]">
                 <thead>
-                  <tr class="border-b border-emerald-500/25 text-emerald-300/90 text-xs sm:text-sm uppercase tracking-wide bg-emerald-950/40">
-                    <th class="py-3 px-4">Date</th>
-                    <th class="py-3 px-4">Active Hours (24h)</th>
-                    <th class="py-3 px-4">Sessions</th>
-                    <th class="py-3 px-4">Videos Done / Limit</th>
-                    <th class="py-3 px-4">Leave / Status</th>
+                  <tr class="border-b border-emerald-500/25 text-emerald-300 text-sm sm:text-base font-bold uppercase tracking-wide bg-emerald-950/50">
+                    <th class="py-4 px-5">Date</th>
+                    <th class="py-4 px-5">Active Hours (24h)</th>
+                    <th class="py-4 px-5">Sessions</th>
+                    <th class="py-4 px-5">Videos Done / Limit</th>
+                    <th class="py-4 px-5">Leave / Status</th>
                   </tr>
                 </thead>
-                <tbody id="monthlyDailyDetailBody" class="divide-y divide-emerald-500/15"></tbody>
+                <tbody id="monthlyDailyDetailBody" class="divide-y divide-emerald-500/20"></tbody>
               </table>
             </div>
           </div>
@@ -1333,6 +1343,164 @@
         </div>
       </section>
 
+      <!-- ==================== TAB 6: STAFF ID CARD (CHINESE JADE EMERALD VIBE) ==================== -->
+      <section id="tab-idcard" class="hidden space-y-6">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+          <!-- Left: Live Chinese Jade-Emerald Bilingual ID Card Preview -->
+          <div class="lg:col-span-5 flex flex-col items-center space-y-4">
+            <div id="staffIdCardPreview" class="relative w-full max-w-[380px] rounded-[24px] p-[3px] shadow-2xl shadow-emerald-950/80" style="background: linear-gradient(135deg, #fbbf24 0%, #92400e 45%, #fde68a 75%, #b45309 100%);">
+              <div class="relative rounded-[21px] overflow-hidden px-5 py-6 text-white" style="background: radial-gradient(circle at 50% 18%, rgba(16, 185, 129, 0.28), transparent 62%), linear-gradient(165deg, #022c22 0%, #064e3b 52%, #022c22 100%);">
+                <div class="pointer-events-none absolute inset-2.5 rounded-2xl border border-amber-400/35"></div>
+                <svg class="pointer-events-none absolute top-3.5 left-3.5 w-7 h-7 text-amber-400/75" viewBox="0 0 32 32" fill="none">
+                  <path d="M2 18V2h16M6 14V6h8M2 10h4v4" stroke="currentColor" stroke-width="1.8"/>
+                </svg>
+                <svg class="pointer-events-none absolute top-3.5 right-3.5 w-7 h-7 text-amber-400/75" viewBox="0 0 32 32" fill="none">
+                  <path d="M30 18V2H14M26 14V6h-8M30 10h-4v4" stroke="currentColor" stroke-width="1.8"/>
+                </svg>
+                <svg class="pointer-events-none absolute bottom-3.5 left-3.5 w-7 h-7 text-amber-400/75" viewBox="0 0 32 32" fill="none">
+                  <path d="M2 14v16h16M6 18v8h8M2 22h4v-4" stroke="currentColor" stroke-width="1.8"/>
+                </svg>
+                <svg class="pointer-events-none absolute bottom-3.5 right-3.5 w-7 h-7 text-amber-400/75" viewBox="0 0 32 32" fill="none">
+                  <path d="M30 14v16H14M26 18v8h-8M30 22h-4v-4" stroke="currentColor" stroke-width="1.8"/>
+                </svg>
+
+                <div class="relative z-10 flex items-start justify-between gap-2 pb-3 border-b border-amber-400/25">
+                  <div>
+                    <div class="text-[11px] font-extrabold tracking-[0.22em] text-amber-300 uppercase">ASIAN TREASURE STUDIO</div>
+                    <div class="text-sm font-bold text-emerald-100 mt-0.5">ဝန်ထမ်းကတ် • STAFF ID CARD</div>
+                  </div>
+                  <div class="w-10 h-10 rounded-lg border-2 border-amber-400/80 bg-rose-900/75 flex flex-col items-center justify-center shrink-0 shadow-md">
+                    <span class="text-[11px] font-black text-amber-200 leading-none">ATS</span>
+                    <span class="text-[9px] font-bold text-amber-300/90 leading-none mt-0.5">印</span>
+                  </div>
+                </div>
+
+                <div class="relative z-10 flex flex-col items-center mt-5 mb-4">
+                  <div class="w-32 h-36 rounded-2xl p-1 bg-gradient-to-b from-amber-300 via-amber-500 to-amber-700 shadow-lg">
+                    <div class="w-full h-full rounded-xl overflow-hidden bg-[#031913] flex flex-col items-center justify-center text-center relative">
+                      <img id="idCardPhotoImg" src="" alt="Staff Photo" class="hidden w-full h-full object-cover" />
+                      <div id="idCardPhotoPlaceholder" class="flex flex-col items-center justify-center px-2 text-emerald-300/60">
+                        <i data-lucide="user-round" class="w-10 h-10 mb-1.5 text-amber-300/60"></i>
+                        <span class="text-[10px] font-semibold leading-tight">Photo Pending<br/>(ပုံထည့်ရန်)</span>
+                      </div>
+                    </div>
+                  </div>
+                  <div id="idCardDisplayName" class="mt-3 text-xl font-extrabold text-white tracking-wide text-center">-</div>
+                  <div id="idCardStaffCode" class="mt-1 px-3 py-0.5 rounded-full text-xs font-mono font-bold bg-amber-500/20 border border-amber-400/45 text-amber-200">ATS-000</div>
+                </div>
+
+                <div class="relative z-10 space-y-2.5 rounded-2xl bg-[#021f17]/75 border border-emerald-400/20 p-3.5 text-xs sm:text-sm">
+                  <div class="flex items-start justify-between gap-2 border-b border-emerald-500/15 pb-2">
+                    <span class="text-amber-300/90 font-semibold shrink-0">ရာထူး / Position</span>
+                    <span id="idCardPosition" class="text-right font-bold text-white">-</span>
+                  </div>
+                  <div class="flex items-start justify-between gap-2 border-b border-emerald-500/15 pb-2">
+                    <span class="text-amber-300/90 font-semibold shrink-0">ဌာန / Department</span>
+                    <span id="idCardDepartment" class="text-right font-semibold text-emerald-100">-</span>
+                  </div>
+                  <div class="flex items-start justify-between gap-2 border-b border-emerald-500/15 pb-2">
+                    <span class="text-amber-300/90 font-semibold shrink-0">ဝင်ရောက်ရက် / Join Date</span>
+                    <span id="idCardJoinDate" class="text-right font-mono font-semibold text-cyan-200">-</span>
+                  </div>
+                  <div class="flex items-start justify-between gap-2 border-b border-emerald-500/15 pb-2">
+                    <span class="text-amber-300/90 font-semibold shrink-0">လုပ်သက် / Tenure</span>
+                    <span id="idCardTenure" class="text-right font-semibold text-emerald-200">-</span>
+                  </div>
+                  <div class="flex items-center justify-between gap-2 pt-0.5">
+                    <span class="text-amber-300/90 font-semibold shrink-0">အခြေအနေ / Status</span>
+                    <span id="idCardStatusBadge" class="text-right font-bold">-</span>
+                  </div>
+                </div>
+
+                <div class="relative z-10 mt-4 pt-3 border-t border-amber-400/25 flex items-center justify-between text-[10px] text-amber-200/80">
+                  <span>ATS Official Portal</span>
+                  <span>မြစိမ်းရောင် ဝန်ထမ်းကတ်</span>
+                </div>
+              </div>
+            </div>
+
+            <button type="button" id="downloadIdCardBtn" class="w-full max-w-[380px] py-3 rounded-xl bg-gradient-to-r from-amber-400 to-amber-600 hover:from-amber-300 hover:to-amber-500 text-emerald-950 font-extrabold text-sm shadow-lg shadow-amber-500/20 transition flex items-center justify-center gap-2">
+              <i data-lucide="download" class="w-4 h-4"></i>
+              Download Staff ID Card (PNG)
+            </button>
+          </div>
+
+          <!-- Right: Staff ID Card System Panel -->
+          <div class="lg:col-span-7 ats-glass rounded-2xl p-5 sm:p-6 space-y-5 border border-amber-400/25">
+            <div>
+              <h2 class="text-lg sm:text-xl font-bold text-white flex items-center gap-2">
+                <i data-lucide="id-card" class="w-5 h-5 text-amber-300"></i>
+                Staff ID Card System (ဝန်ထမ်းကတ် စီမံခန့်ခွဲမှု)
+              </h2>
+              <p class="text-xs sm:text-sm text-emerald-200/80 mt-1">
+                မြစိမ်းရောင် Chinese Vibe ဝန်ထမ်းကတ် (မြန်မာ + English) • Owner နှင့် ဝန်ထမ်းအားလုံး၏ Join Date နှင့် အစမ်းခန့်ကာလအပေါ် အခြေခံ၍ အလိုအလျောက် တွက်ချက်ပြသပေးပါသည်။
+              </p>
+            </div>
+
+            <div id="ownerIdCardSelectorWrap" class="hidden space-y-2">
+              <label class="block text-xs sm:text-sm font-semibold text-amber-300">ကတ်ကြည့်ရှု / ပြင်ဆင်မည့်သူ ရွေးချယ်ရန် (Owner Only)</label>
+              <select id="idCardTargetSelect" class="w-full px-3.5 py-2.5 rounded-xl bg-[#031913] border border-amber-400/35 text-sm text-white font-semibold focus:outline-none focus:border-amber-300"></select>
+            </div>
+
+            <div class="rounded-2xl bg-emerald-950/50 border border-emerald-500/25 p-4 space-y-3">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div>
+                  <h3 class="text-sm sm:text-base font-bold text-white">Staff Photo Upload (ဝန်ထမ်းပုံ ထည့်သွင်းရန်)</h3>
+                  <p id="idCardPhotoHint" class="text-xs text-emerald-300/80 mt-0.5">တစ်ကြိမ် Upload တင်ပြီးပါက Server ပေါ်တွင် အပြီးတိုင် သိမ်းဆည်းပေးပါမည်။</p>
+                </div>
+                <span id="idCardPhotoLockBadge" class="hidden px-2.5 py-1 rounded-full text-[11px] font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-400/35">✓ Photo Saved</span>
+              </div>
+              <div class="flex flex-wrap items-center gap-3">
+                <label id="idCardPhotoUploadLabel" class="cursor-pointer px-4 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-emerald-950 font-bold text-xs sm:text-sm transition inline-flex items-center gap-2">
+                  <i data-lucide="image-plus" class="w-4 h-4"></i>
+                  <span id="idCardPhotoBtnText">Upload Photo (ပုံတင်မည်)</span>
+                  <input id="idCardPhotoInput" type="file" accept="image/*" class="hidden" />
+                </label>
+                <button type="button" id="idCardClearPhotoBtn" class="hidden px-3.5 py-2.5 rounded-xl bg-rose-950/60 hover:bg-rose-900/70 border border-rose-500/40 text-xs font-semibold text-rose-200 transition">
+                  Remove Photo
+                </button>
+              </div>
+            </div>
+
+            <form id="ownerIdCardEditForm" class="hidden space-y-4 pt-2 border-t border-emerald-500/20">
+              <h3 class="text-sm sm:text-base font-bold text-amber-300">Owner Card Details Editor</h3>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                <div>
+                  <label class="block text-xs font-semibold text-emerald-300 mb-1">အမည် (Display Name)</label>
+                  <input id="idEditName" type="text" required class="w-full px-3 py-2 rounded-xl bg-[#031913] border border-emerald-500/30 text-sm text-white" />
+                </div>
+                <div>
+                  <label class="block text-xs font-semibold text-emerald-300 mb-1">ဝန်ထမ်းအမှတ် (Staff ID)</label>
+                  <input id="idEditCode" type="text" required placeholder="ATS-001" class="w-full px-3 py-2 rounded-xl bg-[#031913] border border-emerald-500/30 text-sm text-white font-mono" />
+                </div>
+                <div>
+                  <label class="block text-xs font-semibold text-emerald-300 mb-1">ရာထူး (Position - MM / EN)</label>
+                  <input id="idEditPosition" type="text" required placeholder="Translator / ဘာသာပြန်" class="w-full px-3 py-2 rounded-xl bg-[#031913] border border-emerald-500/30 text-sm text-white" />
+                </div>
+                <div>
+                  <label class="block text-xs font-semibold text-emerald-300 mb-1">ဌာန (Department - MM / EN)</label>
+                  <input id="idEditDepartment" type="text" required placeholder="Translation & Dubbing / ဘာသာပြန်ဌာန" class="w-full px-3 py-2 rounded-xl bg-[#031913] border border-emerald-500/30 text-sm text-white" />
+                </div>
+                <div>
+                  <label class="block text-xs font-semibold text-emerald-300 mb-1">စတင်ဝင်ရောက်ရက် (Join Date)</label>
+                  <input id="idEditJoinDate" type="date" class="w-full px-3 py-2 rounded-xl bg-[#031913] border border-emerald-500/30 text-sm text-white" />
+                </div>
+                <div>
+                  <label class="block text-xs font-semibold text-emerald-300 mb-1">အခြေအနေ (Employment Status)</label>
+                  <select id="idEditEmpStatus" class="w-full px-3 py-2 rounded-xl bg-[#031913] border border-emerald-500/30 text-sm text-white">
+                    <option value="probation">Probation (အစမ်းခန့်ကာလ)</option>
+                    <option value="permanent">Permanent (အမြဲတမ်းဝန်ထမ်း)</option>
+                  </select>
+                </div>
+              </div>
+              <button type="submit" class="w-full py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-emerald-950 font-bold text-sm transition">
+                Save ID Card Details
+              </button>
+            </form>
+          </div>
+        </div>
+      </section>
+
     </main>
   </div>
 
@@ -1847,8 +2015,8 @@
         document.getElementById('currentUserName').textContent = currentUser.displayName;
         document.getElementById('currentUserRole').textContent = currentUser.isOwner ? 'Owner • Free Use (Unlimited)' : `Translator • ${currentUser.dailyLimit}/day`;
         document.getElementById('leaveTranslatorInput').value = currentUser.displayName;
-        document.getElementById('leaveStartDate').value = getTodayISO();
-        document.getElementById('leaveEndDate').value = getTodayISO();
+        const leaveDateEl = document.getElementById('leaveDate');
+        if (leaveDateEl) leaveDateEl.value = getTodayISO();
         const joinInput = document.getElementById('newAdminJoinDate');
         if (joinInput && !joinInput.value) joinInput.value = getTodayISO();
 
@@ -1889,11 +2057,12 @@
         syncStudioCoverFromActiveTicket(true);
         renderSubtitleCues();
         renderAgreement();
+        renderIdCardPanel();
       }
 
       // ==================== NAVIGATION TABS ====================
       function switchTab(tabName) {
-        ['attendance', 'tickets', 'studio', 'agreement', 'admins'].forEach((t) => {
+        ['attendance', 'tickets', 'studio', 'agreement', 'idcard', 'admins'].forEach((t) => {
           const sec = document.getElementById(`tab-${t}`);
           if (sec) sec.classList.toggle('hidden', t !== tabName);
         });
@@ -1908,6 +2077,8 @@
         if (tabName === 'studio') {
           syncStudioCoverFromActiveTicket(false);
           requestAnimationFrame(applyVideoEditStyles);
+        } else if (tabName === 'idcard') {
+          renderIdCardPanel();
         }
       }
 
@@ -2271,26 +2442,26 @@
             const tr = document.createElement('tr');
             tr.className = 'hover:bg-emerald-900/25 transition-colors';
             tr.innerHTML = `
-              <td class="py-3.5 px-4 font-semibold text-white text-sm sm:text-base">${escapeHtml(rec.translator)}</td>
-              <td class="py-3.5 px-4 text-emerald-200 font-mono text-sm">${escapeHtml(rec.date)}</td>
-              <td class="py-3.5 px-4 font-mono text-xs sm:text-sm">
-                <div class="text-emerald-300 font-semibold">${escapeHtml(rec.inTime)} / <span class="text-amber-300">${escapeHtml(isOpen ? 'Working' : (rec.outTime || '—'))}</span></div>
-                <div class="text-xs text-emerald-400/80 mt-0.5 max-w-[240px] truncate" title="${escapeHtml(sessionsSummary)}">${rec.sessions.length} session(s): ${escapeHtml(sessionsSummary)}</div>
+              <td class="py-5 px-5 font-bold text-white text-base sm:text-lg whitespace-nowrap">${escapeHtml(rec.translator)}</td>
+              <td class="py-5 px-5 text-emerald-200 font-mono text-base whitespace-nowrap">${escapeHtml(rec.date)}</td>
+              <td class="py-5 px-5 font-mono text-sm sm:text-base leading-relaxed">
+                <div class="text-emerald-300 font-bold">${escapeHtml(rec.inTime)} / <span class="text-amber-300">${escapeHtml(isOpen ? 'Working' : (rec.outTime || '—'))}</span></div>
+                <div class="text-sm text-emerald-400/85 mt-1 leading-relaxed">${rec.sessions.length} session(s): ${escapeHtml(sessionsSummary)}</div>
               </td>
-              <td class="py-3.5 px-4 font-mono text-sm text-cyan-300 font-semibold">${activeStr} <span class="text-xs text-emerald-400/70">/ 24h</span></td>
-              <td class="py-3.5 px-4">
-                <span class="px-2.5 py-1 rounded-lg text-xs sm:text-sm font-bold ${bonus > 0 ? 'bg-amber-500/20 text-amber-300 border border-amber-400/40' : (met ? 'bg-emerald-500/25 text-emerald-300 border border-emerald-400/40' : 'bg-cyan-500/20 text-cyan-300 border border-cyan-400/30')}">
+              <td class="py-5 px-5 font-mono text-base text-cyan-300 font-bold whitespace-nowrap">${activeStr} <span class="text-sm text-emerald-400/75 font-normal">/ 24h</span></td>
+              <td class="py-5 px-5 whitespace-nowrap">
+                <span class="inline-block px-3 py-1.5 rounded-xl text-sm sm:text-base font-bold ${bonus > 0 ? 'bg-amber-500/20 text-amber-300 border border-amber-400/40' : (met ? 'bg-emerald-500/25 text-emerald-300 border border-emerald-400/40' : 'bg-cyan-500/20 text-cyan-300 border border-cyan-400/30')}">
                   ${done} / ${limit} ${bonus > 0 ? `(+${bonus})` : (met ? '✓' : '')}
                 </span>
               </td>
-              <td class="py-3.5 px-4 text-xs sm:text-sm ${bonus > 0 ? 'text-amber-300 font-bold' : (shortfall > 0 ? 'text-rose-300 font-bold' : 'text-emerald-400 font-semibold')}">
-                ${bonus > 0 ? `<span class="px-2.5 py-1 rounded-full bg-amber-500/20 border border-amber-400/40 text-amber-200">+${bonus} Bonus</span>` : (shortfall > 0 ? `<span class="px-2.5 py-1 rounded-full bg-rose-500/20 border border-rose-400/40 text-rose-200">လို: ${shortfall} ပုဒ်</span>` : 'Target Met ✓')}
+              <td class="py-5 px-5 text-sm sm:text-base whitespace-nowrap ${bonus > 0 ? 'text-amber-300 font-bold' : (shortfall > 0 ? 'text-rose-300 font-bold' : 'text-emerald-400 font-semibold')}">
+                ${bonus > 0 ? `<span class="inline-block px-3 py-1.5 rounded-full bg-amber-500/20 border border-amber-400/40 text-amber-200">+${bonus} Bonus</span>` : (shortfall > 0 ? `<span class="inline-block px-3 py-1.5 rounded-full bg-rose-500/20 border border-rose-400/40 text-rose-200">လို: ${shortfall} ပုဒ်</span>` : '<span class="text-emerald-300 font-bold">Target Met ✓</span>')}
               </td>
-              <td class="py-3.5 px-4">
-                <span class="px-2.5 py-1 rounded-full text-xs font-semibold ${statusCls}">${escapeHtml(statusText)}</span>
+              <td class="py-5 px-5 whitespace-nowrap">
+                <span class="inline-block px-3 py-1.5 rounded-full text-sm font-semibold ${statusCls}">${escapeHtml(statusText)}</span>
               </td>
-              <td class="py-3.5 px-4 text-right">
-                ${isOwner ? `<button type="button" data-del-att="${rec.id}" title="Delete record" class="inline-flex items-center justify-center p-2 rounded-lg bg-rose-950/50 hover:bg-rose-900/70 border border-rose-500/30 text-rose-300 transition"><i data-lucide="trash-2" class="w-4 h-4"></i></button>` : '—'}
+              <td class="py-5 px-5 text-right">
+                ${isOwner ? `<button type="button" data-del-att="${rec.id}" title="Delete record" class="inline-flex items-center justify-center p-2.5 rounded-xl bg-rose-950/50 hover:bg-rose-900/70 border border-rose-500/30 text-rose-300 transition"><i data-lucide="trash-2" class="w-4 h-4"></i></button>` : '—'}
               </td>
             `;
             tbody.appendChild(tr);
@@ -2654,20 +2825,22 @@
           const tr = document.createElement('tr');
           tr.className = 'hover:bg-emerald-900/25 transition-colors';
           tr.innerHTML = `
-            <td class="py-3.5 px-4 font-semibold text-white text-sm sm:text-base">${escapeHtml(adm.displayName)}</td>
-            <td class="py-3.5 px-4">
-              <span class="font-mono font-bold text-cyan-300 text-sm sm:text-base">${formatMinutesHM(totalMins)}</span>
-              <span class="text-xs sm:text-sm text-emerald-300/80 ml-1.5">(${attList.length} active days)</span>
+            <td class="py-5 px-5 font-bold text-white text-base sm:text-lg whitespace-nowrap">${escapeHtml(adm.displayName)}</td>
+            <td class="py-5 px-5 leading-relaxed">
+              <div class="font-mono font-bold text-cyan-300 text-base sm:text-lg">${formatMinutesHM(totalMins)}</div>
+              <div class="text-sm text-emerald-300/85 mt-1">${attList.length} active days</div>
             </td>
-            <td class="py-3.5 px-4">
-              <span class="px-2.5 py-1 rounded-lg text-xs sm:text-sm font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-400/30">${totalVideos} videos</span>
-              <span class="text-xs sm:text-sm text-emerald-400/80 ml-1.5">/ ${totalTarget || 0} target</span>
-              ${totalBonus > 0 ? `<span class="ml-1.5 px-2.5 py-0.5 rounded-full text-xs font-bold bg-amber-500/20 text-amber-300 border border-amber-400/35">+${totalBonus} Bonus</span>` : ''}
-              ${totalMissing > 0 ? `<span class="ml-1.5 px-2.5 py-0.5 rounded-full text-xs font-bold bg-rose-500/20 text-rose-200 border border-rose-400/35">လို ${totalMissing} ပုဒ်</span>` : ''}
+            <td class="py-5 px-5">
+              <div class="flex flex-wrap items-center gap-2 leading-relaxed">
+                <span class="px-3 py-1 rounded-xl text-sm sm:text-base font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-400/30">${totalVideos} videos</span>
+                <span class="text-sm sm:text-base text-emerald-400/85">/ ${totalTarget || 0} target</span>
+                ${totalBonus > 0 ? `<span class="px-3 py-1 rounded-full text-sm font-bold bg-amber-500/20 text-amber-300 border border-amber-400/35">+${totalBonus} Bonus</span>` : ''}
+                ${totalMissing > 0 ? `<span class="px-3 py-1 rounded-full text-sm font-bold bg-rose-500/20 text-rose-200 border border-rose-400/35">လို ${totalMissing} ပုဒ်</span>` : ''}
+              </div>
             </td>
-            <td class="py-3.5 px-4 text-xs sm:text-sm ${leaveDates.length > 0 ? 'text-amber-300 font-semibold' : 'text-emerald-400/75'}">${escapeHtml(leaveShort)}</td>
-            <td class="py-3.5 px-4 text-right">
-              <button type="button" data-monthly-detail="${escapeHtml(adm.username)}" class="px-3 py-1.5 rounded-lg bg-emerald-500/20 hover:bg-emerald-500/35 border border-emerald-400/35 text-emerald-200 text-xs sm:text-sm font-semibold transition">
+            <td class="py-5 px-5 text-sm sm:text-base leading-relaxed ${leaveDates.length > 0 ? 'text-amber-300 font-semibold' : 'text-emerald-400/75'}">${escapeHtml(leaveShort)}</td>
+            <td class="py-5 px-5 text-right whitespace-nowrap">
+              <button type="button" data-monthly-detail="${escapeHtml(adm.username)}" class="px-4 py-2 rounded-xl bg-emerald-500/20 hover:bg-emerald-500/35 border border-emerald-400/35 text-emerald-200 text-sm sm:text-base font-semibold transition">
                 View Daily
               </button>
             </td>
@@ -2725,11 +2898,11 @@
             const tr = document.createElement('tr');
             tr.className = 'hover:bg-emerald-900/20';
             tr.innerHTML = `
-              <td class="py-3 px-4 text-emerald-200 font-mono text-sm">${d}</td>
-              <td class="py-3 px-4 text-cyan-300 font-mono font-semibold text-sm">${activeStr}</td>
-              <td class="py-3 px-4 text-emerald-300/85 font-mono text-xs sm:text-sm">${escapeHtml(sessStr)}</td>
-              <td class="py-3 px-4 text-white font-semibold text-sm">${vidStr}</td>
-              <td class="py-3 px-4 text-sm ${leaveInfo ? 'text-amber-300 font-semibold' : 'text-emerald-300/85'}">${escapeHtml(statusStr)}</td>
+              <td class="py-4 px-5 text-emerald-200 font-mono text-base whitespace-nowrap">${d}</td>
+              <td class="py-4 px-5 text-cyan-300 font-mono font-bold text-base whitespace-nowrap">${activeStr}</td>
+              <td class="py-4 px-5 text-emerald-300/90 font-mono text-sm sm:text-base leading-relaxed">${escapeHtml(sessStr)}</td>
+              <td class="py-4 px-5 text-white font-bold text-base whitespace-nowrap">${vidStr}</td>
+              <td class="py-4 px-5 text-base leading-relaxed ${leaveInfo ? 'text-amber-300 font-semibold' : 'text-emerald-300/90'}">${escapeHtml(statusStr)}</td>
             `;
             detailBody.appendChild(tr);
           });
@@ -2790,14 +2963,20 @@
                <button type="button" data-lv-action="Rejected" data-lv-id="${lv.id}" class="text-amber-400 font-semibold px-1.5">Reject</button>`
             : '';
 
+          const dateLabel = (!lv.endDate || lv.startDate === lv.endDate)
+            ? `${escapeHtml(lv.startDate)} (Full Day)`
+            : `${escapeHtml(lv.startDate)} → ${escapeHtml(lv.endDate)}`;
           const tr = document.createElement('tr');
           tr.className = 'hover:bg-emerald-900/25';
           tr.innerHTML = `
-            <td class="py-2.5 px-3 font-medium text-white">${escapeHtml(lv.translator)}</td>
-            <td class="py-2.5 px-3"><div class="text-emerald-200">${escapeHtml(lv.type)}</div><div class="text-[11px] text-emerald-400/75">${escapeHtml(lv.startDate)} → ${escapeHtml(lv.endDate)}</div></td>
-            <td class="py-2.5 px-3 text-emerald-100/90 max-w-xs">${escapeHtml(lv.reason)}</td>
-            <td class="py-2.5 px-3">${badge}</td>
-            <td class="py-2.5 px-3 text-right whitespace-nowrap">${actions}</td>
+            <td class="py-3 px-3.5 font-medium text-white">${escapeHtml(lv.translator)}</td>
+            <td class="py-3 px-3.5">
+              <div class="text-emerald-200 font-medium">${escapeHtml(lv.type)}</div>
+              <div class="text-xs text-emerald-400/80 mt-0.5">${dateLabel}</div>
+            </td>
+            <td class="py-3 px-3.5 text-emerald-100/90 max-w-xs leading-relaxed">${escapeHtml(lv.reason)}</td>
+            <td class="py-3 px-3.5">${badge}</td>
+            <td class="py-3 px-3.5 text-right whitespace-nowrap">${actions}</td>
           `;
           tbody.appendChild(tr);
         });
@@ -2809,13 +2988,15 @@
           showToast('Leave permission is disabled by Owner.', 'error');
           return;
         }
+        const selectedDate = document.getElementById('leaveDate').value;
         leaveRecords.unshift({
           id: 'lv-' + Date.now(),
           username: currentUser.username,
           translator: currentUser.displayName,
+          duration: 'Full Day (တစ်ရက်လုံးစာ)',
           type: document.getElementById('leaveType').value,
-          startDate: document.getElementById('leaveStartDate').value,
-          endDate: document.getElementById('leaveEndDate').value,
+          startDate: selectedDate,
+          endDate: selectedDate,
           reason: document.getElementById('leaveReason').value.trim(),
           status: 'Pending'
         });
@@ -2823,7 +3004,8 @@
         renderLeaves();
         e.target.reset();
         document.getElementById('leaveTranslatorInput').value = currentUser.displayName;
-        showToast('Leave request submitted!');
+        document.getElementById('leaveDate').value = getTodayISO();
+        showToast('Full-day leave request submitted!');
       });
 
       document.getElementById('leaveTableBody').addEventListener('click', (e) => {
@@ -4900,6 +5082,421 @@
         renderAgreement();
         showToast('ATS ဝန်ခံကတိစာချုပ် လက်မှတ်ထိုးသိမ်းဆည်းပြီးပါပြီ!');
       });
+
+      // ==================== STAFF ID CARD SYSTEM (CHINESE JADE EMERALD VIBE) ====================
+      const STORAGE_OWNER_CARD_KEY = 'ats_owner_card_v1';
+      let ownerCardProfile = loadStorage(STORAGE_OWNER_CARD_KEY, {
+        id: '__OWNER__',
+        displayName: 'Owner',
+        staffId: 'ATS-000',
+        role: 'Owner & Founder / ပိုင်ရှင်',
+        department: 'Executive Management / စီမံခန့်ခွဲမှု',
+        joinDate: '2025-01-01',
+        employmentStatus: 'permanent',
+        photoUrl: ''
+      });
+      let selectedIdCardKey = '__OWNER__';
+
+      function saveOwnerCardProfile() {
+        saveStorageLocal(STORAGE_OWNER_CARD_KEY, ownerCardProfile);
+        fsWriteCollectionDoc('owner_card', [ownerCardProfile]);
+      }
+
+      async function loadOwnerCardFromFirestore() {
+        if (!fbIdToken) return;
+        try {
+          const url = `https://firestore.googleapis.com/v1/projects/${encodeURIComponent(ATS_FIREBASE_CONFIG.projectId)}/databases/(default)/documents/ats_portal/owner_card`;
+          const resp = await fetch(url, { headers: { 'Authorization': `Bearer ${fbIdToken}` } });
+          if (resp.ok) {
+            const data = await resp.json();
+            const parsed = fsToJsValue(data.fields?.items);
+            if (Array.isArray(parsed) && parsed[0]) {
+              ownerCardProfile = { ...ownerCardProfile, ...parsed[0] };
+              saveStorageLocal(STORAGE_OWNER_CARD_KEY, ownerCardProfile);
+              renderIdCardPanel();
+            }
+          }
+        } catch (e) {}
+      }
+
+      function getCardDataForTarget(targetKey) {
+        if (targetKey === '__OWNER__') {
+          return {
+            isOwnerCard: true,
+            key: '__OWNER__',
+            displayName: ownerCardProfile.displayName || 'Owner',
+            staffId: ownerCardProfile.staffId || 'ATS-000',
+            role: ownerCardProfile.role || 'Owner & Founder / ပိုင်ရှင်',
+            department: ownerCardProfile.department || 'Executive Management / စီမံခန့်ခွဲမှု',
+            joinDate: ownerCardProfile.joinDate || '2025-01-01',
+            employmentStatus: ownerCardProfile.employmentStatus || 'permanent',
+            photoUrl: ownerCardProfile.photoUrl || ''
+          };
+        }
+        const idx = adminAccounts.findIndex((a) => a.id === targetKey || a.username.toLowerCase() === String(targetKey).toLowerCase());
+        const adm = idx >= 0 ? adminAccounts[idx] : null;
+        if (!adm) return null;
+        return {
+          isOwnerCard: false,
+          adm,
+          key: adm.id,
+          displayName: adm.displayName || adm.username,
+          staffId: adm.staffId || `ATS-${String(idx + 1).padStart(3, '0')}`,
+          role: adm.role || 'Translator / ဘာသာပြန်',
+          department: adm.department || 'Translation & Dubbing / ဘာသာပြန်ဌာန',
+          joinDate: adm.joinDate || '',
+          employmentStatus: adm.employmentStatus || 'probation',
+          photoUrl: adm.photoUrl || ''
+        };
+      }
+
+      function renderIdCardPanel() {
+        if (!currentUser) return;
+        const isOwner = Boolean(currentUser.isOwner);
+        const selWrap = document.getElementById('ownerIdCardSelectorWrap');
+        const sel = document.getElementById('idCardTargetSelect');
+        const editForm = document.getElementById('ownerIdCardEditForm');
+
+        if (isOwner) {
+          selWrap?.classList.remove('hidden');
+          editForm?.classList.remove('hidden');
+          if (sel) {
+            const opts = [
+              { key: '__OWNER__', label: `${ownerCardProfile.displayName || 'Owner'} (Owner • ${ownerCardProfile.staffId || 'ATS-000'})` },
+              ...adminAccounts.map((a, i) => ({
+                key: a.id,
+                label: `${a.displayName} (${a.role || 'Translator'} • ${a.staffId || `ATS-${String(i + 1).padStart(3, '0')}`})`
+              }))
+            ];
+            if (!opts.some((o) => o.key === selectedIdCardKey)) selectedIdCardKey = '__OWNER__';
+            sel.innerHTML = opts.map((o) => `<option value="${escapeHtml(o.key)}">${escapeHtml(o.label)}</option>`).join('');
+            sel.value = selectedIdCardKey;
+          }
+        } else {
+          selWrap?.classList.add('hidden');
+          editForm?.classList.add('hidden');
+          const myAdm = adminAccounts.find((a) => a.username.toLowerCase() === currentUser.username.toLowerCase());
+          selectedIdCardKey = myAdm ? myAdm.id : '';
+        }
+
+        const card = getCardDataForTarget(selectedIdCardKey);
+        if (!card) return;
+
+        const info = computeTenureInfo(card.joinDate, card.employmentStatus);
+        document.getElementById('idCardDisplayName').textContent = card.displayName;
+        document.getElementById('idCardStaffCode').textContent = card.staffId;
+        document.getElementById('idCardPosition').textContent = card.role;
+        document.getElementById('idCardDepartment').textContent = card.department;
+        document.getElementById('idCardJoinDate').textContent = card.joinDate || 'Not Set';
+        document.getElementById('idCardTenure').textContent = card.isOwnerCard ? 'Founder / Permanent' : info.tenureText;
+
+        const statusEl = document.getElementById('idCardStatusBadge');
+        if (info.isPermanent || card.isOwnerCard) {
+          statusEl.innerHTML = '<span class="px-2 py-0.5 rounded-full bg-emerald-500/25 text-emerald-200 border border-emerald-400/40 text-xs">✓ Permanent (အမြဲတမ်း)</span>';
+        } else {
+          statusEl.innerHTML = '<span class="px-2 py-0.5 rounded-full bg-amber-500/25 text-amber-200 border border-amber-400/40 text-xs">⏳ Probation (အစမ်းခန့်)</span>';
+        }
+
+        const imgEl = document.getElementById('idCardPhotoImg');
+        const phEl = document.getElementById('idCardPhotoPlaceholder');
+        const lockBadge = document.getElementById('idCardPhotoLockBadge');
+        const uploadLabel = document.getElementById('idCardPhotoUploadLabel');
+        const btnText = document.getElementById('idCardPhotoBtnText');
+        const clearBtn = document.getElementById('idCardClearPhotoBtn');
+        const hintEl = document.getElementById('idCardPhotoHint');
+
+        if (card.photoUrl) {
+          imgEl.src = card.photoUrl;
+          imgEl.classList.remove('hidden');
+          phEl.classList.add('hidden');
+          lockBadge.classList.remove('hidden');
+          if (isOwner) {
+            uploadLabel.classList.remove('hidden');
+            btnText.textContent = 'Change Photo (ပုံပြောင်းမည်)';
+            clearBtn.classList.remove('hidden');
+            hintEl.textContent = 'Owner အနေဖြင့် ဝန်ထမ်းပုံကို လိုအပ်သလို ပြင်ဆင်/ဖျက်နိုင်ပါသည်။';
+          } else {
+            uploadLabel.classList.add('hidden');
+            clearBtn.classList.add('hidden');
+            hintEl.textContent = 'ဝန်ထမ်းပုံ တင်ပြီးဖြစ်ပါသည်။ ပြင်ဆင်လိုပါက Owner ထံ ဆက်သွယ်ပါ။';
+          }
+        } else {
+          imgEl.src = '';
+          imgEl.classList.add('hidden');
+          phEl.classList.remove('hidden');
+          lockBadge.classList.add('hidden');
+          uploadLabel.classList.remove('hidden');
+          btnText.textContent = 'Upload Photo (ပုံတင်မည်)';
+          clearBtn.classList.add('hidden');
+          hintEl.textContent = 'တစ်ကြိမ် Upload တင်ပြီးပါက Server ပေါ်တွင် အပြီးတိုင် သိမ်းဆည်းပေးပါမည်။';
+        }
+
+        if (isOwner) {
+          document.getElementById('idEditName').value = card.displayName;
+          document.getElementById('idEditCode').value = card.staffId;
+          document.getElementById('idEditPosition').value = card.role;
+          document.getElementById('idEditDepartment').value = card.department;
+          document.getElementById('idEditJoinDate').value = card.joinDate || '';
+          document.getElementById('idEditEmpStatus').value = card.employmentStatus || 'probation';
+        }
+        if (window.lucide) lucide.createIcons();
+      }
+
+      document.getElementById('idCardTargetSelect')?.addEventListener('change', (e) => {
+        selectedIdCardKey = e.target.value;
+        renderIdCardPanel();
+      });
+
+      async function compressAndUploadCardPhoto(file) {
+        try {
+          const fd = new FormData();
+          fd.append('file', file);
+          fd.append('upload_preset', 'ats_unsigned');
+          fd.append('folder', 'ats_staff_cards');
+          const res = await fetch(`https://api.cloudinary.com/v1_1/${ATS_DRAMA_CLOUDINARY_CLOUD}/image/upload`, {
+            method: 'POST',
+            body: fd
+          });
+          if (res.ok) {
+            const data = await res.json();
+            if (data.secure_url) return data.secure_url;
+          }
+        } catch (err) {}
+        return await new Promise((resolve, reject) => {
+          const reader = new FileReader();
+          reader.onload = () => {
+            const img = new Image();
+            img.onload = () => {
+              const canvas = document.createElement('canvas');
+              const maxW = 420;
+              const scale = Math.min(1, maxW / img.width);
+              canvas.width = Math.round(img.width * scale);
+              canvas.height = Math.round(img.height * scale);
+              canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height);
+              resolve(canvas.toDataURL('image/jpeg', 0.85));
+            };
+            img.onerror = reject;
+            img.src = reader.result;
+          };
+          reader.onerror = reject;
+          reader.readAsDataURL(file);
+        });
+      }
+
+      document.getElementById('idCardPhotoInput')?.addEventListener('change', async (e) => {
+        const file = e.target.files?.[0];
+        if (!file) return;
+        const card = getCardDataForTarget(selectedIdCardKey);
+        if (!card) return;
+        if (!currentUser?.isOwner && card.photoUrl) {
+          showToast('ပုံတစ်ကြိမ် တင်ပြီးဖြစ်၍ Owner သာ ပြောင်းလဲနိုင်ပါသည်။', 'error');
+          return;
+        }
+        showToast('ပုံကို Upload တင်နေပါသည်...');
+        try {
+          const url = await compressAndUploadCardPhoto(file);
+          if (card.isOwnerCard) {
+            ownerCardProfile.photoUrl = url;
+            saveOwnerCardProfile();
+          } else {
+            card.adm.photoUrl = url;
+            saveStorage(STORAGE_ADMINS_KEY, adminAccounts);
+          }
+          renderIdCardPanel();
+          showToast('ဝန်ထမ်းကတ်ပုံ အပြီးတိုင် သိမ်းဆည်းပြီးပါပြီ!');
+        } catch (err) {
+          showToast('ပုံ Upload မအောင်မြင်ပါ။ ထပ်မံကြိုးစားပါ။', 'error');
+        }
+        e.target.value = '';
+      });
+
+      document.getElementById('idCardClearPhotoBtn')?.addEventListener('click', () => {
+        if (!currentUser?.isOwner) return;
+        const card = getCardDataForTarget(selectedIdCardKey);
+        if (!card) return;
+        if (card.isOwnerCard) {
+          ownerCardProfile.photoUrl = '';
+          saveOwnerCardProfile();
+        } else {
+          card.adm.photoUrl = '';
+          saveStorage(STORAGE_ADMINS_KEY, adminAccounts);
+        }
+        renderIdCardPanel();
+        showToast('ပုံကို ဖယ်ရှားပြီးပါပြီ။');
+      });
+
+      document.getElementById('ownerIdCardEditForm')?.addEventListener('submit', (e) => {
+        e.preventDefault();
+        if (!currentUser?.isOwner) return;
+        const card = getCardDataForTarget(selectedIdCardKey);
+        if (!card) return;
+        const name = document.getElementById('idEditName').value.trim();
+        const code = document.getElementById('idEditCode').value.trim();
+        const pos = document.getElementById('idEditPosition').value.trim();
+        const dept = document.getElementById('idEditDepartment').value.trim();
+        const joinDate = document.getElementById('idEditJoinDate').value;
+        const empStatus = document.getElementById('idEditEmpStatus').value;
+
+        if (card.isOwnerCard) {
+          ownerCardProfile.displayName = name;
+          ownerCardProfile.staffId = code;
+          ownerCardProfile.role = pos;
+          ownerCardProfile.department = dept;
+          ownerCardProfile.joinDate = joinDate;
+          ownerCardProfile.employmentStatus = empStatus;
+          saveOwnerCardProfile();
+        } else {
+          card.adm.displayName = name;
+          card.adm.staffId = code;
+          card.adm.role = pos;
+          card.adm.department = dept;
+          card.adm.joinDate = joinDate;
+          card.adm.employmentStatus = empStatus;
+          saveStorage(STORAGE_ADMINS_KEY, adminAccounts);
+          renderAdminAccounts();
+        }
+        renderIdCardPanel();
+        showToast('ဝန်ထမ်းကတ် အချက်အလက်များ သိမ်းဆည်းပြီးပါပြီ!');
+      });
+
+      document.getElementById('downloadIdCardBtn')?.addEventListener('click', async () => {
+        const card = getCardDataForTarget(selectedIdCardKey);
+        if (!card) return;
+        const info = computeTenureInfo(card.joinDate, card.employmentStatus);
+        const canvas = document.createElement('canvas');
+        canvas.width = 760;
+        canvas.height = 1120;
+        const ctx = canvas.getContext('2d');
+
+        // Gold outer border
+        const goldGrad = ctx.createLinearGradient(0, 0, 760, 1120);
+        goldGrad.addColorStop(0, '#fbbf24');
+        goldGrad.addColorStop(0.5, '#92400e');
+        goldGrad.addColorStop(1, '#fde68a');
+        ctx.fillStyle = goldGrad;
+        ctx.fillRect(0, 0, 760, 1120);
+
+        // Jade Emerald inner background
+        const jadeGrad = ctx.createLinearGradient(0, 0, 0, 1120);
+        jadeGrad.addColorStop(0, '#022c22');
+        jadeGrad.addColorStop(0.55, '#064e3b');
+        jadeGrad.addColorStop(1, '#022c22');
+        ctx.fillStyle = jadeGrad;
+        ctx.fillRect(10, 10, 740, 1100);
+
+        // Inner gold frame
+        ctx.strokeStyle = 'rgba(251, 191, 36, 0.45)';
+        ctx.lineWidth = 3;
+        ctx.strokeRect(28, 28, 704, 1064);
+
+        // Header text
+        ctx.fillStyle = '#fcd34d';
+        ctx.font = 'bold 22px Inter, sans-serif';
+        ctx.fillText('ASIAN TREASURE STUDIO', 54, 84);
+        ctx.fillStyle = '#d1fae5';
+        ctx.font = 'bold 26px Inter, sans-serif';
+        ctx.fillText('ဝန်ထမ်းကတ် • STAFF ID CARD', 54, 122);
+
+        // Red/Gold seal
+        ctx.fillStyle = '#881337';
+        ctx.fillRect(626, 56, 76, 76);
+        ctx.strokeStyle = '#fbbf24';
+        ctx.lineWidth = 3;
+        ctx.strokeRect(626, 56, 76, 76);
+        ctx.fillStyle = '#fde68a';
+        ctx.font = 'bold 22px Inter, sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText('ATS', 664, 92);
+        ctx.font = 'bold 18px serif';
+        ctx.fillText('印', 664, 118);
+
+        // Photo box
+        const px = 250, py = 175, pw = 260, ph = 300;
+        ctx.fillStyle = '#031913';
+        ctx.fillRect(px, py, pw, ph);
+        ctx.strokeStyle = '#fbbf24';
+        ctx.lineWidth = 6;
+        ctx.strokeRect(px, py, pw, ph);
+        if (card.photoUrl) {
+          try {
+            const pImg = await new Promise((res, rej) => {
+              const im = new Image();
+              im.crossOrigin = 'anonymous';
+              im.onload = () => res(im);
+              im.onerror = rej;
+              im.src = card.photoUrl;
+            });
+            const scale = Math.max(pw / pImg.width, ph / pImg.height);
+            const dw = pImg.width * scale;
+            const dh = pImg.height * scale;
+            ctx.save();
+            ctx.beginPath();
+            ctx.rect(px + 3, py + 3, pw - 6, ph - 6);
+            ctx.clip();
+            ctx.drawImage(pImg, px + (pw - dw) / 2, py + (ph - dh) / 2, dw, dh);
+            ctx.restore();
+          } catch (err) {}
+        } else {
+          ctx.fillStyle = '#6ee7b7';
+          ctx.font = 'bold 22px Inter, sans-serif';
+          ctx.fillText('Photo Pending', 380, 330);
+        }
+
+        // Name & ID
+        ctx.fillStyle = '#ffffff';
+        ctx.font = 'bold 38px Inter, sans-serif';
+        ctx.fillText(card.displayName, 380, 535);
+        ctx.fillStyle = '#fde68a';
+        ctx.font = 'bold 24px monospace';
+        ctx.fillText(card.staffId, 380, 575);
+
+        // Info panel
+        ctx.fillStyle = 'rgba(2, 31, 23, 0.85)';
+        ctx.fillRect(54, 610, 652, 410);
+        ctx.strokeStyle = 'rgba(52, 211, 153, 0.25)';
+        ctx.lineWidth = 2;
+        ctx.strokeRect(54, 610, 652, 410);
+
+        const rows = [
+          ['ရာထူး / Position', card.role],
+          ['ဌာန / Department', card.department],
+          ['ဝင်ရောက်ရက် / Join Date', card.joinDate || 'Not Set'],
+          ['လုပ်သက် / Tenure', card.isOwnerCard ? 'Founder / Permanent' : info.tenureText],
+          ['အခြေအနေ / Status', (info.isPermanent || card.isOwnerCard) ? 'Permanent (အမြဲတမ်း)' : 'Probation (အစမ်းခန့်)']
+        ];
+        rows.forEach(([lbl, val], i) => {
+          const y = 675 + i * 74;
+          ctx.textAlign = 'left';
+          ctx.fillStyle = '#fcd34d';
+          ctx.font = 'bold 21px Inter, sans-serif';
+          ctx.fillText(lbl, 82, y);
+          ctx.textAlign = 'right';
+          ctx.fillStyle = '#ffffff';
+          ctx.font = 'bold 22px Inter, sans-serif';
+          ctx.fillText(String(val).slice(0, 34), 678, y);
+          if (i < rows.length - 1) {
+            ctx.strokeStyle = 'rgba(16, 185, 129, 0.2)';
+            ctx.beginPath();
+            ctx.moveTo(82, y + 24);
+            ctx.lineTo(678, y + 24);
+            ctx.stroke();
+          }
+        });
+
+        ctx.textAlign = 'center';
+        ctx.fillStyle = 'rgba(253, 230, 138, 0.85)';
+        ctx.font = 'bold 18px Inter, sans-serif';
+        ctx.fillText('ATS Official Portal • မြစိမ်းရောင် ဝန်ထမ်းကတ်', 380, 1062);
+
+        const link = document.createElement('a');
+        link.download = `ATS_Staff_ID_${card.displayName.replace(/\s+/g, '_')}.png`;
+        link.href = canvas.toDataURL('image/png');
+        link.click();
+        showToast('Staff ID Card PNG ဒေါင်းလုဒ်ဆွဲပြီးပါပြီ!');
+      });
+
+      // Load Owner Card from Firestore on startup if signed in
+      setTimeout(() => { loadOwnerCardFromFirestore(); }, 1500);
 
     })();
   </script>
