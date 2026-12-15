@@ -399,25 +399,30 @@
             </p>
           </div>
           <div class="flex flex-col gap-2.5 shrink-0">
-            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 sm:gap-3">
+            <div class="grid grid-cols-2 sm:grid-cols-5 gap-2.5 sm:gap-3">
               <div class="ats-card rounded-xl px-3.5 py-2.5 text-center">
-                <div class="text-[11px] text-emerald-300/75">Active Today</div>
-                <div id="ownerActiveTodayCount" class="text-lg font-bold text-cyan-300 mt-0.5">0</div>
+                <div class="text-xs text-emerald-300/80">Active Today</div>
+                <div id="ownerActiveTodayCount" class="text-xl font-bold text-cyan-300 mt-0.5">0</div>
               </div>
               <div class="ats-card rounded-xl px-3.5 py-2.5 text-center">
-                <div class="text-[11px] text-emerald-300/75">Timed Out</div>
-                <div id="ownerCheckedOutTodayCount" class="text-lg font-bold text-emerald-300 mt-0.5">0</div>
+                <div class="text-xs text-emerald-300/80">Timed Out</div>
+                <div id="ownerCheckedOutTodayCount" class="text-xl font-bold text-emerald-300 mt-0.5">0</div>
               </div>
               <div class="ats-card rounded-xl px-3.5 py-2.5 text-center">
-                <div class="text-[11px] text-emerald-300/75">Pending Leaves</div>
-                <div id="ownerPendingLeavesCount" class="text-lg font-bold text-amber-300 mt-0.5">0</div>
+                <div class="text-xs text-emerald-300/80">Pending Leaves</div>
+                <div id="ownerPendingLeavesCount" class="text-xl font-bold text-amber-300 mt-0.5">0</div>
               </div>
-              <div class="ats-card rounded-xl px-3.5 py-2.5 text-center border border-amber-400/30 bg-amber-500/10">
-                <div class="text-[11px] text-amber-200/85">Today's Bonus</div>
-                <div id="ownerBonusTodayCount" class="text-lg font-bold text-amber-300 mt-0.5">+0</div>
+              <div class="ats-card rounded-xl px-3.5 py-2.5 text-center border border-rose-400/30 bg-rose-500/10">
+                <div class="text-xs text-rose-200/90">Today's Shortfall</div>
+                <div id="ownerShortfallTodayCount" class="text-xl font-bold text-rose-300 mt-0.5">0</div>
+              </div>
+              <div class="ats-card rounded-xl px-3.5 py-2.5 text-center border border-amber-400/30 bg-amber-500/10 col-span-2 sm:col-span-1">
+                <div class="text-xs text-amber-200/90">Today's Bonus</div>
+                <div id="ownerBonusTodayCount" class="text-xl font-bold text-amber-300 mt-0.5">+0</div>
               </div>
             </div>
-            <div id="ownerBonusTodayList" class="hidden flex flex-wrap items-center gap-1.5 text-[11px] text-amber-200/90"></div>
+            <div id="ownerBonusTodayList" class="hidden flex flex-wrap items-center gap-2 text-xs text-amber-200/95"></div>
+            <div id="ownerShortfallTodayList" class="hidden flex flex-wrap items-center gap-2 text-xs text-rose-200/95"></div>
           </div>
         </div>
 
@@ -522,20 +527,20 @@
           </div>
 
           <div class="overflow-x-auto">
-            <table class="w-full text-left border-collapse text-xs sm:text-sm">
+            <table class="w-full text-left border-collapse text-sm sm:text-base leading-relaxed min-w-[780px]">
               <thead>
-                <tr class="border-b border-emerald-500/20 text-emerald-300/80 text-xs uppercase">
-                  <th class="py-2.5 px-3">Translator</th>
-                  <th class="py-2.5 px-3">Date</th>
-                  <th class="py-2.5 px-3">Time In / Out (Sessions)</th>
-                  <th class="py-2.5 px-3">Active (24h)</th>
-                  <th class="py-2.5 px-3">Auto Done / Limit</th>
-                  <th class="py-2.5 px-3">Shortfall / Bonus</th>
-                  <th class="py-2.5 px-3">Status</th>
-                  <th class="py-2.5 px-3 text-right">Action</th>
+                <tr class="border-b border-emerald-500/25 text-emerald-300/90 text-xs sm:text-sm uppercase tracking-wide bg-emerald-950/40">
+                  <th class="py-3.5 px-4">Translator</th>
+                  <th class="py-3.5 px-4">Date</th>
+                  <th class="py-3.5 px-4">Time In / Out (Sessions)</th>
+                  <th class="py-3.5 px-4">Active (24h)</th>
+                  <th class="py-3.5 px-4">Auto Done / Limit</th>
+                  <th class="py-3.5 px-4">Shortfall / Bonus</th>
+                  <th class="py-3.5 px-4">Status</th>
+                  <th class="py-3.5 px-4 text-right">Action</th>
                 </tr>
               </thead>
-              <tbody id="attendanceTableBody" class="divide-y divide-emerald-500/10"></tbody>
+              <tbody id="attendanceTableBody" class="divide-y divide-emerald-500/15"></tbody>
             </table>
           </div>
         </div>
@@ -627,38 +632,38 @@
             </div>
 
             <div class="overflow-x-auto">
-              <table class="w-full text-left border-collapse text-xs sm:text-sm">
+              <table class="w-full text-left border-collapse text-sm sm:text-base leading-relaxed min-w-[720px]">
                 <thead>
-                  <tr class="border-b border-emerald-500/20 text-emerald-300/80 text-xs uppercase">
-                    <th class="py-2.5 px-3">Translator</th>
-                    <th class="py-2.5 px-3">Active Days &amp; Hours</th>
-                    <th class="py-2.5 px-3">Videos Done / Target</th>
-                    <th class="py-2.5 px-3">Leave Dates (ခွင့်ယူခဲ့သည့်ရက်များ)</th>
-                    <th class="py-2.5 px-3 text-right">Daily Breakdown</th>
+                  <tr class="border-b border-emerald-500/25 text-emerald-300/90 text-xs sm:text-sm uppercase tracking-wide bg-emerald-950/40">
+                    <th class="py-3.5 px-4">Translator</th>
+                    <th class="py-3.5 px-4">Active Days &amp; Hours</th>
+                    <th class="py-3.5 px-4">Videos Done / Target</th>
+                    <th class="py-3.5 px-4">Leave Dates (ခွင့်ယူခဲ့သည့်ရက်များ)</th>
+                    <th class="py-3.5 px-4 text-right">Daily Breakdown</th>
                   </tr>
                 </thead>
-                <tbody id="monthlySummaryTableBody" class="divide-y divide-emerald-500/10"></tbody>
+                <tbody id="monthlySummaryTableBody" class="divide-y divide-emerald-500/15"></tbody>
               </table>
             </div>
           </div>
 
-          <div id="monthlyDailyDetailCard" class="hidden ats-glass rounded-2xl p-4 sm:p-5 space-y-3 border border-emerald-400/30">
+          <div id="monthlyDailyDetailCard" class="hidden ats-glass rounded-2xl p-5 sm:p-6 space-y-4 border border-emerald-400/30">
             <div class="flex items-center justify-between gap-2">
-              <h4 id="monthlyDailyDetailTitle" class="text-sm font-bold text-white">Daily Breakdown</h4>
-              <button type="button" id="closeMonthlyDetailBtn" class="px-2.5 py-1 rounded-lg bg-emerald-900/60 border border-emerald-500/30 text-xs text-emerald-200">Close</button>
+              <h4 id="monthlyDailyDetailTitle" class="text-base sm:text-lg font-bold text-white">Daily Breakdown</h4>
+              <button type="button" id="closeMonthlyDetailBtn" class="px-3 py-1.5 rounded-lg bg-emerald-900/60 border border-emerald-500/30 text-xs sm:text-sm text-emerald-200 font-semibold">Close</button>
             </div>
             <div class="overflow-x-auto">
-              <table class="w-full text-left border-collapse text-xs">
+              <table class="w-full text-left border-collapse text-sm sm:text-base leading-relaxed min-w-[680px]">
                 <thead>
-                  <tr class="border-b border-emerald-500/20 text-emerald-300/80 uppercase">
-                    <th class="py-2 px-3">Date</th>
-                    <th class="py-2 px-3">Active Hours (24h)</th>
-                    <th class="py-2 px-3">Sessions</th>
-                    <th class="py-2 px-3">Videos Done / Limit</th>
-                    <th class="py-2 px-3">Leave / Status</th>
+                  <tr class="border-b border-emerald-500/25 text-emerald-300/90 text-xs sm:text-sm uppercase tracking-wide bg-emerald-950/40">
+                    <th class="py-3 px-4">Date</th>
+                    <th class="py-3 px-4">Active Hours (24h)</th>
+                    <th class="py-3 px-4">Sessions</th>
+                    <th class="py-3 px-4">Videos Done / Limit</th>
+                    <th class="py-3 px-4">Leave / Status</th>
                   </tr>
                 </thead>
-                <tbody id="monthlyDailyDetailBody" class="divide-y divide-emerald-500/10"></tbody>
+                <tbody id="monthlyDailyDetailBody" class="divide-y divide-emerald-500/15"></tbody>
               </table>
             </div>
           </div>
@@ -724,6 +729,12 @@
               <label class="block font-semibold text-emerald-300 mb-1">Cover Photo (Upload from Device)</label>
               <input id="ticketCoverInput" type="file" accept="image/*" class="w-full px-2 py-1.5 rounded-xl bg-[#031913] border border-emerald-500/30 text-emerald-200" />
             </div>
+            <div class="flex flex-col justify-end">
+              <label class="flex items-center gap-2.5 px-3 py-2 rounded-xl bg-amber-500/10 border border-amber-400/35 cursor-pointer select-none">
+                <input id="ticketSyncDrama" type="checkbox" checked class="w-4 h-4 accent-amber-400 rounded" />
+                <span class="text-xs font-semibold text-amber-200">Sync Series to ATS Drama (Owner Approval)</span>
+              </label>
+            </div>
             <div class="sm:col-span-2 lg:col-span-3 flex justify-end">
               <button type="submit" class="px-5 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-emerald-950 font-bold text-xs transition">
                 Issue Ticket Now
@@ -751,18 +762,18 @@
             </div>
           </div>
           <div class="overflow-x-auto">
-            <table class="w-full text-left border-collapse text-xs">
+            <table class="w-full text-left border-collapse text-sm sm:text-base leading-relaxed min-w-[740px]">
               <thead>
-                <tr class="border-b border-emerald-500/20 text-emerald-300/80 uppercase">
-                  <th class="py-2 px-3">Date &amp; Time</th>
-                  <th class="py-2 px-3">Translator</th>
-                  <th class="py-2 px-3">Ticket / Drama</th>
-                  <th class="py-2 px-3">Episode / File</th>
-                  <th class="py-2 px-3">Saved To</th>
-                  <th id="workHistoryActionTh" class="hidden py-2 px-3 text-right">Action</th>
+                <tr class="border-b border-emerald-500/25 text-emerald-300/90 text-xs sm:text-sm uppercase tracking-wide bg-emerald-950/40">
+                  <th class="py-3.5 px-4">Date &amp; Time</th>
+                  <th class="py-3.5 px-4">Translator</th>
+                  <th class="py-3.5 px-4">Ticket / Drama</th>
+                  <th class="py-3.5 px-4">Episode / File</th>
+                  <th class="py-3.5 px-4">Saved To</th>
+                  <th id="workHistoryActionTh" class="hidden py-3.5 px-4 text-right">Action</th>
                 </tr>
               </thead>
-              <tbody id="workHistoryBody" class="divide-y divide-emerald-500/10"></tbody>
+              <tbody id="workHistoryBody" class="divide-y divide-emerald-500/15"></tbody>
             </table>
           </div>
         </div>
@@ -992,16 +1003,30 @@
 
           <!-- SHEET 6: EXPORT & AUTO-COMPLETE EPISODE -->
           <div id="sheet-export" class="hidden space-y-3 text-xs">
-            <div id="exportProgressText" class="text-emerald-200/90">Exporting &amp; downloading your finished video automatically logs +1 to your Ticket, Work History &amp; Attendance.</div>
+            <div id="exportProgressText" class="text-emerald-200/90">Exporting automatically logs +1 to your Ticket, Work History &amp; Attendance. Choose Phone Download or Send to ATS Drama (Owner Approval).</div>
+            <div class="grid grid-cols-3 gap-2 bg-[#031913]/80 border border-emerald-500/25 rounded-xl p-2">
+              <div class="col-span-2">
+                <label class="block text-[10px] text-emerald-300/80 mb-0.5">ATS Drama Series Title</label>
+                <input id="exportDramaSeriesInput" type="text" placeholder="Auto from Ticket" class="w-full px-2.5 py-1.5 rounded-lg bg-[#05231c] border border-emerald-500/30 text-white text-xs" />
+              </div>
+              <div>
+                <label class="block text-[10px] text-emerald-300/80 mb-0.5">Episode #</label>
+                <input id="exportDramaEpInput" type="number" min="1" value="1" class="w-full px-2.5 py-1.5 rounded-lg bg-[#05231c] border border-emerald-500/30 text-white text-xs" />
+              </div>
+            </div>
             <div id="exportProgressBarWrap" class="hidden w-full h-2 bg-[#031913] rounded-full overflow-hidden">
               <div id="exportProgressBar" class="h-full bg-emerald-400 transition-all duration-150" style="width: 0%"></div>
             </div>
-            <div class="flex flex-wrap gap-2">
-              <button type="button" id="downloadSubtitledVideoBtn" class="flex-1 py-2.5 px-3 rounded-xl bg-gradient-to-r from-emerald-400 to-emerald-600 hover:from-emerald-300 hover:to-emerald-500 text-emerald-950 font-bold transition flex items-center justify-center gap-1.5">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+              <button type="button" id="downloadSubtitledVideoBtn" class="py-2.5 px-3 rounded-xl bg-gradient-to-r from-emerald-400 to-emerald-600 hover:from-emerald-300 hover:to-emerald-500 text-emerald-950 font-bold transition flex items-center justify-center gap-1.5">
                 <i data-lucide="download" class="w-4 h-4"></i>
-                Export &amp; Download Video
+                Export &amp; Download to Phone
               </button>
-              <button type="button" id="cancelExportBtn" class="hidden py-2.5 px-3 rounded-xl bg-rose-500/20 border border-rose-400/40 text-rose-200 font-bold">Cancel</button>
+              <button type="button" id="exportSendToDramaBtn" class="py-2.5 px-3 rounded-xl bg-gradient-to-r from-amber-400 to-amber-500 hover:from-amber-300 hover:to-amber-400 text-emerald-950 font-bold transition flex items-center justify-center gap-1.5">
+                <i data-lucide="send" class="w-4 h-4"></i>
+                Export &amp; Send to ATS Drama
+              </button>
+              <button type="button" id="cancelExportBtn" class="hidden sm:col-span-2 py-2.5 px-3 rounded-xl bg-rose-500/20 border border-rose-400/40 text-rose-200 font-bold">Cancel</button>
             </div>
           </div>
         </div>
@@ -2244,28 +2269,28 @@
                 ? 'bg-amber-500/20 text-amber-300'
                 : 'bg-cyan-500/20 text-cyan-300';
             const tr = document.createElement('tr');
-            tr.className = 'hover:bg-emerald-900/25';
+            tr.className = 'hover:bg-emerald-900/25 transition-colors';
             tr.innerHTML = `
-              <td class="py-2.5 px-3 font-medium text-white">${escapeHtml(rec.translator)}</td>
-              <td class="py-2.5 px-3 text-emerald-200">${escapeHtml(rec.date)}</td>
-              <td class="py-2.5 px-3 font-mono text-[11px]">
-                <div class="text-emerald-300">${escapeHtml(rec.inTime)} / <span class="text-amber-300">${escapeHtml(isOpen ? 'Working' : (rec.outTime || '—'))}</span></div>
-                <div class="text-[10px] text-emerald-400/70 truncate max-w-[170px]" title="${escapeHtml(sessionsSummary)}">${rec.sessions.length} session(s): ${escapeHtml(sessionsSummary)}</div>
+              <td class="py-3.5 px-4 font-semibold text-white text-sm sm:text-base">${escapeHtml(rec.translator)}</td>
+              <td class="py-3.5 px-4 text-emerald-200 font-mono text-sm">${escapeHtml(rec.date)}</td>
+              <td class="py-3.5 px-4 font-mono text-xs sm:text-sm">
+                <div class="text-emerald-300 font-semibold">${escapeHtml(rec.inTime)} / <span class="text-amber-300">${escapeHtml(isOpen ? 'Working' : (rec.outTime || '—'))}</span></div>
+                <div class="text-xs text-emerald-400/80 mt-0.5 max-w-[240px] truncate" title="${escapeHtml(sessionsSummary)}">${rec.sessions.length} session(s): ${escapeHtml(sessionsSummary)}</div>
               </td>
-              <td class="py-2.5 px-3 font-mono text-xs text-cyan-300 font-semibold">${activeStr} <span class="text-[10px] text-emerald-400/60">/ 24h</span></td>
-              <td class="py-2.5 px-3">
-                <span class="px-2 py-0.5 rounded-md text-[11px] font-bold ${bonus > 0 ? 'bg-amber-500/20 text-amber-300 border border-amber-400/40' : (met ? 'bg-emerald-500/25 text-emerald-300 border border-emerald-400/40' : 'bg-cyan-500/20 text-cyan-300 border border-cyan-400/30')}">
+              <td class="py-3.5 px-4 font-mono text-sm text-cyan-300 font-semibold">${activeStr} <span class="text-xs text-emerald-400/70">/ 24h</span></td>
+              <td class="py-3.5 px-4">
+                <span class="px-2.5 py-1 rounded-lg text-xs sm:text-sm font-bold ${bonus > 0 ? 'bg-amber-500/20 text-amber-300 border border-amber-400/40' : (met ? 'bg-emerald-500/25 text-emerald-300 border border-emerald-400/40' : 'bg-cyan-500/20 text-cyan-300 border border-cyan-400/30')}">
                   ${done} / ${limit} ${bonus > 0 ? `(+${bonus})` : (met ? '✓' : '')}
                 </span>
               </td>
-              <td class="py-2.5 px-3 text-xs ${bonus > 0 ? 'text-amber-300 font-bold' : (shortfall > 0 ? 'text-amber-300 font-semibold' : 'text-emerald-400')}">
-                ${bonus > 0 ? `<span class="px-2 py-0.5 rounded-full bg-amber-500/20 border border-amber-400/40 text-amber-200">+${bonus} Bonus</span>` : (shortfall > 0 ? `-${shortfall} missing` : 'Target Met ✓')}
+              <td class="py-3.5 px-4 text-xs sm:text-sm ${bonus > 0 ? 'text-amber-300 font-bold' : (shortfall > 0 ? 'text-rose-300 font-bold' : 'text-emerald-400 font-semibold')}">
+                ${bonus > 0 ? `<span class="px-2.5 py-1 rounded-full bg-amber-500/20 border border-amber-400/40 text-amber-200">+${bonus} Bonus</span>` : (shortfall > 0 ? `<span class="px-2.5 py-1 rounded-full bg-rose-500/20 border border-rose-400/40 text-rose-200">လို: ${shortfall} ပုဒ်</span>` : 'Target Met ✓')}
               </td>
-              <td class="py-2.5 px-3">
-                <span class="px-2 py-0.5 rounded-full text-[11px] font-semibold ${statusCls}">${escapeHtml(statusText)}</span>
+              <td class="py-3.5 px-4">
+                <span class="px-2.5 py-1 rounded-full text-xs font-semibold ${statusCls}">${escapeHtml(statusText)}</span>
               </td>
-              <td class="py-2.5 px-3 text-right">
-                ${isOwner ? `<button type="button" data-del-att="${rec.id}" title="Delete record" class="inline-flex items-center justify-center p-1.5 rounded-lg bg-rose-950/50 hover:bg-rose-900/70 border border-rose-500/30 text-rose-300 transition"><i data-lucide="trash-2" class="w-3.5 h-3.5"></i></button>` : '—'}
+              <td class="py-3.5 px-4 text-right">
+                ${isOwner ? `<button type="button" data-del-att="${rec.id}" title="Delete record" class="inline-flex items-center justify-center p-2 rounded-lg bg-rose-950/50 hover:bg-rose-900/70 border border-rose-500/30 text-rose-300 transition"><i data-lucide="trash-2" class="w-4 h-4"></i></button>` : '—'}
               </td>
             `;
             tbody.appendChild(tr);
@@ -2297,28 +2322,47 @@
           const elPending = document.getElementById('ownerPendingLeavesCount');
           const elBonusToday = document.getElementById('ownerBonusTodayCount');
           const elBonusList = document.getElementById('ownerBonusTodayList');
+          const elShortfallToday = document.getElementById('ownerShortfallTodayCount');
+          const elShortfallList = document.getElementById('ownerShortfallTodayList');
           if (elActive) elActive.textContent = String(activeToday);
           if (elOut) elOut.textContent = String(outToday);
           if (elPending) elPending.textContent = String(pendingLeaves);
 
-          const bonusRecs = todayRecs.filter((r) => {
-            const d = Number(r.videosDone || 0);
-            const l = Number(r.dailyLimit || 10);
-            return d > l;
-          });
+          const bonusRecs = todayRecs.filter((r) => Number(r.videosDone || 0) > Number(r.dailyLimit || 10));
           const totalBonusToday = bonusRecs.reduce((sum, r) => sum + (Number(r.videosDone || 0) - Number(r.dailyLimit || 10)), 0);
           if (elBonusToday) elBonusToday.textContent = `+${totalBonusToday}`;
           if (elBonusList) {
             if (bonusRecs.length > 0) {
               elBonusList.classList.remove('hidden');
-              elBonusList.innerHTML = `<span class="text-amber-300/80 font-semibold mr-1">Overtime Today:</span>` + bonusRecs.map((r) => {
+              elBonusList.innerHTML = `<span class="text-amber-300/90 font-semibold mr-1">Overtime Today:</span>` + bonusRecs.map((r) => {
                 const d = Number(r.videosDone || 0);
                 const l = Number(r.dailyLimit || 10);
-                return `<span class="px-2 py-0.5 rounded-full bg-amber-500/15 border border-amber-400/35 text-amber-200 font-semibold">${escapeHtml(r.translator)}: ${d}/${l} (+${d - l})</span>`;
+                return `<span class="px-2.5 py-0.5 rounded-full bg-amber-500/15 border border-amber-400/35 text-amber-200 font-semibold">${escapeHtml(r.translator)}: ${d}/${l} (+${d - l})</span>`;
               }).join('');
             } else {
               elBonusList.classList.add('hidden');
               elBonusList.innerHTML = '';
+            }
+          }
+
+          const shortfallItems = adminAccounts.filter((a) => !a.isOwner).map((adm) => {
+            const rec = todayRecs.find((r) => r.username === adm.username);
+            const done = rec ? Number(rec.videosDone || 0) : 0;
+            const limit = rec ? Number(rec.dailyLimit || adm.dailyLimit || 10) : Number(adm.dailyLimit || 10);
+            const missing = Math.max(0, limit - done);
+            return { name: adm.displayName, done, limit, missing };
+          }).filter((item) => item.missing > 0);
+          const totalShortfallToday = shortfallItems.reduce((sum, item) => sum + item.missing, 0);
+          if (elShortfallToday) elShortfallToday.textContent = String(totalShortfallToday);
+          if (elShortfallList) {
+            if (shortfallItems.length > 0) {
+              elShortfallList.classList.remove('hidden');
+              elShortfallList.innerHTML = `<span class="text-rose-300/90 font-semibold mr-1">Target မပြည့်သေးသူများ:</span>` + shortfallItems.map((it) =>
+                `<span class="px-2.5 py-0.5 rounded-full bg-rose-500/15 border border-rose-400/35 text-rose-200 font-semibold">${escapeHtml(it.name)}: ${it.done}/${it.limit} (လို ${it.missing} ပုဒ်)</span>`
+              ).join('');
+            } else {
+              elShortfallList.classList.add('hidden');
+              elShortfallList.innerHTML = '';
             }
           }
           return;
@@ -2602,22 +2646,28 @@
             ? `${leaveDates.map((d) => d.slice(5)).join(', ')} (${leaveDates.length}d)`
             : 'None';
 
+          const totalMissing = attList.reduce((acc, r) => {
+            const d = Number(r.videosDone || 0);
+            const l = Number(r.dailyLimit || adm.dailyLimit || 10);
+            return acc + Math.max(0, l - d);
+          }, 0);
           const tr = document.createElement('tr');
-          tr.className = 'hover:bg-emerald-900/25';
+          tr.className = 'hover:bg-emerald-900/25 transition-colors';
           tr.innerHTML = `
-            <td class="py-2.5 px-3 font-medium text-white">${escapeHtml(adm.displayName)}</td>
-            <td class="py-2.5 px-3">
-              <span class="font-mono font-bold text-cyan-300">${formatMinutesHM(totalMins)}</span>
-              <span class="text-[11px] text-emerald-300/70 ml-1">(${attList.length} active days)</span>
+            <td class="py-3.5 px-4 font-semibold text-white text-sm sm:text-base">${escapeHtml(adm.displayName)}</td>
+            <td class="py-3.5 px-4">
+              <span class="font-mono font-bold text-cyan-300 text-sm sm:text-base">${formatMinutesHM(totalMins)}</span>
+              <span class="text-xs sm:text-sm text-emerald-300/80 ml-1.5">(${attList.length} active days)</span>
             </td>
-            <td class="py-2.5 px-3">
-              <span class="px-2 py-0.5 rounded-md text-[11px] font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-400/30">${totalVideos} videos</span>
-              <span class="text-[11px] text-emerald-400/70 ml-1">/ ${totalTarget || 0} target</span>
-              ${totalBonus > 0 ? `<span class="ml-1.5 px-2 py-0.5 rounded-full text-[11px] font-bold bg-amber-500/20 text-amber-300 border border-amber-400/35">+${totalBonus} Bonus</span>` : ''}
+            <td class="py-3.5 px-4">
+              <span class="px-2.5 py-1 rounded-lg text-xs sm:text-sm font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-400/30">${totalVideos} videos</span>
+              <span class="text-xs sm:text-sm text-emerald-400/80 ml-1.5">/ ${totalTarget || 0} target</span>
+              ${totalBonus > 0 ? `<span class="ml-1.5 px-2.5 py-0.5 rounded-full text-xs font-bold bg-amber-500/20 text-amber-300 border border-amber-400/35">+${totalBonus} Bonus</span>` : ''}
+              ${totalMissing > 0 ? `<span class="ml-1.5 px-2.5 py-0.5 rounded-full text-xs font-bold bg-rose-500/20 text-rose-200 border border-rose-400/35">လို ${totalMissing} ပုဒ်</span>` : ''}
             </td>
-            <td class="py-2.5 px-3 text-xs ${leaveDates.length > 0 ? 'text-amber-300 font-semibold' : 'text-emerald-400/70'}">${escapeHtml(leaveShort)}</td>
-            <td class="py-2.5 px-3 text-right">
-              <button type="button" data-monthly-detail="${escapeHtml(adm.username)}" class="px-2.5 py-1 rounded-lg bg-emerald-500/20 hover:bg-emerald-500/35 border border-emerald-400/35 text-emerald-200 text-xs font-semibold transition">
+            <td class="py-3.5 px-4 text-xs sm:text-sm ${leaveDates.length > 0 ? 'text-amber-300 font-semibold' : 'text-emerald-400/75'}">${escapeHtml(leaveShort)}</td>
+            <td class="py-3.5 px-4 text-right">
+              <button type="button" data-monthly-detail="${escapeHtml(adm.username)}" class="px-3 py-1.5 rounded-lg bg-emerald-500/20 hover:bg-emerald-500/35 border border-emerald-400/35 text-emerald-200 text-xs sm:text-sm font-semibold transition">
                 View Daily
               </button>
             </td>
@@ -2669,15 +2719,17 @@
             const dayDone = rec ? Number(rec.videosDone || 0) : 0;
             const dayLimit = rec ? Number(rec.dailyLimit || 10) : 0;
             const dayBonus = rec ? Math.max(0, dayDone - dayLimit) : 0;
-            const vidStr = rec ? (dayBonus > 0 ? `${dayDone} / ${dayLimit} (+${dayBonus} Bonus)` : `${dayDone} / ${dayLimit}`) : '0 / 0';
+            const dayMissing = rec ? Math.max(0, dayLimit - dayDone) : 0;
+            const vidStr = rec ? (dayBonus > 0 ? `${dayDone} / ${dayLimit} (+${dayBonus} Bonus)` : (dayMissing > 0 ? `${dayDone} / ${dayLimit} (လို ${dayMissing} ပုဒ်)` : `${dayDone} / ${dayLimit} ✓`)) : '0 / 0';
             const statusStr = leaveInfo ? `Leave: ${leaveInfo}` : (rec ? rec.status : '—');
             const tr = document.createElement('tr');
+            tr.className = 'hover:bg-emerald-900/20';
             tr.innerHTML = `
-              <td class="py-2 px-3 text-emerald-200 font-mono">${d}</td>
-              <td class="py-2 px-3 text-cyan-300 font-mono font-semibold">${activeStr}</td>
-              <td class="py-2 px-3 text-emerald-300/80 font-mono">${escapeHtml(sessStr)}</td>
-              <td class="py-2 px-3 text-white font-semibold">${vidStr}</td>
-              <td class="py-2 px-3 ${leaveInfo ? 'text-amber-300 font-semibold' : 'text-emerald-300/80'}">${escapeHtml(statusStr)}</td>
+              <td class="py-3 px-4 text-emerald-200 font-mono text-sm">${d}</td>
+              <td class="py-3 px-4 text-cyan-300 font-mono font-semibold text-sm">${activeStr}</td>
+              <td class="py-3 px-4 text-emerald-300/85 font-mono text-xs sm:text-sm">${escapeHtml(sessStr)}</td>
+              <td class="py-3 px-4 text-white font-semibold text-sm">${vidStr}</td>
+              <td class="py-3 px-4 text-sm ${leaveInfo ? 'text-amber-300 font-semibold' : 'text-emerald-300/85'}">${escapeHtml(statusStr)}</td>
             `;
             detailBody.appendChild(tr);
           });
@@ -2830,6 +2882,7 @@
             epRange: `Ep ${startEp} - ${endEp}`,
             sourceUrl: document.getElementById('ticketSourceUrl').value.trim(),
             coverDataUrl,
+            syncToDrama: Boolean(document.getElementById('ticketSyncDrama')?.checked),
             createdAt: getTodayISO()
           };
           tickets.unshift(newTkt);
@@ -2951,6 +3004,10 @@
           activeTicketId = tkt.id;
           const nextEpNum = Number(tkt.startEp || 1) + Number(tkt.doneEps || 0);
           document.getElementById('dramaTitleInput').value = `${tkt.title} — Ep ${nextEpNum}`;
+          const expSeriesEl = document.getElementById('exportDramaSeriesInput');
+          const expEpEl = document.getElementById('exportDramaEpInput');
+          if (expSeriesEl) expSeriesEl.value = tkt.title || '';
+          if (expEpEl) expEpEl.value = String(nextEpNum);
           coverManualOverrideTicketId = null;
           syncStudioCoverFromActiveTicket(true);
           updateStudioActiveTicketBanner();
@@ -3025,14 +3082,14 @@
         }
         list.forEach((h) => {
           const tr = document.createElement('tr');
-          tr.className = 'hover:bg-emerald-900/20';
+          tr.className = 'hover:bg-emerald-900/20 transition-colors';
           tr.innerHTML = `
-            <td class="py-2 px-3 font-mono text-emerald-300">${escapeHtml(h.timestamp)}</td>
-            <td class="py-2 px-3 text-white font-medium">${escapeHtml(h.translator)}</td>
-            <td class="py-2 px-3 text-emerald-200">${escapeHtml(h.ticketTitle)}</td>
-            <td class="py-2 px-3 text-white">${escapeHtml(h.episodeName)}</td>
-            <td class="py-2 px-3"><span class="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 font-semibold">${escapeHtml(h.savedTo)}</span></td>
-            ${isOwner ? `<td class="py-2 px-3 text-right"><button type="button" data-del-hist="${h.id}" title="Delete history" class="inline-flex items-center justify-center p-1.5 rounded-lg bg-rose-950/50 hover:bg-rose-900/70 border border-rose-500/30 text-rose-300 transition"><i data-lucide="trash-2" class="w-3.5 h-3.5"></i></button></td>` : ''}
+            <td class="py-3.5 px-4 font-mono text-emerald-300 text-sm">${escapeHtml(h.timestamp)}</td>
+            <td class="py-3.5 px-4 text-white font-semibold text-sm sm:text-base">${escapeHtml(h.translator)}</td>
+            <td class="py-3.5 px-4 text-emerald-200 text-sm sm:text-base font-medium">${escapeHtml(h.ticketTitle)}</td>
+            <td class="py-3.5 px-4 text-white text-sm sm:text-base">${escapeHtml(h.episodeName)}</td>
+            <td class="py-3.5 px-4"><span class="px-2.5 py-1 rounded-lg bg-emerald-500/20 text-emerald-300 font-semibold text-xs sm:text-sm">${escapeHtml(h.savedTo)}</span></td>
+            ${isOwner ? `<td class="py-3.5 px-4 text-right"><button type="button" data-del-hist="${h.id}" title="Delete history" class="inline-flex items-center justify-center p-2 rounded-lg bg-rose-950/50 hover:bg-rose-900/70 border border-rose-500/30 text-rose-300 transition"><i data-lucide="trash-2" class="w-4 h-4"></i></button></td>` : ''}
           `;
           tbody.appendChild(tr);
         });
@@ -3474,7 +3531,71 @@
         });
       }
 
-      document.getElementById('downloadSubtitledVideoBtn').addEventListener('click', async () => {
+      const ATS_DRAMA_CLOUDINARY_CLOUD = 'qflrcfhj';
+      const ATS_DRAMA_CLOUDINARY_PRESET = 'ats_unsigned';
+      const ATS_DRAMA_FIREBASE_PROJECT = 'ats-website-61aac';
+
+      async function uploadBlobToDramaCloudinary(blob, filename, onProgress) {
+        return new Promise((resolve, reject) => {
+          const formData = new FormData();
+          formData.append('file', blob, filename);
+          formData.append('upload_preset', ATS_DRAMA_CLOUDINARY_PRESET);
+          formData.append('folder', 'ats_drama_pending');
+          const xhr = new XMLHttpRequest();
+          xhr.open('POST', `https://api.cloudinary.com/v1_1/${ATS_DRAMA_CLOUDINARY_CLOUD}/video/upload`, true);
+          xhr.upload.onprogress = (ev) => {
+            if (ev.lengthComputable && onProgress) onProgress(Math.round((ev.loaded / ev.total) * 100));
+          };
+          xhr.onload = () => {
+            if (xhr.status >= 200 && xhr.status < 300) {
+              try {
+                const res = JSON.parse(xhr.responseText);
+                if (res.secure_url) resolve(res);
+                else reject(new Error('Cloudinary returned no URL'));
+              } catch (e) { reject(e); }
+            } else {
+              reject(new Error(`Cloudinary upload failed (${xhr.status})`));
+            }
+          };
+          xhr.onerror = () => reject(new Error('Network error during Cloudinary upload'));
+          xhr.send(formData);
+        });
+      }
+
+      async function submitPendingEpisodeToDrama(payload) {
+        const docId = 'pend_' + Date.now() + '_' + Math.random().toString(36).slice(2, 7);
+        const url = `https://firestore.googleapis.com/v1/projects/${ATS_DRAMA_FIREBASE_PROJECT}/databases/(default)/documents/pending_episodes?documentId=${encodeURIComponent(docId)}`;
+        const epNum = Math.max(1, Number(payload.episodeNumber || 1));
+        const defaultCoins = epNum === 1 ? 0 : 5;
+        const body = {
+          fields: {
+            seriesTitle: { stringValue: String(payload.seriesTitle || 'Untitled Series') },
+            episodeNumber: { integerValue: String(epNum) },
+            title: { stringValue: String(payload.title || `Episode ${epNum}`) },
+            videoUrl: { stringValue: String(payload.videoUrl || '') },
+            coverDataUrl: { stringValue: String(payload.coverDataUrl || '') },
+            durationSec: { integerValue: String(Math.round(Number(payload.durationSec || 0))) },
+            coins: { integerValue: String(defaultCoins) },
+            submittedBy: { stringValue: String(payload.submittedBy || 'Admin') },
+            submittedUsername: { stringValue: String(payload.submittedUsername || 'admin') },
+            ticketId: { stringValue: String(payload.ticketId || '') },
+            status: { stringValue: 'pending' },
+            createdAt: { stringValue: new Date().toISOString() }
+          }
+        };
+        const res = await fetch(url, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(body)
+        });
+        if (!res.ok) {
+          const errTxt = await res.text().catch(() => '');
+          throw new Error(`Drama Firestore error (${res.status}): ${errTxt.slice(0, 120)}`);
+        }
+        return docId;
+      }
+
+      async function runStudioExport(exportMode) {
         if (currentUser && !currentUser.permits?.export) {
           showToast('Export permission is disabled by Owner.', 'error');
           return;
@@ -3486,20 +3607,25 @@
 
         stopPlayback();
         exportCancelled = false;
-        const btn = document.getElementById('downloadSubtitledVideoBtn');
+        const btnDownload = document.getElementById('downloadSubtitledVideoBtn');
+        const btnDrama = document.getElementById('exportSendToDramaBtn');
         const cancelBtn = document.getElementById('cancelExportBtn');
         const statusEl = document.getElementById('exportProgressText');
         const progWrap = document.getElementById('exportProgressBarWrap');
         const progBar = document.getElementById('exportProgressBar');
 
-        btn.disabled = true;
+        if (btnDownload) btnDownload.disabled = true;
+        if (btnDrama) btnDrama.disabled = true;
         cancelBtn.classList.remove('hidden');
         progWrap.classList.remove('hidden');
         progBar.style.width = '0%';
-        statusEl.textContent = 'Preparing fast MP4 export...';
+        statusEl.textContent = exportMode === 'drama'
+          ? 'Preparing MP4 export for ATS Drama...'
+          : 'Preparing fast MP4 export...';
 
         const resetExportUI = (msg, isError) => {
-          btn.disabled = false;
+          if (btnDownload) btnDownload.disabled = false;
+          if (btnDrama) btnDrama.disabled = false;
           cancelBtn.classList.add('hidden');
           activeRecorder = null;
           if (msg) statusEl.textContent = msg;
@@ -3509,17 +3635,63 @@
           }
         };
 
-        const finishAndDownloadBlob = (blob, ext, w, h) => {
+        const finishAndDownloadBlob = async (blob, ext, w, h) => {
+          const title = (document.getElementById('dramaTitleInput').value.trim() || 'ats_drama').replace(/\s+/g, '_');
+          if (exportMode === 'drama') {
+            try {
+              const tkt = tickets.find((t) => t.id === activeTicketId);
+              const seriesInput = document.getElementById('exportDramaSeriesInput')?.value.trim();
+              const epInput = Number(document.getElementById('exportDramaEpInput')?.value || 0);
+              const fallbackEp = tkt ? (Number(tkt.startEp || 1) + Number(tkt.doneEps || 0)) : 1;
+              const seriesTitle = seriesInput || (tkt ? tkt.title : '') || document.getElementById('dramaTitleInput').value.trim() || 'ATS Drama';
+              const episodeNumber = epInput > 0 ? epInput : fallbackEp;
+
+              statusEl.textContent = `Uploading to ATS Drama Cloudinary (0%)...`;
+              progBar.style.width = '10%';
+              const cloudRes = await uploadBlobToDramaCloudinary(blob, `${title}_Ep${episodeNumber}.${ext}`, (pct) => {
+                progBar.style.width = `${Math.max(10, Math.min(90, pct))}%`;
+                statusEl.textContent = `Uploading to ATS Drama Cloudinary (${pct}%)...`;
+              });
+
+              statusEl.textContent = 'Sending to ATS Drama Owner Approval Queue...';
+              progBar.style.width = '95%';
+              await submitPendingEpisodeToDrama({
+                seriesTitle,
+                episodeNumber,
+                title: `Episode ${episodeNumber}`,
+                videoUrl: cloudRes.secure_url,
+                coverDataUrl: tkt?.coverDataUrl || '',
+                durationSec: Number(cloudRes.duration || studioVideo?.duration || 0),
+                submittedBy: currentUser ? currentUser.displayName : 'Admin',
+                submittedUsername: currentUser ? currentUser.username : 'admin',
+                ticketId: tkt ? tkt.id : ''
+              });
+
+              if (btnDownload) btnDownload.disabled = false;
+              if (btnDrama) btnDrama.disabled = false;
+              cancelBtn.classList.add('hidden');
+              activeRecorder = null;
+              progBar.style.width = '100%';
+              statusEl.textContent = `Sent "${seriesTitle} — Ep ${episodeNumber}" to ATS Drama (Pending Owner Approval)!`;
+              logEpisodeCompletion('ATS Drama (Pending)');
+              showToast(`✅ "${seriesTitle} Ep ${episodeNumber}" ကို ATS Drama (Owner Approval) ဆီ ပို့ပြီးပါပြီ (+1)!`);
+            } catch (err) {
+              console.error(err);
+              resetExportUI(`ATS Drama upload failed: ${err.message}`, true);
+            }
+            return;
+          }
+
           const url = URL.createObjectURL(blob);
           const a = document.createElement('a');
-          const title = (document.getElementById('dramaTitleInput').value.trim() || 'ats_drama').replace(/\s+/g, '_');
           a.href = url;
           a.download = `${title}_MM_Sub.${ext}`;
           document.body.appendChild(a);
           a.click();
           a.remove();
           setTimeout(() => URL.revokeObjectURL(url), 30000);
-          btn.disabled = false;
+          if (btnDownload) btnDownload.disabled = false;
+          if (btnDrama) btnDrama.disabled = false;
           cancelBtn.classList.add('hidden');
           activeRecorder = null;
           progBar.style.width = '100%';
@@ -4363,7 +4535,10 @@
           studioVideo.pause();
           resetExportUI('Export failed: ' + (err?.message || 'Unsupported browser codec.'), true);
         }
-      });
+      }
+
+      document.getElementById('downloadSubtitledVideoBtn').addEventListener('click', () => runStudioExport('download'));
+      document.getElementById('exportSendToDramaBtn').addEventListener('click', () => runStudioExport('drama'));
 
       // Subtitles & SRT
       document.getElementById('autoTranslateBtn').addEventListener('click', async () => {
