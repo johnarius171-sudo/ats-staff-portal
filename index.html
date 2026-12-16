@@ -369,6 +369,23 @@
 
       <!-- ==================== TAB 1: ATTENDANCE (AUTO-COUNTED) & LEAVE ==================== -->
       <section id="tab-attendance" class="space-y-5">
+        <!-- STAFF SALARY PAID NOTIFICATION BANNER (Shown when Owner sends Salary & Bonus) -->
+        <div id="staffSalaryNotificationBanner" class="hidden rounded-2xl p-5 sm:p-6 border-2 border-amber-400/60 bg-gradient-to-r from-emerald-950/95 via-[#064e3b]/95 to-amber-950/50 shadow-2xl space-y-3">
+          <div class="flex flex-wrap items-start justify-between gap-3">
+            <div class="flex items-center gap-3">
+              <div class="w-11 h-11 rounded-2xl bg-amber-400/20 border border-amber-300/50 flex items-center justify-center text-2xl shrink-0">💰</div>
+              <div>
+                <div class="text-xs font-bold uppercase tracking-wider text-amber-300">Official Salary &amp; Bonus Notification</div>
+                <h3 id="salNotifTitle" class="text-lg sm:text-xl font-extrabold text-white mt-0.5">လစာပေးချေပြီးပါပြီ!</h3>
+              </div>
+            </div>
+            <button type="button" id="acknowledgeSalaryBtn" class="px-4 py-2 rounded-xl bg-amber-400 hover:bg-amber-300 text-emerald-950 font-extrabold text-xs sm:text-sm transition shadow">
+              ✓ လက်ခံရရှိပါသည် (OK)
+            </button>
+          </div>
+          <div id="salNotifBody" class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-sm"></div>
+          <p id="salNotifNote" class="text-xs sm:text-sm text-emerald-100/90 bg-black/25 rounded-xl px-3.5 py-2.5 border border-emerald-400/20"></p>
+        </div>
         <!-- Translator Role, Join Date, Tenure & Permanent/Probation Card -->
         <div id="translatorProfileCard" class="hidden ats-glass rounded-2xl p-4 sm:p-5 border border-emerald-500/25">
           <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 items-center">
@@ -655,6 +672,35 @@
                 <tbody id="monthlySummaryTableBody" class="divide-y divide-emerald-500/20"></tbody>
               </table>
             </div>
+          </div>
+
+          <!-- OWNER ONLY: MONTHLY PAYROLL & BONUS CALCULATOR + SEND NOTIFICATION -->
+          <div id="ownerPayrollPanel" class="hidden ats-glass rounded-2xl p-5 sm:p-6 space-y-5 border border-amber-400/35">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+              <div>
+                <h3 class="text-lg sm:text-xl font-bold text-white flex items-center gap-2.5">
+                  <i data-lucide="banknote" class="w-5 h-5 text-amber-300"></i>
+                  Owner Payroll &amp; Bonus Manager (လစာနှင့် Bonus ပေးချေမှု)
+                </h3>
+                <p class="text-xs sm:text-sm text-emerald-200/85 mt-1 leading-relaxed">
+                  Probation (အစမ်းခန့်): <strong class="text-amber-300">15,000 MMK</strong> • Permanent (အမြဲတမ်း): <strong class="text-emerald-300">30,000 MMK</strong> • လကုန် Auto စာရင်းအပေါ် မူတည်၍ Bonus တွက်ချက်ထည့်သွင်းပြီး လစာပေးပြီးကြောင်း Notification ပို့နိုင်ပါသည်။
+                </p>
+              </div>
+              <button type="button" id="sendAllPayrollBtn" class="px-4 py-2.5 rounded-xl bg-gradient-to-r from-amber-400 to-amber-600 hover:from-amber-300 hover:to-amber-500 text-emerald-950 font-extrabold text-xs sm:text-sm shadow-lg transition flex items-center gap-2">
+                <i data-lucide="send" class="w-4 h-4"></i>
+                <span>Send All Unpaid (အားလုံးသို့ လစာပို့မည်)</span>
+              </button>
+            </div>
+            <div id="ownerPayrollList" class="space-y-3.5"></div>
+          </div>
+
+          <!-- STAFF VIEW: MY SALARY & BONUS HISTORY -->
+          <div id="staffPayrollHistoryPanel" class="hidden ats-glass rounded-2xl p-5 sm:p-6 space-y-4 border border-emerald-400/25">
+            <h3 class="text-lg font-bold text-white flex items-center gap-2">
+              <i data-lucide="receipt" class="w-5 h-5 text-amber-300"></i>
+              My Salary &amp; Bonus Slips (လစာနှင့် Bonus မှတ်တမ်း)
+            </h3>
+            <div id="staffPayrollHistoryList" class="space-y-3"></div>
           </div>
 
           <div id="monthlyDailyDetailCard" class="hidden ats-glass rounded-2xl p-5 sm:p-6 space-y-5 border border-emerald-400/35">
@@ -1494,6 +1540,7 @@
       const STORAGE_ATT_KEY = 'ats_attendance_v3';
       const STORAGE_LEAVE_KEY = 'ats_leaves_v3';
       const STORAGE_REVOKED_KEY = 'ats_revoked_v3';
+      const STORAGE_PAYROLL_KEY = 'ats_payroll_v1';
 
       // ==================== PWA APP MODE & INSTALL PROMPT ====================
       if ('serviceWorker' in navigator && window.location.protocol.startsWith('http')) {
@@ -1614,7 +1661,8 @@
           { doc: 'attendance', assign: (v) => { attendanceRecords = v; saveStorageLocal(STORAGE_ATT_KEY, v); } },
           { doc: 'leaves', assign: (v) => { leaveRecords = v; saveStorageLocal(STORAGE_LEAVE_KEY, v); } },
           { doc: 'history', assign: (v) => { workHistory = v; saveStorageLocal(STORAGE_HISTORY_KEY, v); } },
-          { doc: 'revoked', assign: (v) => { revokedUsers = v; saveStorageLocal(STORAGE_REVOKED_KEY, v); } }
+          { doc: 'revoked', assign: (v) => { revokedUsers = v; saveStorageLocal(STORAGE_REVOKED_KEY, v); } },
+          { doc: 'payroll', assign: (v) => { payrollRecords = v; saveStorageLocal(STORAGE_PAYROLL_KEY, v); } }
         ];
         await Promise.all(keys.map(async ({ doc, assign }) => {
           try {
@@ -1645,6 +1693,7 @@
       let attendanceRecords = loadStorage(STORAGE_ATT_KEY, DEFAULT_ATTENDANCE);
       let leaveRecords = loadStorage(STORAGE_LEAVE_KEY, DEFAULT_LEAVES);
       let revokedUsers = loadStorage(STORAGE_REVOKED_KEY, []);
+      let payrollRecords = loadStorage(STORAGE_PAYROLL_KEY, []);
 
       let currentUser = null; // { username, displayName, isOwner, dailyLimit, permits }
       let activeTicketId = tickets[0]?.id || null;
@@ -1686,7 +1735,8 @@
           [STORAGE_ATT_KEY]: 'attendance',
           [STORAGE_LEAVE_KEY]: 'leaves',
           [STORAGE_HISTORY_KEY]: 'history',
-          [STORAGE_REVOKED_KEY]: 'revoked'
+          [STORAGE_REVOKED_KEY]: 'revoked',
+          [STORAGE_PAYROLL_KEY]: 'payroll'
         };
         if (map[key]) fsWriteCollectionDoc(map[key], val);
       }
@@ -2032,6 +2082,7 @@
         autoFinalizePastDaysMMT();
         renderAttendance();
         renderMonthlySummary();
+        renderPayrollSection();
         renderLeaves();
         renderTickets();
         renderWorkHistory();
@@ -2834,6 +2885,7 @@
       document.getElementById('monthlySummarySelect')?.addEventListener('change', () => {
         document.getElementById('monthlyDailyDetailCard')?.classList.add('hidden');
         renderMonthlySummary();
+        renderPayrollSection();
       });
 
       document.getElementById('monthlySummaryTableBody')?.addEventListener('click', (e) => {
@@ -5481,6 +5533,251 @@
         link.href = canvas.toDataURL('image/png');
         link.click();
         showToast('Staff ID Card PNG ဒေါင်းလုဒ်ဆွဲပြီးပါပြီ!');
+      });
+
+      // ==================== PAYROLL, BONUS CALCULATOR & SALARY NOTIFICATION ====================
+      function getMonthStatsForAccount(adm, selectedYM) {
+        const attList = attendanceRecords.filter((r) => r.username === adm.username && r.date.startsWith(selectedYM));
+        const totalVideos = attList.reduce((acc, r) => acc + Number(r.videosDone || 0), 0);
+        const totalTarget = attList.reduce((acc, r) => acc + Number(r.dailyLimit || adm.dailyLimit || 10), 0);
+        const bonusVideos = attList.reduce((acc, r) => {
+          const d = Number(r.videosDone || 0);
+          const l = Number(r.dailyLimit || adm.dailyLimit || 10);
+          return acc + Math.max(0, d - l);
+        }, 0);
+        return { activeDays: attList.length, totalVideos, totalTarget, bonusVideos };
+      }
+
+      function renderPayrollSection() {
+        if (!currentUser) return;
+        const isOwner = Boolean(currentUser.isOwner);
+        const selectedYM = document.getElementById('monthlySummarySelect')?.value || getTodayISO().slice(0, 7);
+
+        // A. Staff Top Notification Banner
+        const notifBanner = document.getElementById('staffSalaryNotificationBanner');
+        if (notifBanner) {
+          if (isOwner) {
+            notifBanner.classList.add('hidden');
+          } else {
+            const unread = payrollRecords.find((p) => p.username.toLowerCase() === currentUser.username.toLowerCase() && !p.acknowledged);
+            if (unread) {
+              notifBanner.classList.remove('hidden');
+              document.getElementById('salNotifTitle').textContent = `${unread.month} လစာပေးချေပြီးပါပြီ!`;
+              document.getElementById('salNotifBody').innerHTML = `
+                <div class="rounded-xl bg-black/25 border border-emerald-400/25 p-3">
+                  <div class="text-xs text-emerald-300/80">အခြေခံလစာ (${escapeHtml(unread.statusLabel)})</div>
+                  <div class="text-base sm:text-lg font-extrabold text-white mt-0.5">${Number(unread.baseSalary || 0).toLocaleString()} MMK</div>
+                </div>
+                <div class="rounded-xl bg-black/25 border border-amber-400/30 p-3">
+                  <div class="text-xs text-amber-300/90">Bonus အပိုဆောင်း</div>
+                  <div class="text-base sm:text-lg font-extrabold text-amber-300 mt-0.5">+${Number(unread.bonusAmount || 0).toLocaleString()} MMK</div>
+                </div>
+                <div class="rounded-xl bg-emerald-500/20 border border-emerald-400/45 p-3">
+                  <div class="text-xs text-emerald-200 font-semibold">စုစုပေါင်း ရရှိငွေ (Total)</div>
+                  <div class="text-lg sm:text-xl font-extrabold text-emerald-200 mt-0.5">${Number(unread.totalSalary || 0).toLocaleString()} MMK</div>
+                </div>
+              `;
+              const noteText = unread.note
+                ? `Owner မှတ်ချက်: ${unread.note} • (${unread.totalVideos || 0} videos / +${unread.bonusVideos || 0} Bonus videos • Paid: ${unread.paidAt})`
+                : `Auto Summary: ${unread.totalVideos || 0} videos ပြီးစီး (+${unread.bonusVideos || 0} Bonus videos) • Paid at ${unread.paidAt}`;
+              document.getElementById('salNotifNote').textContent = noteText;
+              notifBanner.dataset.payrollId = unread.id;
+            } else {
+              notifBanner.classList.add('hidden');
+            }
+          }
+        }
+
+        // B. Owner Payroll & Bonus Manager
+        const ownerPanel = document.getElementById('ownerPayrollPanel');
+        const ownerList = document.getElementById('ownerPayrollList');
+        if (ownerPanel && ownerList) {
+          if (!isOwner) {
+            ownerPanel.classList.add('hidden');
+          } else {
+            ownerPanel.classList.remove('hidden');
+            const staffAccounts = adminAccounts.filter((a) => !a.isOwner);
+            if (staffAccounts.length === 0) {
+              ownerList.innerHTML = '<p class="text-sm text-emerald-300/70">No staff accounts found.</p>';
+            } else {
+              ownerList.innerHTML = '';
+              staffAccounts.forEach((adm) => {
+                const info = computeTenureInfo(adm.joinDate, adm.employmentStatus);
+                const defaultBase = info.isPermanent ? 30000 : 15000;
+                const stats = getMonthStatsForAccount(adm, selectedYM);
+                const existing = payrollRecords.find((p) => p.username.toLowerCase() === adm.username.toLowerCase() && p.month === selectedYM);
+                const baseVal = existing ? Number(existing.baseSalary) : defaultBase;
+                const bonusVal = existing ? Number(existing.bonusAmount) : 0;
+                const noteVal = existing ? (existing.note || '') : (stats.bonusVideos > 0 ? `Overtime +${stats.bonusVideos} videos Bonus` : '');
+                const totalVal = baseVal + bonusVal;
+
+                const card = document.createElement('div');
+                card.className = 'rounded-2xl bg-[#031913]/85 border border-emerald-500/25 p-4 space-y-3';
+                card.innerHTML = `
+                  <div class="flex flex-wrap items-center justify-between gap-2">
+                    <div class="flex flex-wrap items-center gap-2">
+                      <span class="text-base font-bold text-white">${escapeHtml(adm.displayName)}</span>
+                      <span class="px-2.5 py-0.5 rounded-full text-xs font-bold ${info.isPermanent ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-400/35' : 'bg-amber-500/20 text-amber-300 border border-amber-400/35'}">
+                        ${info.isPermanent ? 'Permanent (30,000)' : 'Probation (15,000)'}
+                      </span>
+                      <span class="text-xs text-cyan-300 font-semibold">${stats.totalVideos} videos • +${stats.bonusVideos} Bonus videos</span>
+                    </div>
+                    <div>
+                      ${existing
+                        ? `<span class="px-2.5 py-1 rounded-full text-xs font-bold bg-emerald-500/25 text-emerald-200 border border-emerald-400/40">✓ Paid (${escapeHtml(existing.paidAt)})</span>`
+                        : `<span class="px-2.5 py-1 rounded-full text-xs font-bold bg-slate-700/60 text-slate-300">Unpaid (${escapeHtml(selectedYM)})</span>`}
+                    </div>
+                  </div>
+                  <div class="grid grid-cols-1 sm:grid-cols-12 gap-3 items-end">
+                    <div class="sm:col-span-2">
+                      <label class="block text-[11px] font-semibold text-emerald-300 mb-1">Base Salary (MMK)</label>
+                      <input type="number" min="0" step="500" data-pay-base="${escapeHtml(adm.username)}" value="${baseVal}" class="w-full px-3 py-2 rounded-xl bg-[#02120e] border border-emerald-500/30 text-sm font-bold text-white" />
+                    </div>
+                    <div class="sm:col-span-2">
+                      <label class="block text-[11px] font-semibold text-amber-300 mb-1">Bonus (MMK)</label>
+                      <input type="number" min="0" step="500" data-pay-bonus="${escapeHtml(adm.username)}" value="${bonusVal}" class="w-full px-3 py-2 rounded-xl bg-[#02120e] border border-amber-400/40 text-sm font-bold text-amber-300" />
+                    </div>
+                    <div class="sm:col-span-3">
+                      <label class="block text-[11px] font-semibold text-emerald-300 mb-1">မှတ်ချက် (Owner Note)</label>
+                      <input type="text" data-pay-note="${escapeHtml(adm.username)}" value="${escapeHtml(noteVal)}" placeholder="ဥပမာ - Target ပြည့် Bonus" class="w-full px-3 py-2 rounded-xl bg-[#02120e] border border-emerald-500/30 text-sm text-white" />
+                    </div>
+                    <div class="sm:col-span-2 text-center sm:text-left">
+                      <div class="text-[11px] text-emerald-300/80">Total Salary</div>
+                      <div data-pay-total="${escapeHtml(adm.username)}" class="text-base font-extrabold text-emerald-300">${totalVal.toLocaleString()} MMK</div>
+                    </div>
+                    <div class="sm:col-span-3">
+                      <button type="button" data-pay-send="${escapeHtml(adm.username)}" class="w-full py-2.5 px-3 rounded-xl ${existing ? 'bg-emerald-600/80 hover:bg-emerald-500 text-white' : 'bg-amber-400 hover:bg-amber-300 text-emerald-950'} font-extrabold text-xs sm:text-sm transition">
+                        ${existing ? 'Update & Re-Send' : 'လစာပေးပြီးကြောင်း ပို့မည်'}
+                      </button>
+                    </div>
+                  </div>
+                `;
+                ownerList.appendChild(card);
+              });
+            }
+          }
+        }
+
+        // C. Staff Salary & Bonus Slips History
+        const staffHistPanel = document.getElementById('staffPayrollHistoryPanel');
+        const staffHistList = document.getElementById('staffPayrollHistoryList');
+        if (staffHistPanel && staffHistList) {
+          if (isOwner) {
+            staffHistPanel.classList.add('hidden');
+          } else {
+            staffHistPanel.classList.remove('hidden');
+            const mySlips = payrollRecords.filter((p) => p.username.toLowerCase() === currentUser.username.toLowerCase());
+            if (mySlips.length === 0) {
+              staffHistList.innerHTML = '<p class="text-sm text-emerald-300/70">လစာပေးချေမှု မှတ်တမ်း မရှိသေးပါ။</p>';
+            } else {
+              staffHistList.innerHTML = mySlips.map((p) => `
+                <div class="rounded-xl bg-[#031913]/80 border border-emerald-500/25 p-4 flex flex-wrap items-center justify-between gap-3">
+                  <div>
+                    <div class="text-sm sm:text-base font-bold text-white">${escapeHtml(p.month)} • ${escapeHtml(p.statusLabel)}</div>
+                    <div class="text-xs text-emerald-300/80 mt-0.5">Base: ${Number(p.baseSalary).toLocaleString()} MMK + Bonus: ${Number(p.bonusAmount).toLocaleString()} MMK ${p.note ? `• ${escapeHtml(p.note)}` : ''}</div>
+                    <div class="text-[11px] text-emerald-400/70 mt-0.5">Paid: ${escapeHtml(p.paidAt)}</div>
+                  </div>
+                  <div class="px-3.5 py-2 rounded-xl bg-emerald-500/20 border border-emerald-400/40 text-base font-extrabold text-emerald-200">
+                    ${Number(p.totalSalary).toLocaleString()} MMK
+                  </div>
+                </div>
+              `).join('');
+            }
+          }
+        }
+        if (window.lucide) lucide.createIcons();
+      }
+
+      document.getElementById('acknowledgeSalaryBtn')?.addEventListener('click', () => {
+        const banner = document.getElementById('staffSalaryNotificationBanner');
+        const pid = banner?.dataset?.payrollId;
+        const rec = payrollRecords.find((p) => p.id === pid);
+        if (rec) {
+          rec.acknowledged = true;
+          saveStorage(STORAGE_PAYROLL_KEY, payrollRecords);
+        }
+        renderPayrollSection();
+        showToast('လစာလက်ခံရရှိကြောင်း မှတ်သားပြီးပါပြီ!');
+      });
+
+      document.getElementById('ownerPayrollList')?.addEventListener('input', (e) => {
+        const inp = e.target.closest('[data-pay-base], [data-pay-bonus]');
+        if (!inp) return;
+        const uname = inp.dataset.payBase || inp.dataset.payBonus;
+        const baseEl = document.querySelector(`[data-pay-base="${CSS.escape(uname)}"]`);
+        const bonusEl = document.querySelector(`[data-pay-bonus="${CSS.escape(uname)}"]`);
+        const totalEl = document.querySelector(`[data-pay-total="${CSS.escape(uname)}"]`);
+        if (baseEl && bonusEl && totalEl) {
+          const total = Math.max(0, Number(baseEl.value || 0)) + Math.max(0, Number(bonusEl.value || 0));
+          totalEl.textContent = `${total.toLocaleString()} MMK`;
+        }
+      });
+
+      function sendPayrollForUser(uname) {
+        const selectedYM = document.getElementById('monthlySummarySelect')?.value || getTodayISO().slice(0, 7);
+        const adm = adminAccounts.find((a) => a.username === uname);
+        if (!adm) return false;
+        const baseEl = document.querySelector(`[data-pay-base="${CSS.escape(uname)}"]`);
+        const bonusEl = document.querySelector(`[data-pay-bonus="${CSS.escape(uname)}"]`);
+        const noteEl = document.querySelector(`[data-pay-note="${CSS.escape(uname)}"]`);
+        const baseSalary = Math.max(0, Number(baseEl?.value || 0));
+        const bonusAmount = Math.max(0, Number(bonusEl?.value || 0));
+        const note = (noteEl?.value || '').trim();
+        const info = computeTenureInfo(adm.joinDate, adm.employmentStatus);
+        const stats = getMonthStatsForAccount(adm, selectedYM);
+        const nowParts = getMyanmarNowParts();
+        const paidAt = `${nowParts.isoDate} ${nowParts.hhmm} MMT`;
+
+        const existingIdx = payrollRecords.findIndex((p) => p.username.toLowerCase() === uname.toLowerCase() && p.month === selectedYM);
+        const payload = {
+          id: existingIdx >= 0 ? payrollRecords[existingIdx].id : ('pay-' + Date.now() + '-' + uname),
+          month: selectedYM,
+          username: adm.username,
+          displayName: adm.displayName,
+          statusLabel: info.shortStatus,
+          baseSalary,
+          bonusAmount,
+          totalSalary: baseSalary + bonusAmount,
+          bonusVideos: stats.bonusVideos,
+          totalVideos: stats.totalVideos,
+          note,
+          paidAt,
+          acknowledged: false
+        };
+        if (existingIdx >= 0) {
+          payrollRecords[existingIdx] = payload;
+        } else {
+          payrollRecords.unshift(payload);
+        }
+        return true;
+      }
+
+      document.getElementById('ownerPayrollList')?.addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-pay-send]');
+        if (!btn || !currentUser?.isOwner) return;
+        const uname = btn.dataset.paySend;
+        if (sendPayrollForUser(uname)) {
+          saveStorage(STORAGE_PAYROLL_KEY, payrollRecords);
+          renderPayrollSection();
+          showToast(`${uname} ထံသို့ လစာနှင့် Bonus Notification ပေးပို့ပြီးပါပြီ!`);
+        }
+      });
+
+      document.getElementById('sendAllPayrollBtn')?.addEventListener('click', () => {
+        if (!currentUser?.isOwner) return;
+        const selectedYM = document.getElementById('monthlySummarySelect')?.value || getTodayISO().slice(0, 7);
+        let count = 0;
+        adminAccounts.filter((a) => !a.isOwner).forEach((adm) => {
+          const already = payrollRecords.some((p) => p.username.toLowerCase() === adm.username.toLowerCase() && p.month === selectedYM);
+          if (!already && sendPayrollForUser(adm.username)) count++;
+        });
+        if (count === 0) {
+          showToast(`${selectedYM} အတွက် ဝန်ထမ်းအားလုံး လစာပေးပြီးသား ဖြစ်ပါသည်။`);
+          return;
+        }
+        saveStorage(STORAGE_PAYROLL_KEY, payrollRecords);
+        renderPayrollSection();
+        showToast(`ဝန်ထမ်း ${count} ဦးထံ လစာ Notification အားလုံး ပေးပို့ပြီးပါပြီ!`);
       });
 
       // Load Owner Card from Firestore on startup if signed in
