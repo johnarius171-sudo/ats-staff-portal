@@ -3730,7 +3730,7 @@
         const docId = 'pend_' + Date.now() + '_' + Math.random().toString(36).slice(2, 7);
         const url = `https://firestore.googleapis.com/v1/projects/${ATS_DRAMA_FIREBASE_PROJECT}/databases/(default)/documents/pending_episodes?documentId=${encodeURIComponent(docId)}`;
         const epNum = Math.max(1, Number(payload.episodeNumber || 1));
-        const defaultCoins = epNum === 1 ? 0 : 5;
+        const defaultCoins = epNum <= 7 ? 0 : 5;
         const body = {
           fields: {
             seriesTitle: { stringValue: String(payload.seriesTitle || 'Untitled Series') },
