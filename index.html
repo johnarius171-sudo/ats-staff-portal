@@ -807,6 +807,100 @@
         <!-- TICKET CARDS GRID -->
         <div id="ticketsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
 
+        <!-- OWNER-ONLY: MONTHLY COMPLETED SERIES SUMMARY -->
+        <div id="ownerSeriesSummaryPanel" class="hidden ats-glass rounded-2xl p-4 sm:p-5 border border-amber-400/30 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h3 class="text-base font-bold text-amber-300 flex items-center gap-2">
+                <i data-lucide="bar-chart-3" class="w-4 h-4"></i>
+                Owner Monthly Completed Series Summary
+              </h3>
+              <p class="text-[11px] text-emerald-300/75">လအလိုက် ပြီးစီးသွားသော Series စာရင်းချုပ် (နောက်လကူးသွားပါက ပိတ်သိမ်းသည့်လထဲ အလိုလို ပါဝင်မည်)</p>
+            </div>
+            <div class="flex items-center gap-2">
+              <label class="text-[11px] text-emerald-300 font-semibold">Month:</label>
+              <input id="seriesSummaryMonthInput" type="month" class="px-2.5 py-1.5 rounded-lg bg-[#031913] border border-amber-400/40 text-xs text-white font-mono" />
+            </div>
+          </div>
+
+          <div class="grid grid-cols-3 gap-2 text-center">
+            <div class="rounded-xl bg-[#031913]/80 border border-amber-400/25 p-2.5">
+              <div class="text-[10px] text-emerald-300/75 uppercase tracking-wide">Completed Series</div>
+              <div id="summarySeriesCount" class="text-lg font-extrabold text-amber-300 mt-0.5">0</div>
+            </div>
+            <div class="rounded-xl bg-[#031913]/80 border border-emerald-500/25 p-2.5">
+              <div class="text-[10px] text-emerald-300/75 uppercase tracking-wide">Total Episodes</div>
+              <div id="summaryTotalEps" class="text-lg font-extrabold text-emerald-300 mt-0.5">0</div>
+            </div>
+            <div class="rounded-xl bg-[#031913]/80 border border-cyan-500/25 p-2.5">
+              <div class="text-[10px] text-emerald-300/75 uppercase tracking-wide">Translators</div>
+              <div id="summaryTranslatorCount" class="text-lg font-extrabold text-cyan-300 mt-0.5">0</div>
+            </div>
+          </div>
+
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse text-xs sm:text-sm min-w-[680px]">
+              <thead>
+                <tr class="border-b border-amber-400/25 text-amber-200/90 text-[11px] uppercase tracking-wide bg-amber-950/20">
+                  <th class="py-2.5 px-3">Series Name</th>
+                  <th class="py-2.5 px-3">Closed Date</th>
+                  <th class="py-2.5 px-3">Episodes (App / Total)</th>
+                  <th class="py-2.5 px-3">Contributors Breakdown</th>
+                  <th class="py-2.5 px-3">Status</th>
+                </tr>
+              </thead>
+              <tbody id="ownerSeriesSummaryBody" class="divide-y divide-emerald-500/15"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- OWNER-ONLY: MANUAL EXTERNAL EPISODE ADJUSTMENT MODAL -->
+        <div id="ownerManualLogModal" class="hidden fixed inset-0 z-50 bg-black/70 backdrop-blur-sm flex items-center justify-center p-4">
+          <div class="ats-glass rounded-2xl border border-amber-400/40 w-full max-w-md p-5 space-y-3.5 text-xs">
+            <div class="flex items-center justify-between gap-2">
+              <h3 class="text-sm font-bold text-amber-300 flex items-center gap-1.5">
+                <i data-lucide="edit-3" class="w-4 h-4"></i>
+                Log External / Adjust Episodes (Owner)
+              </h3>
+              <button type="button" id="closeManualLogModalBtn" class="text-emerald-300 hover:text-white text-xs">Close</button>
+            </div>
+            <p class="text-[11px] text-emerald-300/80">App အပြင်မှ ဘာသာပြန်ပြီးထားသော အပိုင်းများ (သို့) Error ကြောင့် လွတ်သွားသော အပိုင်းများကို History ထဲ ထည့်သွင်းနိုင်သည်</p>
+            <div id="manualLogDoneBanner" class="hidden px-3 py-2 rounded-xl bg-amber-500/15 border border-amber-400/40 text-amber-200 text-[11px] font-semibold"></div>
+            <form id="ownerManualLogForm" class="space-y-3">
+              <input type="hidden" id="manualLogTicketId" />
+              <input type="hidden" id="manualLogCloseAfterSave" value="0" />
+              <div>
+                <label class="block text-emerald-300 font-semibold mb-1">Series / Ticket</label>
+                <div id="manualLogTicketTitle" class="px-3 py-2 rounded-xl bg-[#031913] border border-emerald-500/30 text-white font-bold"></div>
+              </div>
+              <div>
+                <label class="block text-emerald-300 font-semibold mb-1">Translator (ဘာသာပြန်သူ)</label>
+                <select id="manualLogTranslator" required class="w-full px-3 py-2 rounded-xl bg-[#031913] border border-emerald-500/30 text-white"></select>
+              </div>
+              <div class="grid grid-cols-2 gap-2">
+                <div>
+                  <label class="block text-emerald-300 font-semibold mb-1">Start Ep</label>
+                  <input id="manualLogStartEp" type="number" min="1" max="999" value="1" required class="w-full px-3 py-2 rounded-xl bg-[#031913] border border-emerald-500/30 text-white" />
+                </div>
+                <div>
+                  <label class="block text-emerald-300 font-semibold mb-1">End Ep</label>
+                  <input id="manualLogEndEp" type="number" min="1" max="999" value="1" required class="w-full px-3 py-2 rounded-xl bg-[#031913] border border-emerald-500/30 text-white" />
+                </div>
+              </div>
+              <div id="manualLogCountPreview" class="text-[11px] text-amber-300 font-semibold">Total: 1 episode</div>
+              <div>
+                <label class="block text-emerald-300 font-semibold mb-1">Note (Saved To / Reason)</label>
+                <input id="manualLogNote" type="text" placeholder="e.g. External (CapCut) / App Error Fix" value="External (Owner Adjusted)" class="w-full px-3 py-2 rounded-xl bg-[#031913] border border-emerald-500/30 text-white" />
+              </div>
+              <div class="flex flex-wrap items-center justify-end gap-2 pt-1">
+                <button type="button" id="cancelManualLogBtn" class="px-3 py-2 rounded-xl bg-emerald-950/60 border border-emerald-500/30 text-emerald-200 font-semibold">Cancel</button>
+                <button type="button" id="manualLogSkipCloseBtn" class="hidden px-3 py-2 rounded-xl bg-cyan-500/20 hover:bg-cyan-500/35 border border-cyan-400/40 text-cyan-200 font-bold">Close Without Log</button>
+                <button type="submit" id="manualLogSubmitBtn" class="px-4 py-2 rounded-xl bg-amber-400 hover:bg-amber-300 text-amber-950 font-bold">Save to History</button>
+              </div>
+            </form>
+          </div>
+        </div>
+
         <!-- AUTO WORK HISTORY LOG -->
         <div class="ats-glass rounded-2xl p-4 sm:p-5 space-y-3">
           <div class="flex flex-wrap items-center justify-between gap-2">
@@ -953,17 +1047,17 @@
                 <input id="ctrlFontSize" type="range" min="8" max="22" value="12" class="flex-1 accent-emerald-400" />
               </div>
             </div>
-            <!-- STANDARD CHINESE -> MYANMAR AUTO-CAPTIONS (NO SETTINGS / ONE-CLICK) -->
+            <!-- ONE-BUTTON SMART AUTO SUB (CHINESE -> MYANMAR, AUTO FALLBACK ENGINE) -->
             <div class="p-2.5 rounded-xl bg-gradient-to-br from-amber-500/15 via-emerald-950/50 to-emerald-900/30 border border-amber-400/35 space-y-2">
               <div class="flex items-center justify-between gap-2">
                 <span class="text-[11px] font-bold text-amber-200 flex items-center gap-1.5">
                   <i data-lucide="audio-waveform" class="w-3.5 h-3.5 text-amber-300"></i>
-                  🇨🇳 → 🇲🇲 Auto Captions (Chinese → Myanmar)
+                  🇨🇳 → 🇲🇲 Auto Sub (တရုတ် → မြန်မာ)
                 </span>
-                <span class="px-2 py-0.5 rounded-full bg-emerald-500/20 border border-emerald-400/30 text-[9px] font-bold text-emerald-200">Standard • Free</span>
+                <span class="px-2 py-0.5 rounded-full bg-emerald-500/20 border border-emerald-400/30 text-[9px] font-bold text-emerald-200">Smart • One-Click</span>
               </div>
-              <button type="button" id="whisperAutoSrtBtn" class="w-full px-3 py-2 rounded-lg bg-gradient-to-r from-amber-400 via-yellow-400 to-emerald-400 hover:brightness-110 text-emerald-950 font-extrabold text-xs flex items-center justify-center gap-1.5 transition shadow-md shadow-amber-500/20">
-                <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
+              <button type="button" id="whisperAutoSrtBtn" class="w-full px-3 py-2.5 rounded-lg bg-gradient-to-r from-amber-400 via-yellow-400 to-emerald-400 hover:brightness-110 text-emerald-950 font-extrabold text-xs flex items-center justify-center gap-1.5 transition shadow-md shadow-amber-500/20">
+                <i data-lucide="sparkles" class="w-4 h-4"></i>
                 <span id="whisperAutoSrtBtnText">Auto Sub (တရုတ် → မြန်မာ)</span>
               </button>
               <div id="whisperProgressWrap" class="hidden space-y-1">
@@ -977,17 +1071,11 @@
               </div>
             </div>
             <div class="flex flex-wrap gap-1.5">
-              <button type="button" id="autoTranslateBtn" class="flex-1 min-w-[115px] px-3 py-1.5 rounded-lg bg-gradient-to-r from-emerald-400 to-emerald-500 hover:from-emerald-300 hover:to-emerald-400 text-emerald-950 font-bold text-xs flex items-center justify-center gap-1 transition shadow-sm shadow-emerald-500/20">
-                <i data-lucide="wand-2" class="w-3.5 h-3.5"></i> Auto MM
-              </button>
-              <button type="button" id="dramaPolishBtn" title="စာရေးဟန်မှ ခေတ်သစ်စကားပြောပုံစံသို့ ပြောင်းရန်" class="px-2.5 py-1.5 rounded-lg bg-cyan-500/20 hover:bg-cyan-500/35 border border-cyan-400/40 text-xs font-bold text-cyan-200 flex items-center gap-1 transition">
-                <i data-lucide="sparkles" class="w-3.5 h-3.5"></i> Drama Polish
-              </button>
-              <label class="cursor-pointer px-2.5 py-1.5 rounded-lg bg-emerald-900/60 border border-emerald-500/30 text-xs font-semibold text-emerald-200 flex items-center gap-1">
-                .SRT <input id="srtUploadInput" type="file" accept=".srt,.vtt,.txt" class="hidden" />
+              <label class="cursor-pointer flex-1 min-w-[90px] px-2.5 py-1.5 rounded-lg bg-emerald-900/60 hover:bg-emerald-800/70 border border-emerald-500/30 text-xs font-semibold text-emerald-200 flex items-center justify-center gap-1">
+                Upload .SRT <input id="srtUploadInput" type="file" accept=".srt,.vtt,.txt" class="hidden" />
               </label>
-              <button type="button" id="exportSrtBtn" class="px-2.5 py-1.5 rounded-lg bg-emerald-900/60 border border-emerald-500/30 text-xs font-semibold text-emerald-200">Export .SRT</button>
-              <button type="button" id="addCueBtn" class="px-2.5 py-1.5 rounded-lg bg-emerald-500/20 border border-emerald-400/40 text-xs font-semibold text-emerald-200">+ Line</button>
+              <button type="button" id="exportSrtBtn" class="flex-1 min-w-[90px] px-2.5 py-1.5 rounded-lg bg-emerald-900/60 hover:bg-emerald-800/70 border border-emerald-500/30 text-xs font-semibold text-emerald-200">Export .SRT</button>
+              <button type="button" id="addCueBtn" class="px-3 py-1.5 rounded-lg bg-emerald-500/20 hover:bg-emerald-500/35 border border-emerald-400/40 text-xs font-semibold text-emerald-200">+ Line</button>
             </div>
             <div class="flex flex-wrap items-center justify-between gap-2">
               <div class="flex items-center gap-2 flex-wrap">
@@ -3185,32 +3273,134 @@
         }
       });
 
+      function getOwnerDisplayLabel() {
+        if (typeof ownerCardProfile !== 'undefined' && ownerCardProfile?.displayName) return ownerCardProfile.displayName;
+        if (currentUser?.isOwner && currentUser?.displayName) return currentUser.displayName;
+        return 'Owner';
+      }
+
+      function getTicketContributorMap(tkt) {
+        const map = {};
+        if (!tkt) return map;
+        workHistory.forEach((h) => {
+          const matchesId = h.ticketId && h.ticketId === tkt.id;
+          const matchesLegacyTitle = !h.ticketId && h.ticketTitle === tkt.title;
+          if (!matchesId && !matchesLegacyTitle) return;
+          const key = h.username || h.translator || 'unknown';
+          if (!map[key]) map[key] = { name: h.translator || key, count: 0 };
+          map[key].count += Number(h.episodeCount || 1);
+        });
+        return map;
+      }
+
+      function formatContributorSummaryText(map) {
+        const entries = Object.values(map || {});
+        if (entries.length === 0) return 'No episodes logged yet';
+        return entries
+          .sort((a, b) => b.count - a.count)
+          .map((e) => `${e.name}: ${e.count} ep`)
+          .join(' • ');
+      }
+
+      function renderOwnerSeriesSummary() {
+        const panel = document.getElementById('ownerSeriesSummaryPanel');
+        if (!panel) return;
+        const isOwner = Boolean(currentUser && currentUser.isOwner);
+        panel.classList.toggle('hidden', !isOwner);
+        if (!isOwner) return;
+
+        const monthInput = document.getElementById('seriesSummaryMonthInput');
+        if (monthInput && !monthInput.value) {
+          monthInput.value = getTodayISO().slice(0, 7);
+        }
+        const selectedMonth = monthInput?.value || getTodayISO().slice(0, 7);
+
+        const closedTickets = tickets.filter((t) => {
+          if (t.status !== 'completed' && !t.closedAt) return false;
+          const m = t.closedMonth || (t.closedAt ? t.closedAt.slice(0, 7) : '');
+          return m === selectedMonth;
+        });
+
+        let totalEpsSum = 0;
+        const uniqueTranslators = new Set();
+        const tbody = document.getElementById('ownerSeriesSummaryBody');
+        tbody.innerHTML = '';
+
+        if (closedTickets.length === 0) {
+          tbody.innerHTML = `<tr><td colspan="5" class="py-6 text-center text-xs text-emerald-300/60">No completed / closed series in ${escapeHtml(selectedMonth)}.</td></tr>`;
+        } else {
+          closedTickets.forEach((t) => {
+            const contribMap = getTicketContributorMap(t);
+            Object.keys(contribMap).forEach((k) => uniqueTranslators.add(k));
+            const loggedFromHistory = Object.values(contribMap).reduce((s, v) => s + v.count, 0);
+            const appDone = Math.max(Number(t.doneEps || 0), loggedFromHistory);
+            totalEpsSum += appDone;
+
+            const totalEps = Number(t.totalEps || Math.max(1, Number(t.endEp || 1) - Number(t.startEp || 1) + 1));
+            const isShortClosed = !isOwnerFreeForAllTicket(t) && appDone < totalEps;
+            const contribHtml = Object.values(contribMap).length > 0
+              ? Object.values(contribMap)
+                  .sort((a, b) => b.count - a.count)
+                  .map((c) => `<span class="inline-block mr-1 mb-1 px-1.5 py-0.5 rounded bg-emerald-500/15 border border-emerald-400/30 text-[10px] text-emerald-200 font-semibold">${escapeHtml(c.name)}: ${c.count}</span>`)
+                  .join('')
+              : `<span class="text-[11px] text-emerald-300/50">—</span>`;
+
+            const tr = document.createElement('tr');
+            tr.className = 'hover:bg-emerald-900/20';
+            tr.innerHTML = `
+              <td class="py-2.5 px-3 font-bold text-white">${escapeHtml(t.title)}</td>
+              <td class="py-2.5 px-3 font-mono text-emerald-300/90">${escapeHtml(t.closedAt || '—')}</td>
+              <td class="py-2.5 px-3 font-mono text-amber-200">${appDone} / ${totalEps}${isShortClosed ? ` <span class="text-[10px] text-rose-300">(${totalEps - appDone} ext)</span>` : ''}</td>
+              <td class="py-2.5 px-3">${contribHtml}</td>
+              <td class="py-2.5 px-3">
+                <span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${isShortClosed ? 'bg-amber-500/20 text-amber-200 border border-amber-400/35' : 'bg-emerald-500/20 text-emerald-200 border border-emerald-400/35'}">
+                  ${isShortClosed ? 'Closed (Ext)' : 'Completed ✓'}
+                </span>
+              </td>
+            `;
+            tbody.appendChild(tr);
+          });
+        }
+
+        const cEl = document.getElementById('summarySeriesCount');
+        const eEl = document.getElementById('summaryTotalEps');
+        const tEl = document.getElementById('summaryTranslatorCount');
+        if (cEl) cEl.textContent = String(closedTickets.length);
+        if (eEl) eEl.textContent = String(totalEpsSum);
+        if (tEl) tEl.textContent = String(uniqueTranslators.size);
+      }
+
+      document.getElementById('seriesSummaryMonthInput')?.addEventListener('change', renderOwnerSeriesSummary);
+
       function renderTickets() {
         const grid = document.getElementById('ticketsGrid');
         grid.innerHTML = '';
 
-        const visibleTickets = (currentUser && !currentUser.isOwner)
+        const isOwner = Boolean(currentUser && currentUser.isOwner);
+        const visibleTickets = (currentUser && !isOwner)
           ? tickets.filter((t) => t.assignedUsername === currentUser.username)
           : tickets;
 
         if (visibleTickets.length === 0) {
           grid.innerHTML = '<div class="sm:col-span-2 lg:col-span-3 ats-glass rounded-2xl p-8 text-center text-sm text-emerald-300/70">No tickets assigned yet.</div>';
+          renderOwnerSeriesSummary();
           return;
         }
 
         visibleTickets.forEach((t) => {
           const isFreeForAll = isOwnerFreeForAllTicket(t);
+          const isClosed = t.status === 'completed';
           const startEp = Number(t.startEp || 1);
           const endEp = Number(t.endEp || t.totalEps || 1);
           const totalEps = Number(t.totalEps || Math.max(1, endEp - startEp + 1));
           const doneEps = Number(t.doneEps || 0);
           const epRangeLabel = t.epRange || `Ep ${startEp} - ${endEp}`;
           const nextEpNum = startEp + doneEps;
-          const pct = isFreeForAll ? 100 : Math.min(100, Math.round((doneEps / Math.max(1, totalEps)) * 100));
+          const pct = (isFreeForAll || isClosed) ? 100 : Math.min(100, Math.round((doneEps / Math.max(1, totalEps)) * 100));
           const remain = Math.max(0, totalEps - doneEps);
           const coverHtml = t.coverDataUrl
-            ? `<div class="relative w-16 h-20 rounded-xl border ${isFreeForAll ? 'border-amber-400/45' : 'border-emerald-400/30'} overflow-hidden shrink-0"><img src="${t.coverDataUrl}" class="w-full h-full object-cover" alt="Cover" /><span class="absolute bottom-0 inset-x-0 bg-emerald-950/85 text-[9px] font-bold ${isFreeForAll ? 'text-amber-300' : 'text-emerald-300'} text-center py-0.5">Auto-Cover</span></div>`
-            : `<div class="w-16 h-20 rounded-xl bg-[#031913] border ${isFreeForAll ? 'border-amber-400/40' : 'border-emerald-500/25'} flex items-center justify-center shrink-0"><i data-lucide="${isFreeForAll ? 'crown' : 'film'}" class="w-6 h-6 ${isFreeForAll ? 'text-amber-300/80' : 'text-emerald-400/60'}"></i></div>`;
+            ? `<div class="relative w-16 h-20 rounded-xl border ${isClosed ? 'border-cyan-400/45' : (isFreeForAll ? 'border-amber-400/45' : 'border-emerald-400/30')} overflow-hidden shrink-0"><img src="${t.coverDataUrl}" class="w-full h-full object-cover" alt="Cover" /><span class="absolute bottom-0 inset-x-0 bg-emerald-950/85 text-[9px] font-bold ${isFreeForAll ? 'text-amber-300' : 'text-emerald-300'} text-center py-0.5">Auto-Cover</span></div>`
+            : `<div class="w-16 h-20 rounded-xl bg-[#031913] border ${isClosed ? 'border-cyan-400/40' : (isFreeForAll ? 'border-amber-400/40' : 'border-emerald-500/25')} flex items-center justify-center shrink-0"><i data-lucide="${isClosed ? 'check-circle-2' : (isFreeForAll ? 'crown' : 'film')}" class="w-6 h-6 ${isClosed ? 'text-cyan-300' : (isFreeForAll ? 'text-amber-300/80' : 'text-emerald-400/60')}"></i></div>`;
 
           const sourceBarHtml = t.sourceUrl
             ? `<div class="flex items-center gap-1.5 bg-[#031913] border border-emerald-500/25 rounded-lg px-2.5 py-1.5">
@@ -3222,28 +3412,61 @@
               </div>`
             : '';
 
+          // Owner-only: Reassign dropdown + Contributors summary + Manual Ext + Close/Reopen Series
+          let ownerControlsHtml = '';
+          if (isOwner) {
+            const ownerLabel = getOwnerDisplayLabel();
+            const assignOpts = [
+              `<option value="owner" ${t.assignedUsername === 'owner' ? 'selected' : ''}>👑 ${escapeHtml(ownerLabel)} (Free For All)</option>`,
+              ...adminAccounts.filter((a) => a.active).map((a) => `<option value="${escapeHtml(a.username)}" ${t.assignedUsername === a.username ? 'selected' : ''}>${escapeHtml(a.displayName)}</option>`)
+            ].join('');
+            const contribMap = getTicketContributorMap(t);
+            const contribText = formatContributorSummaryText(contribMap);
+            ownerControlsHtml = `
+              <div class="space-y-1.5 pt-1.5 border-t border-amber-400/15">
+                <div class="flex items-center gap-1.5">
+                  <span class="text-[10px] text-amber-300/90 font-semibold shrink-0">Reassign:</span>
+                  <select data-reassign-ticket="${t.id}" class="flex-1 min-w-0 px-2 py-1 rounded-lg bg-[#031913] border border-amber-400/30 text-[11px] text-white font-medium">
+                    ${assignOpts}
+                  </select>
+                </div>
+                <div class="text-[10px] text-emerald-300/80 bg-[#031913]/60 rounded-lg px-2 py-1 border border-emerald-500/15 truncate" title="${escapeHtml(contribText)}">
+                  👥 ${escapeHtml(contribText)}
+                </div>
+                <div class="flex items-center gap-1.5">
+                  <button type="button" data-ext-log-ticket="${t.id}" class="flex-1 py-1 px-2 rounded-lg bg-cyan-500/15 hover:bg-cyan-500/30 border border-cyan-400/35 text-cyan-200 font-bold text-[10px] transition">
+                    + Ext / Adjust
+                  </button>
+                  <button type="button" data-toggle-close-ticket="${t.id}" class="flex-1 py-1 px-2 rounded-lg ${isClosed ? 'bg-amber-500/20 hover:bg-amber-500/35 border border-amber-400/40 text-amber-200' : 'bg-emerald-500/20 hover:bg-emerald-500/35 border border-emerald-400/40 text-emerald-200'} font-bold text-[10px] transition">
+                    ${isClosed ? 'Reopen Series' : 'Done ✓'}
+                  </button>
+                </div>
+              </div>
+            `;
+          }
+
           const card = document.createElement('div');
-          card.className = `ats-glass rounded-2xl p-4 flex flex-col justify-between gap-3 ${isFreeForAll ? 'border border-amber-400/40 shadow-lg shadow-amber-500/5' : ''}`;
+          card.className = `ats-glass rounded-2xl p-4 flex flex-col justify-between gap-3 ${isClosed ? 'border border-cyan-400/40 opacity-90' : (isFreeForAll ? 'border border-amber-400/40 shadow-lg shadow-amber-500/5' : '')}`;
           card.innerHTML = `
             <div class="flex gap-3">
               ${coverHtml}
               <div class="min-w-0 flex-1">
                 <div class="flex items-center justify-between gap-1 flex-wrap">
                   <div class="flex items-center gap-1 flex-wrap">
-                    <span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${isFreeForAll ? 'bg-amber-500/20 text-amber-300 border border-amber-400/40' : 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/30'}">${isFreeForAll ? '👑 Free For All' : escapeHtml(epRangeLabel)}</span>
-                    ${isFreeForAll ? `<span class="px-1.5 py-0.5 rounded-full text-[9px] font-semibold bg-emerald-500/15 text-emerald-300 border border-emerald-500/25">${escapeHtml(epRangeLabel)}</span>` : ''}
+                    <span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${isClosed ? 'bg-cyan-500/20 text-cyan-200 border border-cyan-400/40' : (isFreeForAll ? 'bg-amber-500/20 text-amber-300 border border-amber-400/40' : 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/30')}">${isClosed ? '✅ Closed' : (isFreeForAll ? '👑 Free For All' : escapeHtml(epRangeLabel))}</span>
+                    ${(isFreeForAll || isClosed) ? `<span class="px-1.5 py-0.5 rounded-full text-[9px] font-semibold bg-emerald-500/15 text-emerald-300 border border-emerald-500/25">${escapeHtml(epRangeLabel)}</span>` : ''}
                   </div>
-                  <span class="text-[10px] text-emerald-400/70">${escapeHtml(t.createdAt)}</span>
+                  <span class="text-[10px] text-emerald-400/70">${escapeHtml(isClosed && t.closedAt ? `Closed ${t.closedAt}` : t.createdAt)}</span>
                 </div>
                 <h3 class="font-bold text-white text-sm mt-1 truncate">${escapeHtml(t.title)}</h3>
                 <p class="text-[11px] text-emerald-300/80 mt-0.5">Assigned: <strong class="${isFreeForAll ? 'text-amber-300' : 'text-white'}">${escapeHtml(t.assignedTo)}</strong></p>
                 <div class="mt-2">
                   <div class="flex justify-between text-[11px] mb-1">
                     <span class="${isFreeForAll ? 'text-amber-300' : 'text-emerald-300'} font-semibold">${isFreeForAll ? `${doneEps} Done (∞)` : `${doneEps} / ${totalEps} Done`}</span>
-                    <span class="text-amber-300">${isFreeForAll ? `Next: Ep ${nextEpNum} • Unlimited` : (remain > 0 ? `Next: Ep ${nextEpNum} (${remain} left)` : 'Completed ✓')}</span>
+                    <span class="text-amber-300">${isClosed ? 'Series Closed ✓' : (isFreeForAll ? `Next: Ep ${nextEpNum} • Unlimited` : (remain > 0 ? `Next: Ep ${nextEpNum} (${remain} left)` : 'Completed ✓'))}</span>
                   </div>
                   <div class="w-full h-1.5 bg-[#031913] rounded-full overflow-hidden">
-                    <div class="h-full ${isFreeForAll ? 'bg-gradient-to-r from-amber-400 to-emerald-400' : 'bg-emerald-400'} rounded-full" style="width: ${pct}%"></div>
+                    <div class="h-full ${isClosed ? 'bg-cyan-400' : (isFreeForAll ? 'bg-gradient-to-r from-amber-400 to-emerald-400' : 'bg-emerald-400')} rounded-full" style="width: ${pct}%"></div>
                   </div>
                 </div>
               </div>
@@ -3254,14 +3477,169 @@
                 <button type="button" data-open-ticket="${t.id}" class="flex-1 py-1.5 px-3 rounded-lg ${isFreeForAll ? 'bg-gradient-to-r from-amber-400 to-amber-500 hover:from-amber-300 hover:to-amber-400 text-amber-950' : 'bg-emerald-500 hover:bg-emerald-400 text-emerald-950'} font-bold transition">
                   ${isFreeForAll ? 'Work in Studio (Free For All)' : 'Work in Studio'}
                 </button>
-                ${currentUser?.isOwner ? `<button type="button" data-del-ticket="${t.id}" class="px-2.5 py-1.5 rounded-lg bg-rose-950/50 border border-rose-500/30 text-rose-300 font-semibold">Del</button>` : ''}
+                ${isOwner ? `<button type="button" data-del-ticket="${t.id}" class="px-2.5 py-1.5 rounded-lg bg-rose-950/50 border border-rose-500/30 text-rose-300 font-semibold">Del</button>` : ''}
               </div>
+              ${ownerControlsHtml}
             </div>
           `;
           grid.appendChild(card);
         });
+        renderOwnerSeriesSummary();
         if (window.lucide) lucide.createIcons();
       }
+
+      // Owner Reassign Ticket listener
+      document.getElementById('ticketsGrid').addEventListener('change', (e) => {
+        const sel = e.target.closest('[data-reassign-ticket]');
+        if (!sel || !currentUser?.isOwner) return;
+        const tkt = tickets.find((t) => t.id === sel.dataset.reassignTicket);
+        if (!tkt) return;
+        const newUser = sel.value;
+        const isOwnerAssign = newUser === 'owner';
+        const adm = adminAccounts.find((a) => a.username === newUser);
+        tkt.assignedUsername = isOwnerAssign ? 'owner' : newUser;
+        tkt.assignedTo = isOwnerAssign ? getOwnerDisplayLabel() : (adm ? adm.displayName : newUser);
+        tkt.isOwnerTicket = isOwnerAssign;
+        tkt.freeForAll = isOwnerAssign;
+        saveStorage(STORAGE_TICKETS_KEY, tickets);
+        renderTickets();
+        updateStudioActiveTicketBanner();
+        showToast(`"${tkt.title}" ကို ${tkt.assignedTo} ဆီ ပြောင်းလဲတာဝန်ပေးပြီးပါပြီ (အရင် History မပျောက်ပါ)။`);
+      });
+
+      // Owner Manual External Log Modal logic
+      function updateManualLogCountPreview() {
+        const s = Math.max(1, Number(document.getElementById('manualLogStartEp')?.value || 1));
+        const e = Math.max(s, Number(document.getElementById('manualLogEndEp')?.value || s));
+        const count = e - s + 1;
+        const el = document.getElementById('manualLogCountPreview');
+        if (el) el.textContent = `Total: ${count} episode${count > 1 ? 's' : ''} (Ep ${s} - ${e})`;
+      }
+      document.getElementById('manualLogStartEp')?.addEventListener('input', updateManualLogCountPreview);
+      document.getElementById('manualLogEndEp')?.addEventListener('input', updateManualLogCountPreview);
+
+      function closeManualLogModal() {
+        document.getElementById('ownerManualLogModal')?.classList.add('hidden');
+        const banner = document.getElementById('manualLogDoneBanner');
+        const flag = document.getElementById('manualLogCloseAfterSave');
+        const skipBtn = document.getElementById('manualLogSkipCloseBtn');
+        const submitBtn = document.getElementById('manualLogSubmitBtn');
+        if (banner) { banner.classList.add('hidden'); banner.textContent = ''; }
+        if (flag) flag.value = '0';
+        if (skipBtn) skipBtn.classList.add('hidden');
+        if (submitBtn) submitBtn.textContent = 'Save to History';
+      }
+      document.getElementById('closeManualLogModalBtn')?.addEventListener('click', closeManualLogModal);
+      document.getElementById('cancelManualLogBtn')?.addEventListener('click', closeManualLogModal);
+
+      document.getElementById('manualLogSkipCloseBtn')?.addEventListener('click', () => {
+        if (!currentUser?.isOwner) return;
+        const tktId = document.getElementById('manualLogTicketId')?.value;
+        const tkt = tickets.find((t) => t.id === tktId);
+        if (!tkt) return;
+        const today = getTodayISO();
+        tkt.status = 'completed';
+        tkt.closedAt = today;
+        tkt.closedMonth = today.slice(0, 7);
+        saveStorage(STORAGE_TICKETS_KEY, tickets);
+        closeManualLogModal();
+        renderTickets();
+        showToast(`✅ "${tkt.title}" ကို Done (Closed) အဖြစ် ${tkt.closedMonth} စာရင်းချုပ်ထဲ ထည့်ပြီးပါပြီ!`);
+      });
+
+      function openManualLogModalForTicket(tkt, mode = 'ext') {
+        if (!tkt) return;
+        const startEpBase = Number(tkt.startEp || 1);
+        const endEpBase = Number(tkt.endEp || tkt.totalEps || 1);
+        const totalEps = Number(tkt.totalEps || Math.max(1, endEpBase - startEpBase + 1));
+        const doneEps = Number(tkt.doneEps || 0);
+        const remain = Math.max(0, totalEps - doneEps);
+        const nextEp = startEpBase + doneEps;
+
+        document.getElementById('manualLogTicketId').value = tkt.id;
+        document.getElementById('manualLogTicketTitle').textContent = `${tkt.title} (${tkt.epRange || `Ep ${startEpBase}-${endEpBase}`})`;
+        const sel = document.getElementById('manualLogTranslator');
+        const ownerLabel = getOwnerDisplayLabel();
+        sel.innerHTML = [
+          `<option value="owner" ${tkt.assignedUsername === 'owner' ? 'selected' : ''}>👑 ${escapeHtml(ownerLabel)} (Owner)</option>`,
+          ...adminAccounts.map((a) => `<option value="${escapeHtml(a.username)}" ${tkt.assignedUsername === a.username ? 'selected' : ''}>${escapeHtml(a.displayName)}</option>`)
+        ].join('');
+
+        const banner = document.getElementById('manualLogDoneBanner');
+        const flag = document.getElementById('manualLogCloseAfterSave');
+        const skipBtn = document.getElementById('manualLogSkipCloseBtn');
+        const submitBtn = document.getElementById('manualLogSubmitBtn');
+        const noteEl = document.getElementById('manualLogNote');
+
+        if (mode === 'done' && remain > 0) {
+          document.getElementById('manualLogStartEp').value = String(nextEp);
+          document.getElementById('manualLogEndEp').value = String(Math.max(nextEp, endEpBase));
+          if (noteEl) noteEl.value = 'External (Done & Closed by Owner)';
+          if (flag) flag.value = '1';
+          if (banner) {
+            banner.classList.remove('hidden');
+            banner.textContent = `⚠ App ထဲမှာ ${doneEps} / ${totalEps} ပဲ ပြီးသေးလို့ (${remain} ပိုင်း လိုနေသေးသည်)။ ကျန်တဲ့အပိုင်းကို ဘယ်သူ အပြင်က ပြန်လိုက်တာလဲ ဖြည့်ပြီး Save & Done ✓ နှိပ်ပါ။`;
+          }
+          if (skipBtn) skipBtn.classList.remove('hidden');
+          if (submitBtn) submitBtn.textContent = 'Save & Done ✓';
+        } else {
+          document.getElementById('manualLogStartEp').value = String(nextEp);
+          document.getElementById('manualLogEndEp').value = String(nextEp);
+          if (noteEl) noteEl.value = 'External (Owner Adjusted)';
+          if (flag) flag.value = '0';
+          if (banner) { banner.classList.add('hidden'); banner.textContent = ''; }
+          if (skipBtn) skipBtn.classList.add('hidden');
+          if (submitBtn) submitBtn.textContent = 'Save to History';
+        }
+        updateManualLogCountPreview();
+        document.getElementById('ownerManualLogModal').classList.remove('hidden');
+      }
+
+      document.getElementById('ownerManualLogForm')?.addEventListener('submit', (e) => {
+        e.preventDefault();
+        if (!currentUser?.isOwner) return;
+        const tktId = document.getElementById('manualLogTicketId').value;
+        const tkt = tickets.find((t) => t.id === tktId);
+        if (!tkt) return;
+
+        const trUser = document.getElementById('manualLogTranslator').value;
+        const isOwnerTr = trUser === 'owner';
+        const adm = adminAccounts.find((a) => a.username === trUser);
+        const trName = isOwnerTr ? getOwnerDisplayLabel() : (adm ? adm.displayName : trUser);
+
+        const startEp = Math.max(1, Number(document.getElementById('manualLogStartEp').value || 1));
+        const endEp = Math.max(startEp, Number(document.getElementById('manualLogEndEp').value || startEp));
+        const count = endEp - startEp + 1;
+        const note = document.getElementById('manualLogNote').value.trim() || 'External (Owner Adjusted)';
+
+        const forceClose = document.getElementById('manualLogCloseAfterSave')?.value === '1';
+        tkt.doneEps = Number(tkt.doneEps || 0) + count;
+        if ((forceClose || (!isOwnerFreeForAllTicket(tkt) && tkt.doneEps >= Number(tkt.totalEps || 1))) && !tkt.closedAt) {
+          tkt.status = 'completed';
+          tkt.closedAt = getTodayISO();
+          tkt.closedMonth = getTodayISO().slice(0, 7);
+        }
+        saveStorage(STORAGE_TICKETS_KEY, tickets);
+
+        workHistory.unshift({
+          id: 'hist-ext-' + Date.now(),
+          timestamp: `${getTodayISO()} ${getCurrentHHMM()}`,
+          username: isOwnerTr ? 'owner' : trUser,
+          translator: trName,
+          ticketId: tkt.id,
+          ticketTitle: tkt.title,
+          episodeName: startEp === endEp ? `${tkt.title} — Ep ${startEp}` : `${tkt.title} — Ep ${startEp}–${endEp} (${count} eps)`,
+          episodeCount: count,
+          savedTo: note
+        });
+        saveStorage(STORAGE_HISTORY_KEY, workHistory);
+
+        closeManualLogModal();
+        renderTickets();
+        renderWorkHistory();
+        updateStudioActiveTicketBanner();
+        showToast(`✅ ${trName}: ${count} eps (Ep ${startEp}–${endEp}) ကို "${tkt.title}" History ထဲ ထည့်ပြီးပါပြီ!`);
+      });
 
       document.getElementById('ticketsGrid').addEventListener('click', async (e) => {
         const copyBtn = e.target.closest('[data-copy-link]');
@@ -3284,6 +3662,42 @@
           } catch {
             showToast('Copy failed — long press link text to copy.', 'error');
           }
+          return;
+        }
+        const extBtn = e.target.closest('[data-ext-log-ticket]');
+        if (extBtn && currentUser?.isOwner) {
+          const tkt = tickets.find((t) => t.id === extBtn.dataset.extLogTicket);
+          if (!tkt) return;
+          openManualLogModalForTicket(tkt, 'ext');
+          return;
+        }
+        const closeToggleBtn = e.target.closest('[data-toggle-close-ticket]');
+        if (closeToggleBtn && currentUser?.isOwner) {
+          const tkt = tickets.find((t) => t.id === closeToggleBtn.dataset.toggleCloseTicket);
+          if (!tkt) return;
+          if (tkt.status === 'completed') {
+            tkt.status = 'active';
+            tkt.closedAt = '';
+            tkt.closedMonth = '';
+            saveStorage(STORAGE_TICKETS_KEY, tickets);
+            renderTickets();
+            showToast(`"${tkt.title}" ကို ပြန်ဖွင့် (Reopen) ပေးလိုက်ပါပြီ။`);
+            return;
+          }
+          const totalEps = Number(tkt.totalEps || Math.max(1, Number(tkt.endEp || 1) - Number(tkt.startEp || 1) + 1));
+          const doneEps = Number(tkt.doneEps || 0);
+          if (!isOwnerFreeForAllTicket(tkt) && doneEps < totalEps) {
+            // Still missing episodes in the app -> prompt Owner to log who did the remaining external episodes!
+            openManualLogModalForTicket(tkt, 'done');
+            return;
+          }
+          const today = getTodayISO();
+          tkt.status = 'completed';
+          tkt.closedAt = today;
+          tkt.closedMonth = today.slice(0, 7);
+          saveStorage(STORAGE_TICKETS_KEY, tickets);
+          renderTickets();
+          showToast(`✅ "${tkt.title}" ကို Done (Closed) အဖြစ် ${tkt.closedMonth} စာရင်းချုပ်ထဲ ထည့်ပြီးပါပြီ!`);
           return;
         }
         const openBtn = e.target.closest('[data-open-ticket]');
@@ -3361,10 +3775,13 @@
             tkt.doneEps = Number(tkt.doneEps || 0) + 1;
           } else {
             tkt.doneEps = Math.min(tkt.totalEps, Number(tkt.doneEps || 0) + 1);
+            if (tkt.doneEps >= Number(tkt.totalEps || 1) && !tkt.closedAt) {
+              tkt.status = 'completed';
+              tkt.closedAt = getTodayISO();
+              tkt.closedMonth = getTodayISO().slice(0, 7);
+            }
           }
           saveStorage(STORAGE_TICKETS_KEY, tickets);
-          renderTickets();
-          updateStudioActiveTicketBanner();
         }
         autoIncrementAttendanceToday();
         workHistory.unshift({
@@ -3372,10 +3789,16 @@
           timestamp: `${getTodayISO()} ${getCurrentHHMM()}`,
           username: currentUser ? currentUser.username : 'admin',
           translator: currentUser ? currentUser.displayName : 'Admin',
+          ticketId: tkt ? tkt.id : '',
           ticketTitle: tkt ? tkt.title : 'Direct Studio',
           episodeName: epTitle,
+          episodeCount: 1,
           savedTo: savedToLabel
         });
+        if (tkt) {
+          renderTickets();
+          updateStudioActiveTicketBanner();
+        }
         saveStorage(STORAGE_HISTORY_KEY, workHistory);
         renderWorkHistory();
       }
@@ -4982,11 +5405,13 @@
       });
 
 
-      // ==================== CAPCUT-STYLE FREE IN-BROWSER WHISPER AI ====================
+      // ==================== ONE-BUTTON SMART AUTO SUB ENGINE (AUTO FALLBACK) ====================
       let whisperPipelineCache = { modelId: null, transcriber: null };
-      let isWhisperRunning = false;
-
-      const STANDARD_WHISPER_MODEL = 'onnx-community/whisper-tiny';
+      let isSmartAutoSubRunning = false;
+      const WHISPER_FALLBACK_MODELS = [
+        'onnx-community/whisper-tiny',
+        'onnx-community/whisper-base'
+      ];
       const STANDARD_WHISPER_LANG = 'chinese';
 
       function updateWhisperUI(show, text, pct) {
@@ -5003,6 +5428,14 @@
         }
       }
 
+      async function translateViaMyMemory(text) {
+        const url = `https://api.mymemory.translated.net/get?q=${encodeURIComponent(text)}&langpair=zh-CN|my`;
+        const res = await fetch(url);
+        if (!res.ok) throw new Error(`MyMemory HTTP ${res.status}`);
+        const data = await res.json();
+        return String(data?.responseData?.translatedText || '').trim();
+      }
+
       async function extractMono16kAudioFromFile(file) {
         const arrayBuf = await file.arrayBuffer();
         const AudioCtx = window.AudioContext || window.webkitAudioContext;
@@ -5015,7 +5448,6 @@
         if (decoded.sampleRate === targetRate && decoded.numberOfChannels === 1) {
           return decoded.getChannelData(0);
         }
-        // Resample & mix down to mono 16kHz using OfflineAudioContext
         const totalFrames = Math.max(1, Math.ceil(decoded.duration * targetRate));
         const offline = new OfflineAudioContext(1, totalFrames, targetRate);
         const src = offline.createBufferSource();
@@ -5026,175 +5458,175 @@
         return rendered.getChannelData(0);
       }
 
+      async function runWhisperWithAutoFallback(audioData) {
+        let lastErr = null;
+        for (let mIdx = 0; mIdx < WHISPER_FALLBACK_MODELS.length; mIdx++) {
+          const modelId = WHISPER_FALLBACK_MODELS[mIdx];
+          const label = modelId.split('/').pop();
+          try {
+            if (!whisperPipelineCache.transcriber || whisperPipelineCache.modelId !== modelId) {
+              updateWhisperUI(true, mIdx === 0 ? `Loading ${label}...` : `Retrying with ${label}...`, 20);
+              const { pipeline, env } = await import('https://cdn.jsdelivr.net/npm/@huggingface/transformers@3');
+              if (env) env.allowLocalModels = false;
+              const transcriber = await pipeline('automatic-speech-recognition', modelId, {
+                dtype: 'q8',
+                device: 'wasm',
+                progress_callback: (p) => {
+                  if (p && typeof p.progress === 'number') {
+                    const mapped = 20 + (p.progress * 0.35);
+                    updateWhisperUI(true, `Downloading AI (${label})...`, mapped);
+                  }
+                }
+              });
+              whisperPipelineCache = { modelId, transcriber };
+            }
+
+            updateWhisperUI(true, `AI listening to Chinese audio (${label})...`, 60);
+            const output = await whisperPipelineCache.transcriber(audioData, {
+              language: STANDARD_WHISPER_LANG,
+              task: 'transcribe',
+              chunk_length_s: 30,
+              stride_length_s: 5,
+              return_timestamps: true
+            });
+
+            const rawChunks = Array.isArray(output?.chunks) ? output.chunks : [];
+            const cues = rawChunks
+              .map((ch) => {
+                const text = String(ch?.text || '').trim();
+                if (!text) return null;
+                const start = Number(ch?.timestamp?.[0] ?? 0);
+                const endRaw = ch?.timestamp?.[1];
+                const end = (typeof endRaw === 'number' && endRaw > start) ? endRaw : (start + 2.5);
+                return {
+                  start: Number(Math.max(0, start).toFixed(1)),
+                  end: Number(Math.max(start + 0.6, end).toFixed(1)),
+                  mm: text
+                };
+              })
+              .filter(Boolean);
+
+            if (cues.length > 0) return { cues, modelUsed: label };
+            const fallbackText = String(output?.text || '').trim();
+            if (fallbackText) {
+              return {
+                cues: [{ start: 0, end: Math.max(3, Number(studioVideo?.duration || 5)), mm: fallbackText }],
+                modelUsed: label
+              };
+            }
+            throw new Error(`No speech detected by ${label}`);
+          } catch (err) {
+            console.warn(`Whisper ${label} failed, trying fallback:`, err);
+            lastErr = err;
+          }
+        }
+        throw lastErr || new Error('All Whisper models failed.');
+      }
+
+      async function translateAndPolishAllCues(basePct, spanPct) {
+        const rawLines = subtitleCues.map((c) => c.mm || '');
+        updateWhisperUI(true, `Translating ${rawLines.length} lines (Apps Script)...`, basePct);
+
+        // Pass 1: Apps Script (primary) -> automatic GTX fallback inside translateBatchFree
+        const { translated, engine } = await translateBatchFree(rawLines, (done, total) => {
+          const pct = basePct + (done / Math.max(1, total)) * (spanPct * 0.65);
+          updateWhisperUI(true, `Translating ${done}/${total} (${engine})...`, pct);
+        });
+        subtitleCues.forEach((c, idx) => {
+          if (translated[idx]) c.mm = polishDramaBurmese(translated[idx]);
+        });
+
+        // Pass 2: Auto-retry any leftover Chinese/CJK lines via Google GTX
+        let stillForeign = 0;
+        for (let i = 0; i < subtitleCues.length; i++) {
+          const line = String(subtitleCues[i].mm || '').trim();
+          if (!line || hasUntranslatedForeign(line)) {
+            const origSource = String(rawLines[i] || line).trim();
+            if (!origSource) continue;
+            updateWhisperUI(true, `Auto-retry line #${i + 1} (GTX)...`, basePct + spanPct * 0.78);
+            try {
+              const gtxText = await translateViaGoogleGtx(origSource, 'my');
+              if (gtxText && !hasUntranslatedForeign(gtxText)) {
+                subtitleCues[i].mm = polishDramaBurmese(gtxText);
+                continue;
+              }
+            } catch {}
+
+            // Pass 3: Final backup engine -> MyMemory Free API
+            updateWhisperUI(true, `Auto-retry line #${i + 1} (Backup)...`, basePct + spanPct * 0.90);
+            try {
+              const mmText = await translateViaMyMemory(origSource);
+              if (mmText && !hasUntranslatedForeign(mmText)) {
+                subtitleCues[i].mm = polishDramaBurmese(mmText);
+                continue;
+              }
+            } catch {}
+            stillForeign += 1;
+          }
+        }
+        return { engine, total: subtitleCues.length, stillForeign };
+      }
+
       document.getElementById('whisperAutoSrtBtn')?.addEventListener('click', async () => {
-        if (isWhisperRunning) return;
-        if (!uploadedVideoFile) {
-          showToast('ဗီဒီယို (.mp4) ကို အရင် Upload တင်ပေးပါ!', 'error');
+        if (isSmartAutoSubRunning) return;
+        const hasExistingCues = subtitleCues.length > 0;
+        if (!hasExistingCues && !uploadedVideoFile) {
+          showToast('ဗီဒီယို (.mp4) သို့မဟုတ် .SRT ဖိုင် အရင် Upload တင်ပေးပါ!', 'error');
           return;
         }
+
         const btn = document.getElementById('whisperAutoSrtBtn');
         const btnTxt = document.getElementById('whisperAutoSrtBtnText');
-        const modelId = STANDARD_WHISPER_MODEL;
-        const whisperLang = STANDARD_WHISPER_LANG;
-
-        isWhisperRunning = true;
+        isSmartAutoSubRunning = true;
         if (btn) btn.disabled = true;
-        if (btnTxt) btnTxt.textContent = 'Processing (တရုတ် → မြန်မာ)...';
+        if (btnTxt) btnTxt.textContent = 'လုပ်ဆောင်နေသည်...';
         stopPlayback();
 
         try {
-          // Step 1: Extract real 16kHz mono audio directly from the video file (No Mic!)
-          updateWhisperUI(true, 'Step 1/4: Extracting audio track from video...', 8);
-          const audioData = await extractMono16kAudioFromFile(uploadedVideoFile);
-          if (!audioData || audioData.length === 0) throw new Error('Audio track is empty.');
+          let sourceNote = '';
+          if (hasExistingCues) {
+            // Fast path: Existing .SRT lines -> 3-engine Translate + Drama Polish
+            updateWhisperUI(true, `Smart Translate: ${subtitleCues.length} lines...`, 12);
+            const { engine, total, stillForeign } = await translateAndPolishAllCues(20, 78);
+            sourceNote = `${total} lines (${engine})`;
+            renderSubtitleCues();
+            syncSubtitlesAt(studioVideo.currentTime || 0);
+            updateWhisperUI(true, stillForeign > 0
+              ? `✅ ပြီးပါပြီ (${sourceNote}) • ⚠ ${stillForeign} လိုင်း ပြန်စစ်ရန်`
+              : `✅ အကုန်ပြီးပါပြီ (${sourceNote})!`, 100);
+            showToast(stillForeign > 0
+              ? `✅ ${total} လိုင်းပြန်ပြီး • ⚠ ${stillForeign} လိုင်း Highlight ပြထားပါတယ်။`
+              : `✅ ${total} လိုင်းအကုန် မြန်မာစကားပြောဟန် ပြန်ပြီးပါပြီ!`);
+          } else {
+            // Full path: Video audio -> Whisper (Tiny -> auto fallback Base) -> 3-engine Translate -> Drama Polish
+            updateWhisperUI(true, 'Extracting audio track from video...', 8);
+            const audioData = await extractMono16kAudioFromFile(uploadedVideoFile);
+            if (!audioData || audioData.length === 0) throw new Error('Audio track is empty.');
 
-          // Step 2: Load Whisper AI model (cached in browser after first run)
-          if (!whisperPipelineCache.transcriber || whisperPipelineCache.modelId !== modelId) {
-            updateWhisperUI(true, `Step 2/4: Loading ${modelId.split('/').pop()} (1st time caches locally)...`, 18);
-            const { pipeline, env } = await import('https://cdn.jsdelivr.net/npm/@huggingface/transformers@3');
-            if (env) env.allowLocalModels = false;
-            const transcriber = await pipeline('automatic-speech-recognition', modelId, {
-              dtype: 'q8',
-              device: 'wasm',
-              progress_callback: (p) => {
-                if (p && typeof p.progress === 'number') {
-                  const mapped = 18 + (p.progress * 0.42);
-                  const fileHint = p.file ? ` (${p.file.split('/').pop()})` : '';
-                  updateWhisperUI(true, `Step 2/4: Downloading AI model${fileHint}...`, mapped);
-                }
-              }
-            });
-            whisperPipelineCache = { modelId, transcriber };
+            const { cues, modelUsed } = await runWhisperWithAutoFallback(audioData);
+            subtitleCues = cues;
+            renderSubtitleCues();
+            syncSubtitlesAt(studioVideo.currentTime || 0);
+
+            const { engine, total, stillForeign } = await translateAndPolishAllCues(72, 26);
+            sourceNote = `${total} lines • ${modelUsed} → ${engine}`;
+            renderSubtitleCues();
+            syncSubtitlesAt(studioVideo.currentTime || 0);
+            updateWhisperUI(true, stillForeign > 0
+              ? `✅ ပြီးပါပြီ (${sourceNote}) • ⚠ ${stillForeign} လိုင်း ပြန်စစ်ရန်`
+              : `✅ အကုန်ပြီးပါပြီ (${sourceNote})!`, 100);
+            showToast(stillForeign > 0
+              ? `✅ Auto Sub ${total} လိုင်းပြီး • ⚠ ${stillForeign} လိုင်း Highlight ပြထားပါတယ်။`
+              : `✅ Auto Sub ${total} လိုင်းအကုန် မြန်မာစကားပြောဟန် ထိုးပြီးပါပြီ!`);
           }
-
-          // Step 3: Run Whisper transcription directly on the audio track with timestamps
-          updateWhisperUI(true, `Step 3/4: AI listening to ${whisperLang} speech...`, 64);
-          const output = await whisperPipelineCache.transcriber(audioData, {
-            language: whisperLang,
-            task: 'transcribe',
-            chunk_length_s: 30,
-            stride_length_s: 5,
-            return_timestamps: true
-          });
-
-          const rawChunks = Array.isArray(output?.chunks) ? output.chunks : [];
-          const newCues = rawChunks
-            .map((ch) => {
-              const text = String(ch?.text || '').trim();
-              if (!text) return null;
-              const start = Number(ch?.timestamp?.[0] ?? 0);
-              const endRaw = ch?.timestamp?.[1];
-              const end = (typeof endRaw === 'number' && endRaw > start) ? endRaw : (start + 2.5);
-              return {
-                start: Number(Math.max(0, start).toFixed(1)),
-                end: Number(Math.max(start + 0.6, end).toFixed(1)),
-                mm: text
-              };
-            })
-            .filter(Boolean);
-
-          if (newCues.length === 0) {
-            const fallbackText = String(output?.text || '').trim();
-            if (!fallbackText) throw new Error('No speech detected in audio track.');
-            newCues.push({ start: 0, end: Math.max(3, Number(studioVideo?.duration || 5)), mm: fallbackText });
-          }
-
-          subtitleCues = newCues;
-          renderSubtitleCues();
-          syncSubtitlesAt(studioVideo.currentTime || 0);
-
-          // Step 4: Auto-translate to modern Burmese Drama style (No API Key!)
-          updateWhisperUI(true, `Step 4/4: Translating ${subtitleCues.length} captions to Burmese...`, 82);
-          const rawLines = subtitleCues.map((c) => c.mm || '');
-          const { translated, engine } = await translateBatchFree(rawLines, (done, total) => {
-            const pct = 82 + (done / Math.max(1, total)) * 16;
-            updateWhisperUI(true, `Step 4/4: Translating ${done}/${total} to Burmese...`, pct);
-          });
-          subtitleCues.forEach((c, idx) => {
-            if (translated[idx]) c.mm = polishDramaBurmese(translated[idx]);
-          });
-
-          // Retry any leftover untranslated CJK/Hangul/Kana lines via Google GTX
-          for (let i = 0; i < subtitleCues.length; i++) {
-            const line = String(subtitleCues[i].mm || '').trim();
-            if (hasUntranslatedForeign(line)) {
-              try {
-                const retry = await translateViaGoogleGtx(line, 'my');
-                if (retry && !hasUntranslatedForeign(retry)) {
-                  subtitleCues[i].mm = polishDramaBurmese(retry);
-                }
-              } catch {}
-            }
-          }
-
-          renderSubtitleCues();
-          syncSubtitlesAt(studioVideo.currentTime || 0);
-          updateWhisperUI(true, `✅ Done! ${subtitleCues.length} captions created & translated (${engine})`, 100);
-          showToast(`✅ Whisper AI: ${subtitleCues.length} လိုင်းကို စာတန်းထိုး + မြန်မာဘာသာပြန်ပြီးပါပြီ!`);
         } catch (err) {
-          console.error('Whisper error:', err);
-          updateWhisperUI(true, `⚠ Whisper Error: ${err?.message || 'Failed'}`, 0);
-          showToast(`Whisper AI မအောင်မြင်ပါ: ${err?.message || 'Try Whisper Tiny or check internet.'}`, 'error');
+          console.error('Smart Auto Sub error:', err);
+          updateWhisperUI(true, `⚠ Error: ${err?.message || 'Failed'}`, 0);
+          showToast(`Auto Sub မအောင်မြင်ပါ: ${err?.message || 'Check internet / try again.'}`, 'error');
         } finally {
-          isWhisperRunning = false;
+          isSmartAutoSubRunning = false;
           if (btn) btn.disabled = false;
           if (btnTxt) btnTxt.textContent = 'Auto Sub (တရုတ် → မြန်မာ)';
-          if (window.lucide) lucide.createIcons();
-        }
-      });
-
-      document.getElementById('autoTranslateBtn').addEventListener('click', async () => {
-        if (subtitleCues.length === 0) {
-          showToast('Import .SRT or add lines first.', 'error');
-          return;
-        }
-        const btn = document.getElementById('autoTranslateBtn');
-        const origHtml = btn.innerHTML;
-        btn.disabled = true;
-        btn.textContent = 'Translating...';
-
-        try {
-          const rawLines = subtitleCues.map((c) => c.mm || '');
-          const { translated, engine } = await translateBatchFree(rawLines, (done, total) => {
-            btn.textContent = `${done}/${total}...`;
-          });
-          subtitleCues.forEach((c, idx) => {
-            if (translated[idx]) c.mm = polishDramaBurmese(translated[idx]);
-          });
-
-          // Auto-retry any lines that still contain untranslated CJK/Hangul/Kana via Google GTX fallback
-          let retried = 0;
-          let stillLeft = 0;
-          for (let i = 0; i < subtitleCues.length; i++) {
-            const line = String(subtitleCues[i].mm || '').trim();
-            if (hasUntranslatedForeign(line)) {
-              retried += 1;
-              btn.textContent = `Retry ${retried}...`;
-              try {
-                const retryText = await translateViaGoogleGtx(line, 'my');
-                if (retryText && !hasUntranslatedForeign(retryText)) {
-                  subtitleCues[i].mm = polishDramaBurmese(retryText);
-                } else {
-                  stillLeft += 1;
-                }
-              } catch {
-                stillLeft += 1;
-              }
-              await new Promise((r) => setTimeout(r, 120));
-            }
-          }
-
-          renderSubtitleCues();
-          syncSubtitlesAt(studioVideo.currentTime || 0);
-          showToast(stillLeft > 0
-            ? `✅ ${translated.length} lines ပြန်ပြီး (${engine}) • ⚠ ${stillLeft} လိုင်း မပြန်ရသေးပါ (Highlight ပြထား)`
-            : `✅ ${translated.length} lines အကုန် မြန်မာစကားပြောဟန် ပြန်ပြီးပါပြီ (${engine})!`);
-        } catch (err) {
-          console.error(err);
-          showToast('Auto Translate မအောင်မြင်ပါ။ Internet စစ်ဆေးပြီး ထပ်စမ်းပါ။', 'error');
-        } finally {
-          btn.disabled = false;
-          btn.innerHTML = origHtml;
           if (window.lucide) lucide.createIcons();
         }
       });
