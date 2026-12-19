@@ -754,9 +754,14 @@
             <button type="button" id="closeCreateTicketBtn" class="text-xs text-emerald-300 hover:text-white">Close</button>
           </div>
 
+          <div id="ownerTicketNotice" class="hidden px-3.5 py-2.5 rounded-xl bg-amber-500/15 border border-amber-400/40 text-amber-200 text-xs flex items-center gap-2">
+            <i data-lucide="crown" class="w-4 h-4 text-amber-300 shrink-0"></i>
+            <span><strong>Owner Ticket • Free For All</strong> — အချုပ်အနှောင်မရှိ၊ Source Link မထည့်လည်းရ၊ Studio မှာ Unlimited အပိုင်းအရေအတွက် ဘာသာပြန်/Upload တင်နိုင်သည်။</span>
+          </div>
+
           <form id="createTicketForm" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5 text-xs">
             <div>
-              <label class="block font-semibold text-emerald-300 mb-1">Assign to Translator Admin</label>
+              <label class="block font-semibold text-emerald-300 mb-1">Assign to (Owner / Translator Admin)</label>
               <select id="ticketAssignee" required class="w-full px-3 py-2 rounded-xl bg-[#031913] border border-emerald-500/30 text-white"></select>
             </div>
             <div>
@@ -778,7 +783,7 @@
               <div id="ticketRangeSummary" class="text-[11px] text-emerald-300/80 mt-1">Total: 77 episodes (Ep 1 - 77)</div>
             </div>
             <div>
-              <label class="block font-semibold text-emerald-300 mb-1">TikTok / Source Download Link</label>
+              <label class="block font-semibold text-emerald-300 mb-1">TikTok / Source Download Link <span id="ticketSourceOptionalTag" class="hidden text-amber-300 font-normal">(Optional)</span></label>
               <input id="ticketSourceUrl" type="url" required placeholder="https://www.tiktok.com/@..." class="w-full px-3 py-2 rounded-xl bg-[#031913] border border-emerald-500/30 text-white" />
             </div>
             <div>
@@ -841,7 +846,7 @@
         <!-- Active Ticket Banner inside Studio -->
         <div class="ats-card rounded-xl px-3 py-2 flex items-center justify-between gap-2 text-xs">
           <div class="flex items-center gap-2 min-w-0">
-            <span class="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 font-bold shrink-0">Active Ticket</span>
+            <span id="studioActiveTicketBadge" class="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 font-bold shrink-0">Active Ticket</span>
             <span id="studioActiveTicketName" class="text-white font-semibold truncate">No ticket selected (Select in Tickets)</span>
           </div>
           <div class="flex items-center gap-1.5 shrink-0">
@@ -948,10 +953,35 @@
                 <input id="ctrlFontSize" type="range" min="8" max="22" value="12" class="flex-1 accent-emerald-400" />
               </div>
             </div>
+            <!-- STANDARD CHINESE -> MYANMAR AUTO-CAPTIONS (NO SETTINGS / ONE-CLICK) -->
+            <div class="p-2.5 rounded-xl bg-gradient-to-br from-amber-500/15 via-emerald-950/50 to-emerald-900/30 border border-amber-400/35 space-y-2">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-[11px] font-bold text-amber-200 flex items-center gap-1.5">
+                  <i data-lucide="audio-waveform" class="w-3.5 h-3.5 text-amber-300"></i>
+                  🇨🇳 → 🇲🇲 Auto Captions (Chinese → Myanmar)
+                </span>
+                <span class="px-2 py-0.5 rounded-full bg-emerald-500/20 border border-emerald-400/30 text-[9px] font-bold text-emerald-200">Standard • Free</span>
+              </div>
+              <button type="button" id="whisperAutoSrtBtn" class="w-full px-3 py-2 rounded-lg bg-gradient-to-r from-amber-400 via-yellow-400 to-emerald-400 hover:brightness-110 text-emerald-950 font-extrabold text-xs flex items-center justify-center gap-1.5 transition shadow-md shadow-amber-500/20">
+                <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
+                <span id="whisperAutoSrtBtnText">Auto Sub (တရုတ် → မြန်မာ)</span>
+              </button>
+              <div id="whisperProgressWrap" class="hidden space-y-1">
+                <div class="flex items-center justify-between text-[10px]">
+                  <span id="whisperStatusText" class="text-amber-200 font-semibold truncate">Preparing...</span>
+                  <span id="whisperPercentText" class="text-emerald-300 font-mono font-bold">0%</span>
+                </div>
+                <div class="w-full h-1.5 bg-[#031913] rounded-full overflow-hidden">
+                  <div id="whisperProgressBar" class="h-full bg-gradient-to-r from-amber-400 to-emerald-400 rounded-full transition-all duration-200" style="width: 0%"></div>
+                </div>
+              </div>
+            </div>
             <div class="flex flex-wrap gap-1.5">
-              <input id="geminiApiKeyInput" type="password" placeholder="Optional Gemini API Key" class="flex-1 min-w-[140px] px-2.5 py-1.5 rounded-lg bg-[#031913] border border-emerald-500/30 text-xs text-white" />
-              <button type="button" id="autoTranslateBtn" class="px-3 py-1.5 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-emerald-950 font-bold text-xs flex items-center gap-1">
+              <button type="button" id="autoTranslateBtn" class="flex-1 min-w-[115px] px-3 py-1.5 rounded-lg bg-gradient-to-r from-emerald-400 to-emerald-500 hover:from-emerald-300 hover:to-emerald-400 text-emerald-950 font-bold text-xs flex items-center justify-center gap-1 transition shadow-sm shadow-emerald-500/20">
                 <i data-lucide="wand-2" class="w-3.5 h-3.5"></i> Auto MM
+              </button>
+              <button type="button" id="dramaPolishBtn" title="စာရေးဟန်မှ ခေတ်သစ်စကားပြောပုံစံသို့ ပြောင်းရန်" class="px-2.5 py-1.5 rounded-lg bg-cyan-500/20 hover:bg-cyan-500/35 border border-cyan-400/40 text-xs font-bold text-cyan-200 flex items-center gap-1 transition">
+                <i data-lucide="sparkles" class="w-3.5 h-3.5"></i> Drama Polish
               </button>
               <label class="cursor-pointer px-2.5 py-1.5 rounded-lg bg-emerald-900/60 border border-emerald-500/30 text-xs font-semibold text-emerald-200 flex items-center gap-1">
                 .SRT <input id="srtUploadInput" type="file" accept=".srt,.vtt,.txt" class="hidden" />
@@ -960,7 +990,10 @@
               <button type="button" id="addCueBtn" class="px-2.5 py-1.5 rounded-lg bg-emerald-500/20 border border-emerald-400/40 text-xs font-semibold text-emerald-200">+ Line</button>
             </div>
             <div class="flex flex-wrap items-center justify-between gap-2">
-              <div class="text-[11px] text-emerald-300/70">Timeline (<span id="cueCount">0</span> lines) • မြှားနှိပ်၍ အချိန်ညှိနိုင်သည်</div>
+              <div class="flex items-center gap-2 flex-wrap">
+                <span class="text-[11px] text-emerald-300/70">Timeline (<span id="cueCount">0</span> lines)</span>
+                <span id="untranslatedAlertBadge" class="hidden px-2 py-0.5 rounded-full bg-rose-500/20 border border-rose-400/40 text-[10px] font-bold text-rose-200">0 မပြန်ရသေး</span>
+              </div>
               <div class="flex items-center gap-1 text-[10px]">
                 <span class="text-emerald-300/70">Step:</span>
                 <select id="cueNudgeStep" class="px-1.5 py-0.5 rounded bg-[#031913] border border-emerald-500/30 text-emerald-200 font-semibold">
@@ -2156,6 +2189,15 @@
         assigneeSel.innerHTML = '';
         filterSel.innerHTML = '<option value="ALL">All Translators</option>';
 
+        // Always allow Owner to issue Free For All tickets to themselves
+        const ownerOpt = document.createElement('option');
+        ownerOpt.value = 'owner';
+        const ownerDisplayLabel = (typeof ownerCardProfile !== 'undefined' && ownerCardProfile?.displayName)
+          ? ownerCardProfile.displayName
+          : ((currentUser?.isOwner && currentUser?.displayName) ? currentUser.displayName : 'Owner');
+        ownerOpt.textContent = `👑 ${ownerDisplayLabel} (Free For All • No Restrictions)`;
+        assigneeSel.appendChild(ownerOpt);
+
         adminAccounts.forEach((adm) => {
           if (adm.active) {
             const opt = document.createElement('option');
@@ -3055,8 +3097,25 @@
       });
 
       // ==================== TAB 2: TICKETS & WORK HISTORY ====================
+      function isOwnerFreeForAllTicket(t) {
+        return Boolean(t && (t.isOwnerTicket || t.freeForAll || t.assignedUsername === 'owner'));
+      }
+
+      function updateCreateTicketFormForAssignee() {
+        const assigneeEl = document.getElementById('ticketAssignee');
+        const sourceEl = document.getElementById('ticketSourceUrl');
+        const optTag = document.getElementById('ticketSourceOptionalTag');
+        const noticeEl = document.getElementById('ownerTicketNotice');
+        const isOwnerSelected = assigneeEl?.value === 'owner';
+        if (sourceEl) sourceEl.required = !isOwnerSelected;
+        if (optTag) optTag.classList.toggle('hidden', !isOwnerSelected);
+        if (noticeEl) noticeEl.classList.toggle('hidden', !isOwnerSelected);
+      }
+      document.getElementById('ticketAssignee')?.addEventListener('change', updateCreateTicketFormForAssignee);
+
       document.getElementById('toggleCreateTicketBtn').addEventListener('click', () => {
         document.getElementById('ownerCreateTicketBox').classList.toggle('hidden');
+        updateCreateTicketFormForAssignee();
       });
       document.getElementById('closeCreateTicketBtn').addEventListener('click', () => {
         document.getElementById('ownerCreateTicketBox').classList.add('hidden');
@@ -3083,14 +3142,20 @@
         const file = fileInput.files[0];
 
         const finalizeTicket = (coverDataUrl) => {
+          const isOwnerTkt = assigneeUser === 'owner';
           const startEp = Math.max(1, Number(document.getElementById('ticketStartEp').value || 1));
           const endEp = Math.max(startEp, Number(document.getElementById('ticketEndEp').value || startEp));
           const totalEps = endEp - startEp + 1;
+          const ownerLabel = (typeof ownerCardProfile !== 'undefined' && ownerCardProfile?.displayName)
+            ? ownerCardProfile.displayName
+            : ((currentUser?.isOwner && currentUser?.displayName) ? currentUser.displayName : 'Owner');
           const newTkt = {
             id: 'tkt-' + Date.now(),
             title: document.getElementById('ticketTitle').value.trim(),
-            assignedTo: adm ? adm.displayName : assigneeUser,
-            assignedUsername: assigneeUser,
+            assignedTo: isOwnerTkt ? ownerLabel : (adm ? adm.displayName : assigneeUser),
+            assignedUsername: isOwnerTkt ? 'owner' : assigneeUser,
+            isOwnerTicket: isOwnerTkt,
+            freeForAll: isOwnerTkt,
             startEp,
             endEp,
             totalEps,
@@ -3106,8 +3171,11 @@
           renderTickets();
           e.target.reset();
           updateTicketRangePreview();
+          updateCreateTicketFormForAssignee();
           document.getElementById('ownerCreateTicketBox').classList.add('hidden');
-          showToast(`Ticket "${newTkt.title}" (${newTkt.epRange}) issued to ${newTkt.assignedTo}!`);
+          showToast(isOwnerTkt
+            ? `👑 Owner Ticket "${newTkt.title}" (Free For All) created!`
+            : `Ticket "${newTkt.title}" (${newTkt.epRange}) issued to ${newTkt.assignedTo}!`);
         };
 
         if (file) {
@@ -3131,51 +3199,60 @@
         }
 
         visibleTickets.forEach((t) => {
+          const isFreeForAll = isOwnerFreeForAllTicket(t);
           const startEp = Number(t.startEp || 1);
           const endEp = Number(t.endEp || t.totalEps || 1);
           const totalEps = Number(t.totalEps || Math.max(1, endEp - startEp + 1));
+          const doneEps = Number(t.doneEps || 0);
           const epRangeLabel = t.epRange || `Ep ${startEp} - ${endEp}`;
-          const nextEpNum = startEp + Number(t.doneEps || 0);
-          const pct = Math.min(100, Math.round((t.doneEps / Math.max(1, totalEps)) * 100));
-          const remain = Math.max(0, totalEps - t.doneEps);
+          const nextEpNum = startEp + doneEps;
+          const pct = isFreeForAll ? 100 : Math.min(100, Math.round((doneEps / Math.max(1, totalEps)) * 100));
+          const remain = Math.max(0, totalEps - doneEps);
           const coverHtml = t.coverDataUrl
-            ? `<div class="relative w-16 h-20 rounded-xl border border-emerald-400/30 overflow-hidden shrink-0"><img src="${t.coverDataUrl}" class="w-full h-full object-cover" alt="Cover" /><span class="absolute bottom-0 inset-x-0 bg-emerald-950/85 text-[9px] font-bold text-emerald-300 text-center py-0.5">Auto-Cover</span></div>`
-            : `<div class="w-16 h-20 rounded-xl bg-[#031913] border border-emerald-500/25 flex items-center justify-center shrink-0"><i data-lucide="film" class="w-6 h-6 text-emerald-400/60"></i></div>`;
+            ? `<div class="relative w-16 h-20 rounded-xl border ${isFreeForAll ? 'border-amber-400/45' : 'border-emerald-400/30'} overflow-hidden shrink-0"><img src="${t.coverDataUrl}" class="w-full h-full object-cover" alt="Cover" /><span class="absolute bottom-0 inset-x-0 bg-emerald-950/85 text-[9px] font-bold ${isFreeForAll ? 'text-amber-300' : 'text-emerald-300'} text-center py-0.5">Auto-Cover</span></div>`
+            : `<div class="w-16 h-20 rounded-xl bg-[#031913] border ${isFreeForAll ? 'border-amber-400/40' : 'border-emerald-500/25'} flex items-center justify-center shrink-0"><i data-lucide="${isFreeForAll ? 'crown' : 'film'}" class="w-6 h-6 ${isFreeForAll ? 'text-amber-300/80' : 'text-emerald-400/60'}"></i></div>`;
 
-          const card = document.createElement('div');
-          card.className = 'ats-glass rounded-2xl p-4 flex flex-col justify-between gap-3';
-          card.innerHTML = `
-            <div class="flex gap-3">
-              ${coverHtml}
-              <div class="min-w-0 flex-1">
-                <div class="flex items-center justify-between gap-1">
-                  <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">${escapeHtml(epRangeLabel)}</span>
-                  <span class="text-[10px] text-emerald-400/70">${escapeHtml(t.createdAt)}</span>
-                </div>
-                <h3 class="font-bold text-white text-sm mt-1 truncate">${escapeHtml(t.title)}</h3>
-                <p class="text-[11px] text-emerald-300/80 mt-0.5">Assigned: <strong class="text-white">${escapeHtml(t.assignedTo)}</strong></p>
-                <div class="mt-2">
-                  <div class="flex justify-between text-[11px] mb-1">
-                    <span class="text-emerald-300 font-semibold">${t.doneEps} / ${totalEps} Done</span>
-                    <span class="text-amber-300">${remain > 0 ? `Next: Ep ${nextEpNum} (${remain} left)` : 'Completed ✓'}</span>
-                  </div>
-                  <div class="w-full h-1.5 bg-[#031913] rounded-full overflow-hidden">
-                    <div class="h-full bg-emerald-400 rounded-full" style="width: ${pct}%"></div>
-                  </div>
-                </div>
-              </div>
-            </div>
-            <div class="pt-2 border-t border-emerald-500/15 space-y-2 text-xs">
-              <div class="flex items-center gap-1.5 bg-[#031913] border border-emerald-500/25 rounded-lg px-2.5 py-1.5">
+          const sourceBarHtml = t.sourceUrl
+            ? `<div class="flex items-center gap-1.5 bg-[#031913] border border-emerald-500/25 rounded-lg px-2.5 py-1.5">
                 <i data-lucide="link" class="w-3.5 h-3.5 text-emerald-400 shrink-0"></i>
                 <span class="text-[11px] text-emerald-200/90 truncate flex-1 select-all">${escapeHtml(t.sourceUrl)}</span>
                 <button type="button" data-copy-link="${escapeHtml(t.sourceUrl)}" class="px-2 py-1 rounded-md bg-emerald-500/20 hover:bg-emerald-500/35 border border-emerald-400/40 text-emerald-200 font-bold text-[11px] flex items-center gap-1 shrink-0 transition">
                   <i data-lucide="copy" class="w-3 h-3"></i> Copy
                 </button>
+              </div>`
+            : '';
+
+          const card = document.createElement('div');
+          card.className = `ats-glass rounded-2xl p-4 flex flex-col justify-between gap-3 ${isFreeForAll ? 'border border-amber-400/40 shadow-lg shadow-amber-500/5' : ''}`;
+          card.innerHTML = `
+            <div class="flex gap-3">
+              ${coverHtml}
+              <div class="min-w-0 flex-1">
+                <div class="flex items-center justify-between gap-1 flex-wrap">
+                  <div class="flex items-center gap-1 flex-wrap">
+                    <span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${isFreeForAll ? 'bg-amber-500/20 text-amber-300 border border-amber-400/40' : 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/30'}">${isFreeForAll ? '👑 Free For All' : escapeHtml(epRangeLabel)}</span>
+                    ${isFreeForAll ? `<span class="px-1.5 py-0.5 rounded-full text-[9px] font-semibold bg-emerald-500/15 text-emerald-300 border border-emerald-500/25">${escapeHtml(epRangeLabel)}</span>` : ''}
+                  </div>
+                  <span class="text-[10px] text-emerald-400/70">${escapeHtml(t.createdAt)}</span>
+                </div>
+                <h3 class="font-bold text-white text-sm mt-1 truncate">${escapeHtml(t.title)}</h3>
+                <p class="text-[11px] text-emerald-300/80 mt-0.5">Assigned: <strong class="${isFreeForAll ? 'text-amber-300' : 'text-white'}">${escapeHtml(t.assignedTo)}</strong></p>
+                <div class="mt-2">
+                  <div class="flex justify-between text-[11px] mb-1">
+                    <span class="${isFreeForAll ? 'text-amber-300' : 'text-emerald-300'} font-semibold">${isFreeForAll ? `${doneEps} Done (∞)` : `${doneEps} / ${totalEps} Done`}</span>
+                    <span class="text-amber-300">${isFreeForAll ? `Next: Ep ${nextEpNum} • Unlimited` : (remain > 0 ? `Next: Ep ${nextEpNum} (${remain} left)` : 'Completed ✓')}</span>
+                  </div>
+                  <div class="w-full h-1.5 bg-[#031913] rounded-full overflow-hidden">
+                    <div class="h-full ${isFreeForAll ? 'bg-gradient-to-r from-amber-400 to-emerald-400' : 'bg-emerald-400'} rounded-full" style="width: ${pct}%"></div>
+                  </div>
+                </div>
               </div>
+            </div>
+            <div class="pt-2 border-t ${isFreeForAll ? 'border-amber-400/20' : 'border-emerald-500/15'} space-y-2 text-xs">
+              ${sourceBarHtml}
               <div class="flex items-center gap-2">
-                <button type="button" data-open-ticket="${t.id}" class="flex-1 py-1.5 px-3 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-emerald-950 font-bold transition">
-                  Work in Studio
+                <button type="button" data-open-ticket="${t.id}" class="flex-1 py-1.5 px-3 rounded-lg ${isFreeForAll ? 'bg-gradient-to-r from-amber-400 to-amber-500 hover:from-amber-300 hover:to-amber-400 text-amber-950' : 'bg-emerald-500 hover:bg-emerald-400 text-emerald-950'} font-bold transition">
+                  ${isFreeForAll ? 'Work in Studio (Free For All)' : 'Work in Studio'}
                 </button>
                 ${currentUser?.isOwner ? `<button type="button" data-del-ticket="${t.id}" class="px-2.5 py-1.5 rounded-lg bg-rose-950/50 border border-rose-500/30 text-rose-300 font-semibold">Del</button>` : ''}
               </div>
@@ -3211,7 +3288,7 @@
         }
         const openBtn = e.target.closest('[data-open-ticket]');
         if (openBtn) {
-          if (currentUser && !currentUser.permits?.studio) {
+          if (currentUser && !currentUser.isOwner && !currentUser.permits?.studio) {
             showToast('Studio permission is disabled by Owner.', 'error');
             return;
           }
@@ -3228,7 +3305,8 @@
           syncStudioCoverFromActiveTicket(true);
           updateStudioActiveTicketBanner();
           switchTab('studio');
-          showToast(tkt.coverDataUrl ? `Opened "${tkt.title}" • Cover Photo Auto-Loaded!` : `Opened Ticket: "${tkt.title}"`);
+          const ffaTag = isOwnerFreeForAllTicket(tkt) ? ' (Free For All • No Restrictions)' : '';
+          showToast(tkt.coverDataUrl ? `Opened "${tkt.title}"${ffaTag} • Cover Auto-Loaded!` : `Opened "${tkt.title}"${ffaTag}`);
           return;
         }
         const delBtn = e.target.closest('[data-del-ticket]');
@@ -3242,13 +3320,34 @@
 
       function updateStudioActiveTicketBanner() {
         const tkt = tickets.find((t) => t.id === activeTicketId);
+        const badgeEl = document.getElementById('studioActiveTicketBadge');
         const nameEl = document.getElementById('studioActiveTicketName');
         const progEl = document.getElementById('studioActiveTicketProgress');
+        const setBadge = (isAmber, text) => {
+          if (!badgeEl) return;
+          badgeEl.textContent = text;
+          badgeEl.className = isAmber
+            ? 'px-2 py-0.5 rounded bg-amber-500/20 border border-amber-400/40 text-amber-300 font-bold shrink-0'
+            : 'px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 font-bold shrink-0';
+        };
         if (tkt) {
+          const isFreeForAll = isOwnerFreeForAllTicket(tkt);
           const epLabel = tkt.epRange || `Ep ${tkt.startEp || 1} - ${tkt.endEp || tkt.totalEps}`;
-          nameEl.textContent = `${tkt.title} (${epLabel}) • ${tkt.assignedTo}`;
-          progEl.textContent = `${tkt.doneEps} / ${tkt.totalEps}`;
+          if (isFreeForAll) {
+            setBadge(true, '👑 Free For All');
+            nameEl.textContent = `${tkt.title} • ${tkt.assignedTo}`;
+            progEl.textContent = `${Number(tkt.doneEps || 0)} Done (∞)`;
+          } else {
+            setBadge(false, 'Active Ticket');
+            nameEl.textContent = `${tkt.title} (${epLabel}) • ${tkt.assignedTo}`;
+            progEl.textContent = `${tkt.doneEps} / ${tkt.totalEps}`;
+          }
+        } else if (currentUser?.isOwner) {
+          setBadge(true, '👑 Free For All');
+          nameEl.textContent = 'Owner Direct Studio — No Ticket Required';
+          progEl.textContent = '∞ Unlimited';
         } else {
+          setBadge(false, 'Active Ticket');
           nameEl.textContent = 'No ticket selected (Open one from Tickets tab)';
           progEl.textContent = '0 / 0';
         }
@@ -3258,7 +3357,11 @@
         const tkt = tickets.find((t) => t.id === activeTicketId);
         const epTitle = document.getElementById('dramaTitleInput').value.trim() || 'Episode';
         if (tkt) {
-          tkt.doneEps = Math.min(tkt.totalEps, Number(tkt.doneEps || 0) + 1);
+          if (isOwnerFreeForAllTicket(tkt)) {
+            tkt.doneEps = Number(tkt.doneEps || 0) + 1;
+          } else {
+            tkt.doneEps = Math.min(tkt.totalEps, Number(tkt.doneEps || 0) + 1);
+          }
           saveStorage(STORAGE_TICKETS_KEY, tickets);
           renderTickets();
           updateStudioActiveTicketBanner();
@@ -3812,7 +3915,7 @@
       }
 
       async function runStudioExport(exportMode) {
-        if (currentUser && !currentUser.permits?.export) {
+        if (currentUser && !currentUser.isOwner && !currentUser.permits?.export) {
           showToast('Export permission is disabled by Owner.', 'error');
           return;
         }
@@ -4756,31 +4859,343 @@
       document.getElementById('downloadSubtitledVideoBtn').addEventListener('click', () => runStudioExport('download'));
       document.getElementById('exportSendToDramaBtn').addEventListener('click', () => runStudioExport('drama'));
 
-      // Subtitles & SRT
-      document.getElementById('autoTranslateBtn').addEventListener('click', async () => {
-        const apiKey = document.getElementById('geminiApiKeyInput').value.trim();
-        if (!apiKey || subtitleCues.length === 0) {
-          showToast(subtitleCues.length ? 'Enter Gemini API Key to translate imported lines.' : 'Import .SRT or add lines first.', 'error');
+      // Subtitles & SRT — Free Auto Translate (No API Key Required)
+      const FREE_TRANSLATE_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbyozzuGS2YNAu93JMCJ8O4oJ1Zkmpj2QfFgPwPbCeBjwBU2BqKMZkADDhhpFwb51VQ3/exec';
+
+      async function translateViaAppsScript(lines, target = 'my') {
+        if (!FREE_TRANSLATE_SCRIPT_URL) throw new Error('No script URL');
+        const res = await fetch(FREE_TRANSLATE_SCRIPT_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({ lines, source: 'zh-CN', target })
+        });
+        if (!res.ok) throw new Error(`Apps Script HTTP ${res.status}`);
+        const data = await res.json();
+        if (!data.ok || !Array.isArray(data.translated)) throw new Error('Invalid translator response');
+        return data.translated;
+      }
+
+      async function translateViaGoogleGtx(text, target = 'my') {
+        const url = `https://translate.googleapis.com/translate_a/single?client=gtx&sl=zh-CN&tl=${encodeURIComponent(target)}&dt=t&q=${encodeURIComponent(text)}`;
+        const res = await fetch(url);
+        if (!res.ok) throw new Error(`GTX HTTP ${res.status}`);
+        const data = await res.json();
+        return (data?.[0] || []).map((part) => part?.[0] || '').join('').trim();
+      }
+
+      async function translateBatchFree(lines, onProgress) {
+        // Primary: Connected Google Apps Script Web App (Free, No CORS issues)
+        if (FREE_TRANSLATE_SCRIPT_URL) {
+          try {
+            const chunkSize = 20;
+            const out = [];
+            for (let i = 0; i < lines.length; i += chunkSize) {
+              const chunk = lines.slice(i, i + chunkSize);
+              const resChunk = await translateViaAppsScript(chunk, 'my');
+              out.push(...resChunk);
+              if (onProgress) onProgress(Math.min(lines.length, i + chunk.length), lines.length);
+            }
+            return { translated: out, engine: 'Apps Script' };
+          } catch (err) {
+            console.warn('Apps Script failed, falling back to Google GTX:', err);
+          }
+        }
+
+        // Fallback: Direct Google Translate GTX (No API Key)
+        const out = [];
+        for (let i = 0; i < lines.length; i++) {
+          const line = String(lines[i] || '').trim();
+          if (!line) {
+            out.push('');
+            continue;
+          }
+          try {
+            const t = await translateViaGoogleGtx(line, 'my');
+            out.push(t || line);
+          } catch {
+            out.push(line);
+          }
+          if (onProgress) onProgress(i + 1, lines.length);
+          await new Promise((r) => setTimeout(r, 120));
+        }
+        return { translated: out, engine: 'Google GTX' };
+      }
+
+      function hasUntranslatedForeign(text) {
+        return /[\u4e00-\u9fff\u3040-\u30ff\uac00-\ud7af]/.test(String(text || ''));
+      }
+
+      function polishDramaBurmese(raw) {
+        let s = String(raw || '').trim();
+        if (!s) return '';
+        const rules = [
+          [/ကျွန်ုပ်တို့/g, 'ငါတို့'],
+          [/ကျွန်ုပ်/g, 'ငါ'],
+          [/ကျွန်မတို့/g, 'ငါတို့'],
+          [/သင်တို့၏/g, 'မင်းတို့ရဲ့'],
+          [/သင်တို့/g, 'မင်းတို့'],
+          [/သင်၏/g, 'မင်းရဲ့'],
+          [/သင်သည်/g, 'မင်းက'],
+          [/ကျေးဇူးတင်ပါသည်။?/g, 'ကျေးဇူးပဲ'],
+          [/တောင်းပန်ပါသည်။?/g, 'တောင်းပန်ပါတယ်'],
+          [/မလုပ်ပါနှင့်။?/g, 'မလုပ်နဲ့'],
+          [/မပြောပါနှင့်။?/g, 'မပြောနဲ့'],
+          [/မသွားပါနှင့်။?/g, 'မသွားနဲ့'],
+          [/မစိုးရိမ်ပါနှင့်။?/g, 'စိတ်မပူနဲ့'],
+          [/မဟုတ်ပါ။?/g, 'မဟုတ်ဘူး'],
+          [/ဖြစ်ပါသည်။?/g, 'ဖြစ်တယ်'],
+          [/ဖြစ်သည်။?/g, 'ဖြစ်တယ်'],
+          [/ရှိပါသည်။?/g, 'ရှိတယ်'],
+          [/မရှိပါ။?/g, 'မရှိဘူး'],
+          [/နေပါသည်။?/g, 'နေတယ်'],
+          [/ခဲ့ပါသည်။?/g, 'ခဲ့တယ်'],
+          [/ပါမည်။?/g, 'မယ်'],
+          [/မည်။?/g, 'မယ်'],
+          [/ပါသည်။?/g, 'တယ်'],
+          [/သည်။?/g, 'တယ်'],
+          [/။+$/g, ''],
+          [/\s{2,}/g, ' ']
+        ];
+        rules.forEach(([re, rep]) => { s = s.replace(re, rep); });
+        return s.trim();
+      }
+
+      document.getElementById('dramaPolishBtn')?.addEventListener('click', () => {
+        if (subtitleCues.length === 0) {
+          showToast('Import .SRT or add lines first.', 'error');
           return;
         }
-        try {
-          const linesToTranslate = subtitleCues.map((c, idx) => `${idx + 1}. ${c.mm}`).join('\n');
-          const resp = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(apiKey)}`, {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ contents: [{ parts: [{ text: `Translate into natural Burmese (Myanmar), numbered 1..N:\n${linesToTranslate}` }] }] })
-          });
-          if (resp.ok) {
-            const data = await resp.json();
-            const text = data.candidates?.[0]?.content?.parts?.[0]?.text || '';
-            const lines = text.split('\n').map((l) => l.replace(/^\d+[\.\)]\s*/, '').trim()).filter(Boolean);
-            subtitleCues.forEach((c, idx) => { if (lines[idx]) c.mm = lines[idx]; });
-            renderSubtitleCues();
-            syncSubtitlesAt(studioVideo.currentTime || 0);
-            showToast('Translated to Burmese!');
+        let changed = 0;
+        subtitleCues.forEach((c) => {
+          const before = String(c.mm || '');
+          const after = polishDramaBurmese(before);
+          if (after !== before) {
+            c.mm = after;
+            changed += 1;
           }
+        });
+        renderSubtitleCues();
+        syncSubtitlesAt(studioVideo.currentTime || 0);
+        showToast(changed > 0
+          ? `✨ Drama Polish: ${changed} လိုင်းကို စကားပြောဟန်အဖြစ် ပြင်ပေးပြီးပါပြီ!`
+          : 'လိုင်းအားလုံး စကားပြောဟန် ချောမွေ့နေပြီးသားပါ။');
+      });
+
+
+      // ==================== CAPCUT-STYLE FREE IN-BROWSER WHISPER AI ====================
+      let whisperPipelineCache = { modelId: null, transcriber: null };
+      let isWhisperRunning = false;
+
+      const STANDARD_WHISPER_MODEL = 'onnx-community/whisper-tiny';
+      const STANDARD_WHISPER_LANG = 'chinese';
+
+      function updateWhisperUI(show, text, pct) {
+        const wrap = document.getElementById('whisperProgressWrap');
+        const txt = document.getElementById('whisperStatusText');
+        const pctEl = document.getElementById('whisperPercentText');
+        const bar = document.getElementById('whisperProgressBar');
+        if (wrap) wrap.classList.toggle('hidden', !show);
+        if (txt && text !== undefined) txt.textContent = text;
+        if (typeof pct === 'number') {
+          const safePct = Math.max(0, Math.min(100, Math.round(pct)));
+          if (pctEl) pctEl.textContent = `${safePct}%`;
+          if (bar) bar.style.width = `${safePct}%`;
+        }
+      }
+
+      async function extractMono16kAudioFromFile(file) {
+        const arrayBuf = await file.arrayBuffer();
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) throw new Error('Web Audio API not supported in this browser.');
+        const decodeCtx = new AudioCtx();
+        const decoded = await decodeCtx.decodeAudioData(arrayBuf.slice(0));
+        try { await decodeCtx.close(); } catch {}
+
+        const targetRate = 16000;
+        if (decoded.sampleRate === targetRate && decoded.numberOfChannels === 1) {
+          return decoded.getChannelData(0);
+        }
+        // Resample & mix down to mono 16kHz using OfflineAudioContext
+        const totalFrames = Math.max(1, Math.ceil(decoded.duration * targetRate));
+        const offline = new OfflineAudioContext(1, totalFrames, targetRate);
+        const src = offline.createBufferSource();
+        src.buffer = decoded;
+        src.connect(offline.destination);
+        src.start(0);
+        const rendered = await offline.startRendering();
+        return rendered.getChannelData(0);
+      }
+
+      document.getElementById('whisperAutoSrtBtn')?.addEventListener('click', async () => {
+        if (isWhisperRunning) return;
+        if (!uploadedVideoFile) {
+          showToast('ဗီဒီယို (.mp4) ကို အရင် Upload တင်ပေးပါ!', 'error');
+          return;
+        }
+        const btn = document.getElementById('whisperAutoSrtBtn');
+        const btnTxt = document.getElementById('whisperAutoSrtBtnText');
+        const modelId = STANDARD_WHISPER_MODEL;
+        const whisperLang = STANDARD_WHISPER_LANG;
+
+        isWhisperRunning = true;
+        if (btn) btn.disabled = true;
+        if (btnTxt) btnTxt.textContent = 'Processing (တရုတ် → မြန်မာ)...';
+        stopPlayback();
+
+        try {
+          // Step 1: Extract real 16kHz mono audio directly from the video file (No Mic!)
+          updateWhisperUI(true, 'Step 1/4: Extracting audio track from video...', 8);
+          const audioData = await extractMono16kAudioFromFile(uploadedVideoFile);
+          if (!audioData || audioData.length === 0) throw new Error('Audio track is empty.');
+
+          // Step 2: Load Whisper AI model (cached in browser after first run)
+          if (!whisperPipelineCache.transcriber || whisperPipelineCache.modelId !== modelId) {
+            updateWhisperUI(true, `Step 2/4: Loading ${modelId.split('/').pop()} (1st time caches locally)...`, 18);
+            const { pipeline, env } = await import('https://cdn.jsdelivr.net/npm/@huggingface/transformers@3');
+            if (env) env.allowLocalModels = false;
+            const transcriber = await pipeline('automatic-speech-recognition', modelId, {
+              dtype: 'q8',
+              device: 'wasm',
+              progress_callback: (p) => {
+                if (p && typeof p.progress === 'number') {
+                  const mapped = 18 + (p.progress * 0.42);
+                  const fileHint = p.file ? ` (${p.file.split('/').pop()})` : '';
+                  updateWhisperUI(true, `Step 2/4: Downloading AI model${fileHint}...`, mapped);
+                }
+              }
+            });
+            whisperPipelineCache = { modelId, transcriber };
+          }
+
+          // Step 3: Run Whisper transcription directly on the audio track with timestamps
+          updateWhisperUI(true, `Step 3/4: AI listening to ${whisperLang} speech...`, 64);
+          const output = await whisperPipelineCache.transcriber(audioData, {
+            language: whisperLang,
+            task: 'transcribe',
+            chunk_length_s: 30,
+            stride_length_s: 5,
+            return_timestamps: true
+          });
+
+          const rawChunks = Array.isArray(output?.chunks) ? output.chunks : [];
+          const newCues = rawChunks
+            .map((ch) => {
+              const text = String(ch?.text || '').trim();
+              if (!text) return null;
+              const start = Number(ch?.timestamp?.[0] ?? 0);
+              const endRaw = ch?.timestamp?.[1];
+              const end = (typeof endRaw === 'number' && endRaw > start) ? endRaw : (start + 2.5);
+              return {
+                start: Number(Math.max(0, start).toFixed(1)),
+                end: Number(Math.max(start + 0.6, end).toFixed(1)),
+                mm: text
+              };
+            })
+            .filter(Boolean);
+
+          if (newCues.length === 0) {
+            const fallbackText = String(output?.text || '').trim();
+            if (!fallbackText) throw new Error('No speech detected in audio track.');
+            newCues.push({ start: 0, end: Math.max(3, Number(studioVideo?.duration || 5)), mm: fallbackText });
+          }
+
+          subtitleCues = newCues;
+          renderSubtitleCues();
+          syncSubtitlesAt(studioVideo.currentTime || 0);
+
+          // Step 4: Auto-translate to modern Burmese Drama style (No API Key!)
+          updateWhisperUI(true, `Step 4/4: Translating ${subtitleCues.length} captions to Burmese...`, 82);
+          const rawLines = subtitleCues.map((c) => c.mm || '');
+          const { translated, engine } = await translateBatchFree(rawLines, (done, total) => {
+            const pct = 82 + (done / Math.max(1, total)) * 16;
+            updateWhisperUI(true, `Step 4/4: Translating ${done}/${total} to Burmese...`, pct);
+          });
+          subtitleCues.forEach((c, idx) => {
+            if (translated[idx]) c.mm = polishDramaBurmese(translated[idx]);
+          });
+
+          // Retry any leftover untranslated CJK/Hangul/Kana lines via Google GTX
+          for (let i = 0; i < subtitleCues.length; i++) {
+            const line = String(subtitleCues[i].mm || '').trim();
+            if (hasUntranslatedForeign(line)) {
+              try {
+                const retry = await translateViaGoogleGtx(line, 'my');
+                if (retry && !hasUntranslatedForeign(retry)) {
+                  subtitleCues[i].mm = polishDramaBurmese(retry);
+                }
+              } catch {}
+            }
+          }
+
+          renderSubtitleCues();
+          syncSubtitlesAt(studioVideo.currentTime || 0);
+          updateWhisperUI(true, `✅ Done! ${subtitleCues.length} captions created & translated (${engine})`, 100);
+          showToast(`✅ Whisper AI: ${subtitleCues.length} လိုင်းကို စာတန်းထိုး + မြန်မာဘာသာပြန်ပြီးပါပြီ!`);
         } catch (err) {
-          showToast('Translation failed.', 'error');
+          console.error('Whisper error:', err);
+          updateWhisperUI(true, `⚠ Whisper Error: ${err?.message || 'Failed'}`, 0);
+          showToast(`Whisper AI မအောင်မြင်ပါ: ${err?.message || 'Try Whisper Tiny or check internet.'}`, 'error');
+        } finally {
+          isWhisperRunning = false;
+          if (btn) btn.disabled = false;
+          if (btnTxt) btnTxt.textContent = 'Auto Sub (တရုတ် → မြန်မာ)';
+          if (window.lucide) lucide.createIcons();
+        }
+      });
+
+      document.getElementById('autoTranslateBtn').addEventListener('click', async () => {
+        if (subtitleCues.length === 0) {
+          showToast('Import .SRT or add lines first.', 'error');
+          return;
+        }
+        const btn = document.getElementById('autoTranslateBtn');
+        const origHtml = btn.innerHTML;
+        btn.disabled = true;
+        btn.textContent = 'Translating...';
+
+        try {
+          const rawLines = subtitleCues.map((c) => c.mm || '');
+          const { translated, engine } = await translateBatchFree(rawLines, (done, total) => {
+            btn.textContent = `${done}/${total}...`;
+          });
+          subtitleCues.forEach((c, idx) => {
+            if (translated[idx]) c.mm = polishDramaBurmese(translated[idx]);
+          });
+
+          // Auto-retry any lines that still contain untranslated CJK/Hangul/Kana via Google GTX fallback
+          let retried = 0;
+          let stillLeft = 0;
+          for (let i = 0; i < subtitleCues.length; i++) {
+            const line = String(subtitleCues[i].mm || '').trim();
+            if (hasUntranslatedForeign(line)) {
+              retried += 1;
+              btn.textContent = `Retry ${retried}...`;
+              try {
+                const retryText = await translateViaGoogleGtx(line, 'my');
+                if (retryText && !hasUntranslatedForeign(retryText)) {
+                  subtitleCues[i].mm = polishDramaBurmese(retryText);
+                } else {
+                  stillLeft += 1;
+                }
+              } catch {
+                stillLeft += 1;
+              }
+              await new Promise((r) => setTimeout(r, 120));
+            }
+          }
+
+          renderSubtitleCues();
+          syncSubtitlesAt(studioVideo.currentTime || 0);
+          showToast(stillLeft > 0
+            ? `✅ ${translated.length} lines ပြန်ပြီး (${engine}) • ⚠ ${stillLeft} လိုင်း မပြန်ရသေးပါ (Highlight ပြထား)`
+            : `✅ ${translated.length} lines အကုန် မြန်မာစကားပြောဟန် ပြန်ပြီးပါပြီ (${engine})!`);
+        } catch (err) {
+          console.error(err);
+          showToast('Auto Translate မအောင်မြင်ပါ။ Internet စစ်ဆေးပြီး ထပ်စမ်းပါ။', 'error');
+        } finally {
+          btn.disabled = false;
+          btn.innerHTML = origHtml;
+          if (window.lucide) lucide.createIcons();
         }
       });
 
@@ -4795,9 +5210,14 @@
         const list = document.getElementById('subtitleCueList');
         document.getElementById('cueCount').textContent = String(subtitleCues.length);
         list.innerHTML = '';
+        let untranslatedCount = 0;
         subtitleCues.forEach((cue, idx) => {
+          const isMissing = !String(cue.mm || '').trim();
+          const isForeign = hasUntranslatedForeign(cue.mm);
+          const needsCheck = isMissing || isForeign;
+          if (needsCheck) untranslatedCount += 1;
           const card = document.createElement('div');
-          card.className = 'ats-card rounded-xl p-2.5 space-y-2 text-xs';
+          card.className = `ats-card rounded-xl p-2.5 space-y-2 text-xs ${needsCheck ? 'border border-rose-400/50 bg-rose-950/20' : ''}`;
           card.innerHTML = `
             <div class="flex flex-wrap items-center justify-between gap-2">
               <div class="flex flex-wrap items-center gap-1.5 font-mono text-emerald-300">
@@ -4820,12 +5240,20 @@
                 </div>
                 <span class="text-[10px] text-emerald-400/70">${formatCueSecLabel(cue.start)}–${formatCueSecLabel(cue.end)}</span>
               </div>
-              <button type="button" data-del-cue="${idx}" class="text-rose-400 hover:text-rose-300 text-[11px]">Remove</button>
+              <div class="flex items-center gap-1.5">
+                ${needsCheck ? `<span class="px-1.5 py-0.5 rounded bg-rose-500/25 border border-rose-400/40 text-[9px] font-bold text-rose-200">${isMissing ? '⚠ လွတ်နေသည်' : '⚠ မပြန်ရသေး'}</span>` : ''}
+                <button type="button" data-del-cue="${idx}" class="text-rose-400 hover:text-rose-300 text-[11px]">Remove</button>
+              </div>
             </div>
-            <input type="text" value="${escapeHtml(cue.mm)}" data-cue-field="mm" data-cue-idx="${idx}" placeholder="မြန်မာစာတန်းထိုး..." class="w-full px-2.5 py-1.5 rounded-lg bg-[#031913] border border-emerald-400/40 text-white font-medium text-xs" />
+            <input type="text" value="${escapeHtml(cue.mm)}" data-cue-field="mm" data-cue-idx="${idx}" placeholder="မြန်မာစာတန်းထိုး..." class="w-full px-2.5 py-1.5 rounded-lg bg-[#031913] border ${needsCheck ? 'border-rose-400/50' : 'border-emerald-400/40'} text-white font-medium text-xs" />
           `;
           list.appendChild(card);
         });
+        const alertBadge = document.getElementById('untranslatedAlertBadge');
+        if (alertBadge) {
+          alertBadge.classList.toggle('hidden', untranslatedCount === 0);
+          alertBadge.textContent = `⚠ ${untranslatedCount} မပြန်ရသေး / လွတ်နေ`;
+        }
       }
 
       document.getElementById('subtitleCueList').addEventListener('input', (e) => {
