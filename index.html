@@ -972,7 +972,7 @@
           <div class="flex-1 min-h-[150px] bg-[#010a08] rounded-xl border border-emerald-500/20 p-1.5 flex items-center justify-center overflow-hidden">
             <div id="videoStageBox" class="relative bg-black rounded-lg overflow-hidden shadow-2xl border border-emerald-500/30 flex items-center justify-center h-full max-h-full aspect-[9/16]">
               <img id="coverPhotoPreviewOverlay" class="absolute inset-0 w-full h-full object-cover hidden z-20 pointer-events-none" alt="Cover Photo" />
-              <video id="studioVideo" class="w-full h-full object-cover hidden transition-transform duration-150" playsinline crossorigin="anonymous"></video>
+              <video id="studioVideo" class="w-full h-full object-cover hidden transition-transform duration-150" playsinline webkit-playsinline preload="auto"></video>
 
               <div id="emptyVideoStage" class="w-full h-full flex flex-col items-center justify-center bg-gradient-to-br from-[#02120e] to-[#041f18] select-none p-4 text-center">
                 <div class="w-11 h-11 mx-auto mb-2 rounded-full bg-emerald-500/15 border border-emerald-400/30 flex items-center justify-center">
@@ -1188,7 +1188,7 @@
               </div>
               <div>
                 <label class="block text-[10px] text-emerald-300/80 mb-0.5">Episode #</label>
-                <input id="exportDramaEpInput" type="number" min="1" value="1" class="w-full px-2.5 py-1.5 rounded-lg bg-[#05231c] border border-emerald-500/30 text-white text-xs" />
+                <input id="exportDramaEpInput" type="number" min="1" placeholder="Auto" class="w-full px-2.5 py-1.5 rounded-lg bg-[#05231c] border border-emerald-500/30 text-white text-xs" />
               </div>
             </div>
             <div id="exportProgressBarWrap" class="hidden w-full h-2 bg-[#031913] rounded-full overflow-hidden">
@@ -3935,21 +3935,57 @@
       });
       studioVideo.addEventListener('ended', stopPlayback);
 
+      let currentVideoBlobUrl = null;
+      let videoLoadToken = 0;
       document.getElementById('videoUploadInput').addEventListener('change', (e) => {
-        const file = e.target.files[0];
+        const file = e.target.files && e.target.files[0];
         if (!file) return;
+        // Allow re-selecting the exact same file again if needed
+        e.target.value = '';
+
+        const loadToken = ++videoLoadToken;
         uploadedVideoFile = file;
         stopPlayback();
-        studioVideo.src = URL.createObjectURL(file);
-        studioVideo.classList.remove('hidden');
-        emptyStage.classList.add('hidden');
-        usingUploadedVideo = true;
+
+        // Fully release previous video decoder/buffer before loading a new video (fixes 2nd/3rd upload freeze on phones)
+        const oldBlobUrl = currentVideoBlobUrl;
+        studioVideo.onloadedmetadata = null;
+        studioVideo.onerror = null;
+        try { studioVideo.pause(); } catch (err) {}
+        studioVideo.removeAttribute('src');
+        try { studioVideo.load(); } catch (err) {}
+        if (oldBlobUrl) {
+          try { URL.revokeObjectURL(oldBlobUrl); } catch (err) {}
+        }
+
+        currentVideoBlobUrl = URL.createObjectURL(file);
+        usingUploadedVideo = false;
+        showToast('Loading video...');
+
         studioVideo.onloadedmetadata = () => {
+          if (loadToken !== videoLoadToken) return;
+          usingUploadedVideo = true;
+          studioVideo.classList.remove('hidden');
+          emptyStage.classList.add('hidden');
+          try { studioVideo.currentTime = 0; } catch (err) {}
           updateExportResolutionLabel();
           syncSubtitlesAt(0);
           requestAnimationFrame(applyVideoEditStyles);
-          showToast(`Video loaded (${formatTimeSec(studioVideo.duration)})!`);
+          const mb = (file.size / (1024 * 1024)).toFixed(1);
+          showToast(`Video loaded (${formatTimeSec(studioVideo.duration)}, ${mb} MB)!`);
         };
+
+        studioVideo.onerror = () => {
+          if (loadToken !== videoLoadToken) return;
+          usingUploadedVideo = false;
+          uploadedVideoFile = null;
+          studioVideo.classList.add('hidden');
+          emptyStage.classList.remove('hidden');
+          showToast('Video load failed. Try a standard H.264 .mp4 file.', 'error');
+        };
+
+        studioVideo.src = currentVideoBlobUrl;
+        try { studioVideo.load(); } catch (err) {}
       });
 
       function getExportDimensions() {
@@ -4278,30 +4314,85 @@
       const ATS_DRAMA_FIREBASE_PROJECT = 'ats-website-61aac';
 
       async function uploadBlobToDramaCloudinary(blob, filename, onProgress) {
-        return new Promise((resolve, reject) => {
+        const endpoint = `https://api.cloudinary.com/v1_1/${ATS_DRAMA_CLOUDINARY_CLOUD}/video/upload`;
+        const CHUNK_SIZE = 6 * 1024 * 1024; // 6 MB chunks for reliable mobile uploads
+        const totalSize = blob.size || 0;
+        if (totalSize === 0) throw new Error('Exported video file is empty (0 bytes)');
+
+        const parseCloudError = (status, text) => {
+          let detail = '';
+          try {
+            const parsed = JSON.parse(text);
+            detail = parsed?.error?.message || '';
+          } catch (e) {
+            detail = (text || '').slice(0, 140);
+          }
+          return detail ? `Cloudinary upload failed (${status}): ${detail}` : `Cloudinary upload failed (${status})`;
+        };
+
+        const sendOne = (partBlob, extraHeaders, startByte) => new Promise((resolve, reject) => {
           const formData = new FormData();
-          formData.append('file', blob, filename);
+          formData.append('file', partBlob, filename);
           formData.append('upload_preset', ATS_DRAMA_CLOUDINARY_PRESET);
           formData.append('folder', 'ats_drama_pending');
           const xhr = new XMLHttpRequest();
-          xhr.open('POST', `https://api.cloudinary.com/v1_1/${ATS_DRAMA_CLOUDINARY_CLOUD}/video/upload`, true);
+          xhr.open('POST', endpoint, true);
+          xhr.timeout = 120000;
+          if (extraHeaders) {
+            Object.entries(extraHeaders).forEach(([k, v]) => xhr.setRequestHeader(k, v));
+          }
           xhr.upload.onprogress = (ev) => {
-            if (ev.lengthComputable && onProgress) onProgress(Math.round((ev.loaded / ev.total) * 100));
+            if (ev.lengthComputable && onProgress) {
+              const overall = Math.min(totalSize, startByte + ev.loaded);
+              onProgress(Math.round((overall / totalSize) * 100));
+            }
           };
           xhr.onload = () => {
             if (xhr.status >= 200 && xhr.status < 300) {
               try {
-                const res = JSON.parse(xhr.responseText);
-                if (res.secure_url) resolve(res);
-                else reject(new Error('Cloudinary returned no URL'));
-              } catch (e) { reject(e); }
+                resolve(JSON.parse(xhr.responseText));
+              } catch (e) {
+                reject(new Error('Invalid response from Cloudinary'));
+              }
             } else {
-              reject(new Error(`Cloudinary upload failed (${xhr.status})`));
+              reject(new Error(parseCloudError(xhr.status, xhr.responseText)));
             }
           };
           xhr.onerror = () => reject(new Error('Network error during Cloudinary upload'));
+          xhr.ontimeout = () => reject(new Error('Cloudinary upload timed out'));
           xhr.send(formData);
         });
+
+        // Use chunked upload for videos larger than 6 MB
+        if (totalSize > CHUNK_SIZE) {
+          const uniqueId = `ats_${Date.now()}_${Math.random().toString(36).slice(2, 9)}`;
+          let lastRes = null;
+          for (let start = 0; start < totalSize; start += CHUNK_SIZE) {
+            const end = Math.min(start + CHUNK_SIZE, totalSize);
+            const part = blob.slice(start, end);
+            const headers = {
+              'X-Unique-Upload-Id': uniqueId,
+              'Content-Range': `bytes ${start}-${end - 1}/${totalSize}`
+            };
+            let attempt = 0;
+            while (attempt < 2) {
+              try {
+                lastRes = await sendOne(part, headers, start);
+                break;
+              } catch (err) {
+                attempt += 1;
+                if (attempt >= 2 || /\(4\d\d\)/.test(err.message || '')) throw err;
+                await new Promise((r) => setTimeout(r, 1200));
+              }
+            }
+          }
+          if (lastRes && lastRes.secure_url) return lastRes;
+          throw new Error('Cloudinary chunked upload returned no URL');
+        }
+
+        const res = await sendOne(blob, null, 0);
+        if (res && res.secure_url) return res;
+        throw new Error('Cloudinary returned no URL');
       }
 
       async function submitPendingEpisodeToDrama(payload) {
@@ -4315,7 +4406,7 @@
             episodeNumber: { integerValue: String(epNum) },
             title: { stringValue: String(payload.title || `Episode ${epNum}`) },
             videoUrl: { stringValue: String(payload.videoUrl || '') },
-            coverDataUrl: { stringValue: String(payload.coverDataUrl || '') },
+            coverDataUrl: { stringValue: String(payload.coverDataUrl || '').length <= 600000 ? String(payload.coverDataUrl || '') : '' },
             durationSec: { integerValue: String(Math.round(Number(payload.durationSec || 0))) },
             coins: { integerValue: String(defaultCoins) },
             submittedBy: { stringValue: String(payload.submittedBy || 'Admin') },
@@ -4388,7 +4479,11 @@
               const seriesTitle = seriesInput || (tkt ? tkt.title : '') || document.getElementById('dramaTitleInput').value.trim() || 'ATS Drama';
               const episodeNumber = epInput > 0 ? epInput : fallbackEp;
 
-              statusEl.textContent = `Uploading to ATS Drama Cloudinary (0%)...`;
+              const sizeMb = (blob.size / (1024 * 1024)).toFixed(1);
+              if (blob.size > 99.5 * 1024 * 1024) {
+                throw new Error(`Exported video is ${sizeMb} MB (exceeds Cloudinary 100 MB limit). Try shorter clip or 9:16/720p.`);
+              }
+              statusEl.textContent = `Uploading ${sizeMb} MB to ATS Drama Cloudinary (0%)...`;
               progBar.style.width = '10%';
               const cloudRes = await uploadBlobToDramaCloudinary(blob, `${title}_Ep${episodeNumber}.${ext}`, (pct) => {
                 progBar.style.width = `${Math.max(10, Math.min(90, pct))}%`;
@@ -4443,11 +4538,38 @@
         };
 
         const dims = getExportDimensions();
-        const encW = dims.w & ~1;
-        const encH = dims.h & ~1;
+        const coverDur = coverPhotoImg ? 0.15 : 0;
+        const speed = parseFloat(document.getElementById('speedSelect').value) || 1;
+        const estRawDur = (isFinite(studioVideo.duration) && studioVideo.duration > 0) ? studioVideo.duration : 60;
+        const estOutDur = Math.max(1, (estRawDur / speed) + coverDur);
+
+        // Auto-compress export settings to stay safely under 100 MB (target <= 92 MB)
+        const TARGET_MAX_BYTES = 92 * 1024 * 1024;
+        const autoAudioBps = estOutDur > 240 ? 96_000 : 128_000;
+        const maxVideoBps = Math.floor((TARGET_MAX_BYTES * 8) / estOutDur) - autoAudioBps;
+        const autoVideoBps = Math.max(350_000, Math.min(3_500_000, maxVideoBps));
+        const isAutoCompressed = maxVideoBps < 3_500_000;
+
+        let targetW = dims.w;
+        let targetH = dims.h;
+        const maxSide = Math.max(targetW, targetH);
+        let maxAllowedSide = 1280; // Keep 4K/1080p mobile exports stable
+        if (autoVideoBps < 900_000) maxAllowedSide = 854;
+        else if (autoVideoBps < 1_400_000) maxAllowedSide = 960;
+        if (maxSide > maxAllowedSide) {
+          const scaleDown = maxAllowedSide / maxSide;
+          targetW = Math.round(targetW * scaleDown);
+          targetH = Math.round(targetH * scaleDown);
+        }
+        const encW = Math.max(2, targetW & ~1);
+        const encH = Math.max(2, targetH & ~1);
+
+        if (isAutoCompressed) {
+          statusEl.textContent = `Auto-compressing under 95 MB (${encW}×${encH}, ${(autoVideoBps / 1_000_000).toFixed(2)} Mbps)...`;
+        }
+
         const blurPx = Number(document.getElementById('ctrlBlurPx').value);
         const blurAlpha = Number(document.getElementById('ctrlBlurAlpha').value) / 100;
-        const coverDur = coverPhotoImg ? 0.15 : 0;
         const blurY = Number(document.getElementById('ctrlBlurY').value) / 100;
         const blurW = Number(document.getElementById('ctrlBlurW').value) / 100;
         const blurH = Number(document.getElementById('ctrlBlurH').value) / 100;
@@ -4455,7 +4577,6 @@
         const fontSize = Math.round(Number(document.getElementById('ctrlFontSize').value) * (encW / 380));
         const fitMode = document.getElementById('videoFitMode').value;
         const filterStr = getFilterString();
-        const speed = parseFloat(document.getElementById('speedSelect').value) || 1;
 
         const canvas = document.createElement('canvas');
         canvas.width = encW;
@@ -4568,7 +4689,7 @@
                   codec,
                   width: encW,
                   height: encH,
-                  bitrate: 3_500_000,
+                  bitrate: autoVideoBps,
                   framerate: 30,
                   hardwareAcceleration: hw,
                   avc: { format: 'avc' }
@@ -4602,7 +4723,7 @@
                 const trak = mp4box.getTrackById(videoTrack.id);
                 for (const entry of trak.mdia.minf.stbl.stsd.entries) {
                   const box = entry.avcC || entry.hvcC || entry.vpcC || entry.av1C;
-                  if (box) {
+                  if (box && typeof DataStream !== 'undefined') {
                     const ds = new DataStream(undefined, 0, DataStream.BIG_ENDIAN);
                     box.write(ds);
                     decoderDesc = new Uint8Array(ds.buffer, 8);
@@ -4680,7 +4801,7 @@
                   codec: 'mp4a.40.2',
                   sampleRate: decoded.sampleRate,
                   numberOfChannels: chCount,
-                  bitrate: 128000
+                  bitrate: autoAudioBps
                 }).catch(() => ({ supported: false }));
                 if (aacSup && aacSup.supported) {
                   audioConfig = aacSup.config;
@@ -4797,11 +4918,7 @@
           });
           videoDecoder.configure(decCfg);
 
-          // Feed ALL remaining file bytes into MP4Box and decode samples sequentially
-          mp4box.setExtractionOptions(videoTrack.id, null, { nbSamples: 120 });
-          mp4box.start();
-
-          // Re-feed from start if any samples were skipped before start()
+          // Re-feed from start so every video sample is decoded cleanly in order
           const mp4All = MP4Box.createFile();
           const allSamplesQueue = [];
           await new Promise((resolve, reject) => {
@@ -4872,7 +4989,7 @@
           const { buffer } = muxer.target;
           const blob = new Blob([buffer], { type: 'video/mp4' });
           if (!blob.size) throw new Error('Empty MP4');
-          finishAndDownloadBlob(blob, 'mp4', encW, encH);
+          await finishAndDownloadBlob(blob, 'mp4', encW, encH);
           return true;
         }
 
@@ -4900,7 +5017,7 @@
                   codec,
                   width: encW,
                   height: encH,
-                  bitrate: 3_500_000,
+                  bitrate: autoVideoBps,
                   framerate: 30,
                   hardwareAcceleration: hw,
                   avc: { format: 'avc' }
@@ -4957,7 +5074,7 @@
                   codec: 'mp4a.40.2',
                   sampleRate: decoded.sampleRate,
                   numberOfChannels: chCount,
-                  bitrate: 128000
+                  bitrate: autoAudioBps
                 }).catch(() => ({ supported: false }));
 
                 if (aacSup && aacSup.supported) {
@@ -5085,7 +5202,7 @@
           const { buffer } = muxer.target;
           const blob = new Blob([buffer], { type: 'video/mp4' });
           if (!blob.size) throw new Error('Empty MP4 buffer');
-          finishAndDownloadBlob(blob, 'mp4', encW, encH);
+          await finishAndDownloadBlob(blob, 'mp4', encW, encH);
           return true;
         }
 
@@ -5204,8 +5321,8 @@
           let recorder = null;
           try {
             recorder = chosenMime
-              ? new MediaRecorder(finalStream, { mimeType: chosenMime, videoBitsPerSecond: 4500000 })
-              : new MediaRecorder(finalStream, { videoBitsPerSecond: 4500000 });
+              ? new MediaRecorder(finalStream, { mimeType: chosenMime, videoBitsPerSecond: autoVideoBps })
+              : new MediaRecorder(finalStream, { videoBitsPerSecond: autoVideoBps });
           } catch (e1) {
             try { recorder = new MediaRecorder(finalStream); }
             catch (e2) { recorder = new MediaRecorder(new MediaStream(videoTracks)); }
@@ -5651,30 +5768,30 @@
           const card = document.createElement('div');
           card.className = `ats-card rounded-xl p-2.5 space-y-2 text-xs ${needsCheck ? 'border border-rose-400/50 bg-rose-950/20' : ''}`;
           card.innerHTML = `
-            <div class="flex flex-wrap items-center justify-between gap-2">
-              <div class="flex flex-wrap items-center gap-1.5 font-mono text-emerald-300">
-                <span class="font-bold">#${idx + 1}</span>
-                <div class="inline-flex items-center rounded-lg bg-[#031913] border border-emerald-500/30 overflow-hidden">
-                  <button type="button" data-nudge-idx="${idx}" data-nudge-field="start" data-nudge-dir="-1" title="Start Earlier (▼)" class="px-1.5 py-1 bg-emerald-950/80 hover:bg-emerald-800/70 text-emerald-300 font-bold leading-none">▼</button>
-                  <input type="number" step="0.1" min="0" value="${Number(cue.start || 0)}" data-cue-field="start" data-cue-idx="${idx}" class="w-12 px-1 py-0.5 bg-transparent text-white text-center focus:outline-none" />
-                  <button type="button" data-nudge-idx="${idx}" data-nudge-field="start" data-nudge-dir="1" title="Start Later (▲)" class="px-1.5 py-1 bg-emerald-950/80 hover:bg-emerald-800/70 text-emerald-300 font-bold leading-none">▲</button>
-                </div>
-                <span class="text-emerald-400/70">→</span>
-                <div class="inline-flex items-center rounded-lg bg-[#031913] border border-emerald-500/30 overflow-hidden">
-                  <button type="button" data-nudge-idx="${idx}" data-nudge-field="end" data-nudge-dir="-1" title="End Earlier (▼)" class="px-1.5 py-1 bg-emerald-950/80 hover:bg-emerald-800/70 text-emerald-300 font-bold leading-none">▼</button>
-                  <input type="number" step="0.1" min="0" value="${Number(cue.end || 0)}" data-cue-field="end" data-cue-idx="${idx}" class="w-12 px-1 py-0.5 bg-transparent text-white text-center focus:outline-none" />
-                  <button type="button" data-nudge-idx="${idx}" data-nudge-field="end" data-nudge-dir="1" title="End Later (▲)" class="px-1.5 py-1 bg-emerald-950/80 hover:bg-emerald-800/70 text-emerald-300 font-bold leading-none">▲</button>
-                </div>
-                <div class="inline-flex items-center rounded-lg bg-cyan-950/40 border border-cyan-500/30 overflow-hidden" title="Shift Start & End together">
-                  <button type="button" data-nudge-idx="${idx}" data-nudge-field="both" data-nudge-dir="-1" class="px-1.5 py-1 hover:bg-cyan-800/50 text-cyan-200 font-bold leading-none">◄</button>
-                  <span class="px-1 text-[10px] text-cyan-300">Shift</span>
-                  <button type="button" data-nudge-idx="${idx}" data-nudge-field="both" data-nudge-dir="1" class="px-1.5 py-1 hover:bg-cyan-800/50 text-cyan-200 font-bold leading-none">►</button>
-                </div>
-                <span class="text-[10px] text-emerald-400/70">${formatCueSecLabel(cue.start)}–${formatCueSecLabel(cue.end)}</span>
+            <div class="flex items-center justify-between gap-2 flex-nowrap">
+              <div class="flex items-center gap-1.5 min-w-0 font-mono text-emerald-300">
+                <span class="font-bold shrink-0">#${idx + 1}</span>
+                <span class="text-[10px] text-emerald-400/80 whitespace-nowrap">${formatCueSecLabel(cue.start)}–${formatCueSecLabel(cue.end)}</span>
+                ${needsCheck ? `<span class="px-1.5 py-0.5 rounded bg-rose-500/25 border border-rose-400/40 text-[9px] font-bold text-rose-200 truncate">${isMissing ? '⚠ လွတ်နေသည်' : '⚠ မပြန်ရသေး'}</span>` : ''}
               </div>
-              <div class="flex items-center gap-1.5">
-                ${needsCheck ? `<span class="px-1.5 py-0.5 rounded bg-rose-500/25 border border-rose-400/40 text-[9px] font-bold text-rose-200">${isMissing ? '⚠ လွတ်နေသည်' : '⚠ မပြန်ရသေး'}</span>` : ''}
-                <button type="button" data-del-cue="${idx}" class="text-rose-400 hover:text-rose-300 text-[11px]">Remove</button>
+              <button type="button" data-del-cue="${idx}" class="shrink-0 px-2.5 py-1 rounded-lg bg-rose-950/50 border border-rose-500/40 text-rose-300 hover:bg-rose-900/60 hover:text-rose-200 text-[11px] font-semibold whitespace-nowrap">Remove</button>
+            </div>
+            <div class="flex flex-wrap items-center gap-1.5 font-mono text-emerald-300">
+              <div class="inline-flex items-center rounded-lg bg-[#031913] border border-emerald-500/30 overflow-hidden">
+                <button type="button" data-nudge-idx="${idx}" data-nudge-field="start" data-nudge-dir="-1" title="Start Earlier (▼)" class="px-2 py-1.5 bg-emerald-950/80 hover:bg-emerald-800/70 text-emerald-300 font-bold leading-none">▼</button>
+                <input type="number" step="0.1" min="0" value="${Number(cue.start || 0)}" data-cue-field="start" data-cue-idx="${idx}" class="w-12 px-1 py-0.5 bg-transparent text-white text-center focus:outline-none" />
+                <button type="button" data-nudge-idx="${idx}" data-nudge-field="start" data-nudge-dir="1" title="Start Later (▲)" class="px-2 py-1.5 bg-emerald-950/80 hover:bg-emerald-800/70 text-emerald-300 font-bold leading-none">▲</button>
+              </div>
+              <span class="text-emerald-400/70">→</span>
+              <div class="inline-flex items-center rounded-lg bg-[#031913] border border-emerald-500/30 overflow-hidden">
+                <button type="button" data-nudge-idx="${idx}" data-nudge-field="end" data-nudge-dir="-1" title="End Earlier (▼)" class="px-2 py-1.5 bg-emerald-950/80 hover:bg-emerald-800/70 text-emerald-300 font-bold leading-none">▼</button>
+                <input type="number" step="0.1" min="0" value="${Number(cue.end || 0)}" data-cue-field="end" data-cue-idx="${idx}" class="w-12 px-1 py-0.5 bg-transparent text-white text-center focus:outline-none" />
+                <button type="button" data-nudge-idx="${idx}" data-nudge-field="end" data-nudge-dir="1" title="End Later (▲)" class="px-2 py-1.5 bg-emerald-950/80 hover:bg-emerald-800/70 text-emerald-300 font-bold leading-none">▲</button>
+              </div>
+              <div class="inline-flex items-center rounded-lg bg-cyan-950/40 border border-cyan-500/30 overflow-hidden" title="Shift Start & End together">
+                <button type="button" data-nudge-idx="${idx}" data-nudge-field="both" data-nudge-dir="-1" class="px-2 py-1.5 hover:bg-cyan-800/50 text-cyan-200 font-bold leading-none">◄</button>
+                <span class="px-1.5 text-[10px] text-cyan-300">Shift</span>
+                <button type="button" data-nudge-idx="${idx}" data-nudge-field="both" data-nudge-dir="1" class="px-2 py-1.5 hover:bg-cyan-800/50 text-cyan-200 font-bold leading-none">►</button>
               </div>
             </div>
             <input type="text" value="${escapeHtml(cue.mm)}" data-cue-field="mm" data-cue-idx="${idx}" placeholder="မြန်မာစာတန်းထိုး..." class="w-full px-2.5 py-1.5 rounded-lg bg-[#031913] border ${needsCheck ? 'border-rose-400/50' : 'border-emerald-400/40'} text-white font-medium text-xs" />
@@ -5722,7 +5839,10 @@
         }
         const btn = e.target.closest('[data-del-cue]');
         if (!btn) return;
-        subtitleCues.splice(Number(btn.dataset.delCue), 1);
+        const delIdx = Number(btn.dataset.delCue);
+        if (!Number.isInteger(delIdx) || !subtitleCues[delIdx]) return;
+        if (!confirm(`စာတန်းထိုး #${delIdx + 1} ကို ဖျက်မှာ သေချာလား?`)) return;
+        subtitleCues.splice(delIdx, 1);
         renderSubtitleCues();
         syncSubtitlesAt(studioVideo.currentTime || 0);
       });
