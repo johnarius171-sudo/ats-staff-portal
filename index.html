@@ -6684,20 +6684,59 @@
         return Math.round((db - da) / 86400000);
       }
 
+      function getDefaultPayrollStartDate(adm) {
+        const uname = String(adm.username || '').trim().toLowerCase();
+        const dname = String(adm.displayName || '').trim().toLowerCase();
+        if (uname === 'kiki' || dname === 'kiki') {
+          // Kiki started this app's 30-day cycle on 2026-12-12 (old joinDate was pre-app)
+          if (adm.payrollStartDate && adm.payrollStartDate >= '2026-12-12') return adm.payrollStartDate.slice(0, 10);
+          return '2026-12-12';
+        }
+        return (adm.payrollStartDate || adm.agreementDate || adm.joinDate || getTodayISO()).slice(0, 10);
+      }
+
       function getCycleStatsForAccount(adm) {
-        const startDate = (adm.payrollStartDate || adm.joinDate || getTodayISO()).slice(0, 10);
+        const startDate = getDefaultPayrollStartDate(adm);
         const endDate = addDaysISO(startDate, 29); // Inclusive 30 days
         const paydayDate = addDaysISO(startDate, 30);
         const today = getTodayISO();
-        const dayElapsed = Math.max(0, Math.min(30, diffDaysISO(startDate, today) + 1));
+        const rawElapsed = diffDaysISO(startDate, today) + 1;
+        const dayElapsed = Math.max(0, Math.min(30, rawElapsed));
         const daysLeft = Math.max(0, diffDaysISO(today, endDate));
         const dailyLimit = Math.max(1, Number(adm.dailyLimit || 7));
         const target30 = dailyLimit * 30;
+        const expectedToDate = dayElapsed * dailyLimit;
+        const isCycleComplete = today >= paydayDate;
 
-        const attList = attendanceRecords.filter((r) => r.username === adm.username && r.date >= startDate && r.date <= endDate);
-        const totalVideos = attList.reduce((acc, r) => acc + Number(r.videosDone || 0), 0);
-        const shortfall = Math.max(0, target30 - totalVideos);
-        const extraVideos = Math.max(0, totalVideos - target30);
+        const attByDate = {};
+        const attList = attendanceRecords.filter((r) => {
+          const sameUser = String(r.username || '').toLowerCase() === String(adm.username || '').toLowerCase();
+          return sameUser && r.date >= startDate && r.date <= endDate;
+        });
+        attList.forEach((r) => {
+          attByDate[r.date] = (attByDate[r.date] || 0) + Number(r.videosDone || 0);
+        });
+
+        // Cross-check workHistory in [startDate, endDate] so no logged or external episodes are ever missed
+        const histByDate = {};
+        workHistory.forEach((h) => {
+          const hUser = String(h.username || '').toLowerCase();
+          const admUser = String(adm.username || '').toLowerCase();
+          if (hUser !== admUser) return;
+          const hDate = String(h.timestamp || '').slice(0, 10);
+          if (hDate < startDate || hDate > endDate) return;
+          histByDate[hDate] = (histByDate[hDate] || 0) + Math.max(1, Number(h.episodeCount || 1));
+        });
+
+        const allActiveDates = new Set([...Object.keys(attByDate), ...Object.keys(histByDate)]);
+        let totalVideos = 0;
+        allActiveDates.forEach((d) => {
+          totalVideos += Math.max(attByDate[d] || 0, histByDate[d] || 0);
+        });
+        // Only deduct against expected-to-date while cycle is in progress; full 30d target once complete
+        const activeBenchmark = isCycleComplete ? target30 : expectedToDate;
+        const shortfall = Math.max(0, activeBenchmark - totalVideos);
+        const extraVideos = Math.max(0, totalVideos - activeBenchmark);
         const cycleKey = `${startDate}_${endDate}`;
         const isDue = today >= paydayDate || daysLeft <= 3;
 
@@ -6709,7 +6748,9 @@
           daysLeft,
           dailyLimit,
           target30,
-          activeDays: attList.length,
+          expectedToDate,
+          isCycleComplete,
+          activeDays: allActiveDates.size,
           totalVideos,
           shortfall,
           extraVideos,
@@ -6814,7 +6855,7 @@
 
                   <div class="flex flex-wrap items-center gap-2 text-[11px] bg-[#02120e]/80 rounded-xl px-2.5 py-2 border border-emerald-500/15">
                     <span class="text-emerald-300/90">Cycle: <strong class="font-mono text-white">${escapeHtml(cycle.startDate)} → ${escapeHtml(cycle.endDate)}</strong> (30d)</span>
-                    <span class="text-cyan-300 font-semibold">ပြီးစီး: ${cycle.totalVideos} / ${cycle.target30} ပုဒ် (${cycle.dailyLimit}/day)</span>
+                    <span class="text-cyan-300 font-semibold">ပြီးစီး: ${cycle.totalVideos} / ${cycle.target30} ပုဒ် (${cycle.isCycleComplete ? '30d Full' : `ယနေ့အထိ: ${cycle.expectedToDate} ပုဒ်`} • ${cycle.dailyLimit}/day)</span>
                     <span class="text-emerald-300/80">1 ပုဒ်နှုန်း: ~${perVideoRate.toLocaleString()} MMK</span>
                     ${cycle.shortfall > 0
                       ? `<span class="px-2 py-0.5 rounded-full bg-rose-500/20 text-rose-200 border border-rose-400/35 font-bold">လို ${cycle.shortfall} ပုဒ် (-${autoDed.toLocaleString()} MMK)</span>`
