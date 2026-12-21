@@ -3719,6 +3719,7 @@
           syncStudioCoverFromActiveTicket(true);
           updateStudioActiveTicketBanner();
           switchTab('studio');
+          syncExportEpisodeFromDramaInBackground(tkt.title || '', nextEpNum);
           const ffaTag = isOwnerFreeForAllTicket(tkt) ? ' (Free For All • No Restrictions)' : '';
           showToast(tkt.coverDataUrl ? `Opened "${tkt.title}"${ffaTag} • Cover Auto-Loaded!` : `Opened "${tkt.title}"${ffaTag}`);
           return;
@@ -4395,6 +4396,131 @@
         throw new Error('Cloudinary returned no URL');
       }
 
+      function normalizeDramaSeriesKey(str) {
+        return String(str || '').trim().toLowerCase().replace(/\s+/g, ' ');
+      }
+
+      function extractFsFieldString(fields, key) {
+        const f = fields && fields[key];
+        if (!f) return '';
+        if (f.stringValue !== undefined) return String(f.stringValue);
+        if (f.integerValue !== undefined) return String(f.integerValue);
+        return '';
+      }
+
+      function extractEpisodeNumberFromDoc(fields) {
+        const numKeys = ['episodeNumber', 'epNumber', 'ep', 'number', 'index'];
+        for (const k of numKeys) {
+          const f = fields && fields[k];
+          if (!f) continue;
+          const v = Number(f.integerValue ?? f.doubleValue ?? f.stringValue);
+          if (Number.isFinite(v) && v >= 1) return Math.floor(v);
+        }
+        const title = extractFsFieldString(fields, 'title');
+        const m = title.match(/(?:episode|ep)\s*(\d+)/i);
+        if (m) {
+          const v = Number(m[1]);
+          if (Number.isFinite(v) && v >= 1) return Math.floor(v);
+        }
+        return 0;
+      }
+
+      // Background read-only sync: fetches all published + pending episode numbers for a series in ATS Drama
+      async function fetchDramaExistingEpisodes(seriesTitle) {
+        const key = normalizeDramaSeriesKey(seriesTitle);
+        const existingEps = new Set();
+        if (!key) return { maxEp: 0, existingEps, nextEp: 1, synced: false };
+
+        const base = `https://firestore.googleapis.com/v1/projects/${ATS_DRAMA_FIREBASE_PROJECT}/databases/(default)/documents`;
+        const fetchDocs = async (collection) => {
+          const docs = [];
+          let pageToken = '';
+          for (let page = 0; page < 4; page++) {
+            const url = `${base}/${collection}?pageSize=300${pageToken ? `&pageToken=${encodeURIComponent(pageToken)}` : ''}`;
+            const res = await fetch(url);
+            if (!res.ok) break;
+            const data = await res.json();
+            if (Array.isArray(data.documents)) docs.push(...data.documents);
+            if (!data.nextPageToken) break;
+            pageToken = data.nextPageToken;
+          }
+          return docs;
+        };
+
+        try {
+          const [seriesDocs, episodeDocs, pendingDocs] = await Promise.all([
+            fetchDocs('series').catch(() => []),
+            fetchDocs('episodes').catch(() => []),
+            fetchDocs('pending_episodes').catch(() => [])
+          ]);
+
+          const matchedSeriesIds = new Set();
+          for (const d of seriesDocs) {
+            const fields = d.fields || {};
+            const sKey = normalizeDramaSeriesKey(extractFsFieldString(fields, 'title') || extractFsFieldString(fields, 'seriesTitle'));
+            if (sKey && sKey === key) {
+              const parts = String(d.name || '').split('/');
+              const id = parts[parts.length - 1];
+              if (id) matchedSeriesIds.add(id);
+            }
+          }
+
+          for (const d of episodeDocs) {
+            const fields = d.fields || {};
+            const sId = extractFsFieldString(fields, 'seriesId');
+            const sKey = normalizeDramaSeriesKey(extractFsFieldString(fields, 'seriesTitle'));
+            if ((sId && matchedSeriesIds.has(sId)) || (sKey && sKey === key)) {
+              const ep = extractEpisodeNumberFromDoc(fields);
+              if (ep >= 1) existingEps.add(ep);
+            }
+          }
+
+          for (const d of pendingDocs) {
+            const fields = d.fields || {};
+            const status = extractFsFieldString(fields, 'status').toLowerCase();
+            if (status === 'rejected') continue;
+            const sKey = normalizeDramaSeriesKey(extractFsFieldString(fields, 'seriesTitle'));
+            if (sKey && sKey === key) {
+              const ep = extractEpisodeNumberFromDoc(fields);
+              if (ep >= 1) existingEps.add(ep);
+            }
+          }
+
+          let maxEp = 0;
+          existingEps.forEach((n) => { if (n > maxEp) maxEp = n; });
+          return { maxEp, existingEps, nextEp: maxEp + 1, synced: true };
+        } catch (err) {
+          console.warn('Background ATS Drama sync skipped:', err);
+          return { maxEp: 0, existingEps, nextEp: 1, synced: false };
+        }
+      }
+
+      async function resolveNextSafeDramaEpisode(seriesTitle, desiredEp) {
+        const baseEp = Math.max(1, Number(desiredEp || 1));
+        const sync = await fetchDramaExistingEpisodes(seriesTitle);
+        if (!sync.synced || sync.maxEp === 0) return { episodeNumber: baseEp, autoAdvanced: false, existingMax: 0 };
+        // If the desired episode already exists (e.g. manually uploaded or already queued), jump cleanly to max + 1
+        if (sync.existingEps.has(baseEp) || baseEp <= sync.maxEp) {
+          return { episodeNumber: sync.maxEp + 1, autoAdvanced: (sync.maxEp + 1) !== baseEp, existingMax: sync.maxEp };
+        }
+        return { episodeNumber: baseEp, autoAdvanced: false, existingMax: sync.maxEp };
+      }
+
+      async function syncExportEpisodeFromDramaInBackground(seriesTitle, fallbackEp) {
+        if (!seriesTitle) return;
+        const resolved = await resolveNextSafeDramaEpisode(seriesTitle, fallbackEp);
+        if (resolved.autoAdvanced) {
+          const expSeriesEl = document.getElementById('exportDramaSeriesInput');
+          const expEpEl = document.getElementById('exportDramaEpInput');
+          if (expSeriesEl && normalizeDramaSeriesKey(expSeriesEl.value) === normalizeDramaSeriesKey(seriesTitle)) {
+            if (expEpEl) expEpEl.value = String(resolved.episodeNumber);
+            const titleEl = document.getElementById('dramaTitleInput');
+            if (titleEl) titleEl.value = `${seriesTitle} — Ep ${resolved.episodeNumber}`;
+            showToast(`Auto-synced ATS Drama: Ep 1–${resolved.existingMax} done → Next Ep ${resolved.episodeNumber}`);
+          }
+        }
+      }
+
       async function submitPendingEpisodeToDrama(payload) {
         const docId = 'pend_' + Date.now() + '_' + Math.random().toString(36).slice(2, 7);
         const url = `https://firestore.googleapis.com/v1/projects/${ATS_DRAMA_FIREBASE_PROJECT}/databases/(default)/documents/pending_episodes?documentId=${encodeURIComponent(docId)}`;
@@ -4477,7 +4603,14 @@
               const epInput = Number(document.getElementById('exportDramaEpInput')?.value || 0);
               const fallbackEp = tkt ? (Number(tkt.startEp || 1) + Number(tkt.doneEps || 0)) : 1;
               const seriesTitle = seriesInput || (tkt ? tkt.title : '') || document.getElementById('dramaTitleInput').value.trim() || 'ATS Drama';
-              const episodeNumber = epInput > 0 ? epInput : fallbackEp;
+              const desiredEp = epInput > 0 ? epInput : fallbackEp;
+              statusEl.textContent = 'Checking latest episode on ATS Drama...';
+              const syncRes = await resolveNextSafeDramaEpisode(seriesTitle, desiredEp);
+              const episodeNumber = syncRes.episodeNumber;
+              if (syncRes.autoAdvanced) {
+                const expEpEl = document.getElementById('exportDramaEpInput');
+                if (expEpEl) expEpEl.value = String(episodeNumber);
+              }
 
               const sizeMb = (blob.size / (1024 * 1024)).toFixed(1);
               if (blob.size > 99.5 * 1024 * 1024) {
@@ -4511,7 +4644,13 @@
               progBar.style.width = '100%';
               statusEl.textContent = `Sent "${seriesTitle} — Ep ${episodeNumber}" to ATS Drama (Pending Owner Approval)!`;
               logEpisodeCompletion('ATS Drama (Pending)');
-              showToast(`✅ "${seriesTitle} Ep ${episodeNumber}" ကို ATS Drama (Owner Approval) ဆီ ပို့ပြီးပါပြီ (+1)!`);
+              const nextQueuedEp = episodeNumber + 1;
+              const expEpElAfter = document.getElementById('exportDramaEpInput');
+              if (expEpElAfter) expEpElAfter.value = String(nextQueuedEp);
+              const titleElAfter = document.getElementById('dramaTitleInput');
+              if (titleElAfter && seriesTitle) titleElAfter.value = `${seriesTitle} — Ep ${nextQueuedEp}`;
+              const syncNote = syncRes.autoAdvanced ? ` (Auto-skipped to Ep ${episodeNumber})` : '';
+              showToast(`✅ "${seriesTitle} Ep ${episodeNumber}"${syncNote} ကို ATS Drama ဆီ ပို့ပြီးပါပြီ (+1)!`);
             } catch (err) {
               console.error(err);
               resetExportUI(`ATS Drama upload failed: ${err.message}`, true);
