@@ -683,7 +683,7 @@
                   Owner Payroll &amp; Bonus Manager (လစာနှင့် Bonus ပေးချေမှု)
                 </h3>
                 <p class="text-xs sm:text-sm text-emerald-200/85 mt-1 leading-relaxed">
-                  Probation (အစမ်းခန့်): <strong class="text-amber-300">15,000 MMK</strong> • Permanent (အမြဲတမ်း): <strong class="text-emerald-300">30,000 MMK</strong> • လကုန် Auto စာရင်းအပေါ် မူတည်၍ Bonus တွက်ချက်ထည့်သွင်းပြီး လစာပေးပြီးကြောင်း Notification ပို့နိုင်ပါသည်။
+                  ဝန်ထမ်းတစ်ဦးချင်းစီ၏ <strong class="text-cyan-300">ရက် ၃၀ ပြည့် စက်ဝန်း (30-Day Cycle)</strong> ဖြင့် <strong class="text-white">Daily Limit × 30</strong> ပစ်မှတ်ကို Auto တွက်ချက်ပေးပါသည်။ မပြည့်လျှင် <strong class="text-rose-300">တစ်ပုဒ်နှုန်းဖြင့် Auto ဖြတ်</strong>၊ ပိုလျှင် <strong class="text-amber-300">Bonus Auto ပေါင်း</strong> ပေးပြီး လစာဖြတ်/Bonus ကို Owner က လိုသလို ပြင်နိုင်ပါသည်။ (Probation: 15,000 • Permanent: 30,000 MMK)
                 </p>
               </div>
               <button type="button" id="sendAllPayrollBtn" class="px-4 py-2.5 rounded-xl bg-gradient-to-r from-amber-400 to-amber-600 hover:from-amber-300 hover:to-amber-500 text-emerald-950 font-extrabold text-xs sm:text-sm shadow-lg transition flex items-center gap-2">
@@ -916,19 +916,19 @@
               </button>
             </div>
           </div>
-          <div class="overflow-x-auto">
-            <table class="w-full text-left border-collapse text-sm sm:text-base leading-relaxed min-w-[740px]">
+          <div class="overflow-x-auto rounded-xl border border-emerald-500/20">
+            <table class="w-full text-left border-collapse text-[11px] sm:text-xs leading-tight min-w-[520px]">
               <thead>
-                <tr class="border-b border-emerald-500/25 text-emerald-300/90 text-xs sm:text-sm uppercase tracking-wide bg-emerald-950/40">
-                  <th class="py-3.5 px-4">Date &amp; Time</th>
-                  <th class="py-3.5 px-4">Translator</th>
-                  <th class="py-3.5 px-4">Ticket / Drama</th>
-                  <th class="py-3.5 px-4">Episode / File</th>
-                  <th class="py-3.5 px-4">Saved To</th>
-                  <th id="workHistoryActionTh" class="hidden py-3.5 px-4 text-right">Action</th>
+                <tr class="border-b border-emerald-500/25 text-emerald-300/90 text-[10px] sm:text-[11px] font-bold uppercase tracking-wide bg-emerald-950/50">
+                  <th class="py-1.5 px-2">Date</th>
+                  <th class="py-1.5 px-2">Translator</th>
+                  <th class="py-1.5 px-2">Drama</th>
+                  <th class="py-1.5 px-2">Episode</th>
+                  <th class="py-1.5 px-2">Saved</th>
+                  <th id="workHistoryActionTh" class="hidden py-1.5 px-2 text-right">Act</th>
                 </tr>
               </thead>
-              <tbody id="workHistoryBody" class="divide-y divide-emerald-500/15"></tbody>
+              <tbody id="workHistoryBody" class="divide-y divide-emerald-500/10"></tbody>
             </table>
           </div>
         </div>
@@ -3826,12 +3826,12 @@
           const tr = document.createElement('tr');
           tr.className = 'hover:bg-emerald-900/20 transition-colors';
           tr.innerHTML = `
-            <td class="py-3.5 px-4 font-mono text-emerald-300 text-sm">${escapeHtml(h.timestamp)}</td>
-            <td class="py-3.5 px-4 text-white font-semibold text-sm sm:text-base">${escapeHtml(h.translator)}</td>
-            <td class="py-3.5 px-4 text-emerald-200 text-sm sm:text-base font-medium">${escapeHtml(h.ticketTitle)}</td>
-            <td class="py-3.5 px-4 text-white text-sm sm:text-base">${escapeHtml(h.episodeName)}</td>
-            <td class="py-3.5 px-4"><span class="px-2.5 py-1 rounded-lg bg-emerald-500/20 text-emerald-300 font-semibold text-xs sm:text-sm">${escapeHtml(h.savedTo)}</span></td>
-            ${isOwner ? `<td class="py-3.5 px-4 text-right"><button type="button" data-del-hist="${h.id}" title="Delete history" class="inline-flex items-center justify-center p-2 rounded-lg bg-rose-950/50 hover:bg-rose-900/70 border border-rose-500/30 text-rose-300 transition"><i data-lucide="trash-2" class="w-4 h-4"></i></button></td>` : ''}
+            <td class="py-1 px-2 font-mono text-emerald-300/90 text-[10.5px] whitespace-nowrap">${escapeHtml(h.timestamp)}</td>
+            <td class="py-1 px-2 text-white font-medium text-[11px] whitespace-nowrap">${escapeHtml(h.translator)}</td>
+            <td class="py-1 px-2 text-emerald-200 text-[11px] whitespace-nowrap max-w-[140px] truncate" title="${escapeHtml(h.ticketTitle)}">${escapeHtml(h.ticketTitle)}</td>
+            <td class="py-1 px-2 text-white text-[11px] whitespace-nowrap max-w-[115px] truncate" title="${escapeHtml(h.episodeName)}">${escapeHtml(h.episodeName)}</td>
+            <td class="py-1 px-2 whitespace-nowrap"><span class="inline-block px-1.5 py-0.5 rounded bg-emerald-500/20 text-emerald-300 font-semibold text-[10px]">${escapeHtml(h.savedTo)}</span></td>
+            ${isOwner ? `<td class="py-1 px-2 text-right whitespace-nowrap"><button type="button" data-del-hist="${h.id}" title="Delete history" class="inline-flex items-center justify-center p-1 rounded bg-rose-950/50 hover:bg-rose-900/70 border border-rose-500/30 text-rose-300 transition"><i data-lucide="trash-2" class="w-3 h-3"></i></button></td>` : ''}
           `;
           tbody.appendChild(tr);
         });
@@ -6666,10 +6666,61 @@
         return { activeDays: attList.length, totalVideos, totalTarget, bonusVideos };
       }
 
+      function addDaysISO(isoDate, days) {
+        const parts = String(isoDate || getTodayISO()).split('-').map(Number);
+        const dt = new Date(Date.UTC(parts[0] || 2026, (parts[1] || 1) - 1, parts[2] || 1));
+        dt.setUTCDate(dt.getUTCDate() + days);
+        const y = dt.getUTCFullYear();
+        const m = String(dt.getUTCMonth() + 1).padStart(2, '0');
+        const d = String(dt.getUTCDate()).padStart(2, '0');
+        return `${y}-${m}-${d}`;
+      }
+
+      function diffDaysISO(startISO, endISO) {
+        const a = String(startISO || getTodayISO()).split('-').map(Number);
+        const b = String(endISO || getTodayISO()).split('-').map(Number);
+        const da = Date.UTC(a[0] || 2026, (a[1] || 1) - 1, a[2] || 1);
+        const db = Date.UTC(b[0] || 2026, (b[1] || 1) - 1, b[2] || 1);
+        return Math.round((db - da) / 86400000);
+      }
+
+      function getCycleStatsForAccount(adm) {
+        const startDate = (adm.payrollStartDate || adm.joinDate || getTodayISO()).slice(0, 10);
+        const endDate = addDaysISO(startDate, 29); // Inclusive 30 days
+        const paydayDate = addDaysISO(startDate, 30);
+        const today = getTodayISO();
+        const dayElapsed = Math.max(0, Math.min(30, diffDaysISO(startDate, today) + 1));
+        const daysLeft = Math.max(0, diffDaysISO(today, endDate));
+        const dailyLimit = Math.max(1, Number(adm.dailyLimit || 7));
+        const target30 = dailyLimit * 30;
+
+        const attList = attendanceRecords.filter((r) => r.username === adm.username && r.date >= startDate && r.date <= endDate);
+        const totalVideos = attList.reduce((acc, r) => acc + Number(r.videosDone || 0), 0);
+        const shortfall = Math.max(0, target30 - totalVideos);
+        const extraVideos = Math.max(0, totalVideos - target30);
+        const cycleKey = `${startDate}_${endDate}`;
+        const isDue = today >= paydayDate || daysLeft <= 3;
+
+        return {
+          startDate,
+          endDate,
+          paydayDate,
+          dayElapsed,
+          daysLeft,
+          dailyLimit,
+          target30,
+          activeDays: attList.length,
+          totalVideos,
+          shortfall,
+          extraVideos,
+          cycleKey,
+          isDue
+        };
+      }
+
       function renderPayrollSection() {
         if (!currentUser) return;
         const isOwner = Boolean(currentUser.isOwner);
-        const selectedYM = document.getElementById('monthlySummarySelect')?.value || getTodayISO().slice(0, 7);
 
         // A. Staff Top Notification Banner
         const notifBanner = document.getElementById('staffSalaryNotificationBanner');
@@ -6681,14 +6732,18 @@
             if (unread) {
               notifBanner.classList.remove('hidden');
               document.getElementById('salNotifTitle').textContent = `${unread.month} လစာပေးချေပြီးပါပြီ!`;
+              const dedVal = Number(unread.deductionAmount || 0);
               document.getElementById('salNotifBody').innerHTML = `
                 <div class="rounded-xl bg-black/25 border border-emerald-400/25 p-3">
                   <div class="text-xs text-emerald-300/80">အခြေခံလစာ (${escapeHtml(unread.statusLabel)})</div>
                   <div class="text-base sm:text-lg font-extrabold text-white mt-0.5">${Number(unread.baseSalary || 0).toLocaleString()} MMK</div>
                 </div>
-                <div class="rounded-xl bg-black/25 border border-amber-400/30 p-3">
-                  <div class="text-xs text-amber-300/90">Bonus အပိုဆောင်း</div>
-                  <div class="text-base sm:text-lg font-extrabold text-amber-300 mt-0.5">+${Number(unread.bonusAmount || 0).toLocaleString()} MMK</div>
+                <div class="rounded-xl bg-black/25 border ${dedVal > 0 ? 'border-rose-400/35' : 'border-amber-400/30'} p-3">
+                  <div class="text-xs ${dedVal > 0 ? 'text-rose-300' : 'text-amber-300/90'}">ဖြတ်တောက် / Bonus</div>
+                  <div class="text-sm sm:text-base font-extrabold mt-0.5">
+                    ${dedVal > 0 ? `<span class="text-rose-300">-${dedVal.toLocaleString()}</span> ` : ''}
+                    <span class="text-amber-300">+${Number(unread.bonusAmount || 0).toLocaleString()}</span> MMK
+                  </div>
                 </div>
                 <div class="rounded-xl bg-emerald-500/20 border border-emerald-400/45 p-3">
                   <div class="text-xs text-emerald-200 font-semibold">စုစုပေါင်း ရရှိငွေ (Total)</div>
@@ -6696,8 +6751,8 @@
                 </div>
               `;
               const noteText = unread.note
-                ? `Owner မှတ်ချက်: ${unread.note} • (${unread.totalVideos || 0} videos / +${unread.bonusVideos || 0} Bonus videos • Paid: ${unread.paidAt})`
-                : `Auto Summary: ${unread.totalVideos || 0} videos ပြီးစီး (+${unread.bonusVideos || 0} Bonus videos) • Paid at ${unread.paidAt}`;
+                ? `Owner မှတ်ချက်: ${unread.note} • (${unread.totalVideos || 0}/${unread.target30 || 0} videos • Paid: ${unread.paidAt})`
+                : `Auto 30-Day Summary: ${unread.totalVideos || 0}/${unread.target30 || 0} videos ပြီးစီး • Paid at ${unread.paidAt}`;
               document.getElementById('salNotifNote').textContent = noteText;
               notifBanner.dataset.payrollId = unread.id;
             } else {
@@ -6706,7 +6761,7 @@
           }
         }
 
-        // B. Owner Payroll & Bonus Manager
+        // B. Owner 30-Day Rolling Payroll & Auto Deduction/Bonus Manager
         const ownerPanel = document.getElementById('ownerPayrollPanel');
         const ownerList = document.getElementById('ownerPayrollList');
         if (ownerPanel && ownerList) {
@@ -6722,50 +6777,89 @@
               staffAccounts.forEach((adm) => {
                 const info = computeTenureInfo(adm.joinDate, adm.employmentStatus);
                 const defaultBase = info.isPermanent ? 30000 : 15000;
-                const stats = getMonthStatsForAccount(adm, selectedYM);
-                const existing = payrollRecords.find((p) => p.username.toLowerCase() === adm.username.toLowerCase() && p.month === selectedYM);
+                const cycle = getCycleStatsForAccount(adm);
+                const existing = payrollRecords.find((p) => p.username.toLowerCase() === adm.username.toLowerCase() && (p.cycleKey === cycle.cycleKey || p.month === `${cycle.startDate} ~ ${cycle.endDate}`));
                 const baseVal = existing ? Number(existing.baseSalary) : defaultBase;
-                const bonusVal = existing ? Number(existing.bonusAmount) : 0;
-                const noteVal = existing ? (existing.note || '') : (stats.bonusVideos > 0 ? `Overtime +${stats.bonusVideos} videos Bonus` : '');
-                const totalVal = baseVal + bonusVal;
+                const perVideoRate = cycle.target30 > 0 ? Math.round(baseVal / cycle.target30) : 0;
+                const autoDed = cycle.shortfall * perVideoRate;
+                const autoBonus = cycle.extraVideos * perVideoRate;
+                const dedVal = existing ? Number(existing.deductionAmount || 0) : autoDed;
+                const bonusVal = existing ? Number(existing.bonusAmount || 0) : autoBonus;
+                const defaultNote = cycle.shortfall > 0
+                  ? `30d Target မပြည့် (လို ${cycle.shortfall} ပုဒ် • အစားပြန်လုပ်/ဖြတ်)`
+                  : (cycle.extraVideos > 0 ? `30d Target ကျော် (+${cycle.extraVideos} ပုဒ် Bonus)` : '30d Target ပြည့် ✓');
+                const noteVal = existing ? (existing.note || '') : defaultNote;
+                const totalVal = Math.max(0, baseVal - dedVal + bonusVal);
 
                 const card = document.createElement('div');
-                card.className = 'rounded-2xl bg-[#031913]/85 border border-emerald-500/25 p-4 space-y-3';
+                card.className = `rounded-2xl bg-[#031913]/85 border ${cycle.isDue && !existing ? 'border-amber-400/60' : 'border-emerald-500/25'} p-3.5 sm:p-4 space-y-2.5`;
                 card.innerHTML = `
                   <div class="flex flex-wrap items-center justify-between gap-2">
-                    <div class="flex flex-wrap items-center gap-2">
-                      <span class="text-base font-bold text-white">${escapeHtml(adm.displayName)}</span>
-                      <span class="px-2.5 py-0.5 rounded-full text-xs font-bold ${info.isPermanent ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-400/35' : 'bg-amber-500/20 text-amber-300 border border-amber-400/35'}">
-                        ${info.isPermanent ? 'Permanent (30,000)' : 'Probation (15,000)'}
+                    <div class="flex flex-wrap items-center gap-1.5">
+                      <span class="text-sm sm:text-base font-bold text-white">${escapeHtml(adm.displayName)}</span>
+                      <span class="px-2 py-0.5 rounded-full text-[10.5px] font-bold ${info.isPermanent ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-400/35' : 'bg-amber-500/20 text-amber-300 border border-amber-400/35'}">
+                        ${info.isPermanent ? 'Permanent (30k)' : 'Probation (15k)'}
                       </span>
-                      <span class="text-xs text-cyan-300 font-semibold">${stats.totalVideos} videos • +${stats.bonusVideos} Bonus videos</span>
+                      <span class="px-2 py-0.5 rounded-full text-[10.5px] font-bold bg-cyan-500/15 text-cyan-200 border border-cyan-400/30">
+                        Day ${cycle.dayElapsed}/30 • Payday ${escapeHtml(cycle.paydayDate)}
+                      </span>
+                      ${cycle.isDue && !existing ? '<span class="px-2 py-0.5 rounded-full text-[10.5px] font-bold bg-amber-400/25 text-amber-200 border border-amber-400/50">⏰ လစာပေးရန်နီးပြီ/ပြည့်ပြီ</span>' : ''}
                     </div>
                     <div>
                       ${existing
-                        ? `<span class="px-2.5 py-1 rounded-full text-xs font-bold bg-emerald-500/25 text-emerald-200 border border-emerald-400/40">✓ Paid (${escapeHtml(existing.paidAt)})</span>`
-                        : `<span class="px-2.5 py-1 rounded-full text-xs font-bold bg-slate-700/60 text-slate-300">Unpaid (${escapeHtml(selectedYM)})</span>`}
+                        ? `<span class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-emerald-500/25 text-emerald-200 border border-emerald-400/40">✓ Paid (${escapeHtml(existing.paidAt)})</span>`
+                        : `<span class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-slate-700/60 text-slate-300">Unpaid</span>`}
                     </div>
                   </div>
-                  <div class="grid grid-cols-1 sm:grid-cols-12 gap-3 items-end">
-                    <div class="sm:col-span-2">
-                      <label class="block text-[11px] font-semibold text-emerald-300 mb-1">Base Salary (MMK)</label>
-                      <input type="number" min="0" step="500" data-pay-base="${escapeHtml(adm.username)}" value="${baseVal}" class="w-full px-3 py-2 rounded-xl bg-[#02120e] border border-emerald-500/30 text-sm font-bold text-white" />
+
+                  <div class="flex flex-wrap items-center gap-2 text-[11px] bg-[#02120e]/80 rounded-xl px-2.5 py-2 border border-emerald-500/15">
+                    <span class="text-emerald-300/90">Cycle: <strong class="font-mono text-white">${escapeHtml(cycle.startDate)} → ${escapeHtml(cycle.endDate)}</strong> (30d)</span>
+                    <span class="text-cyan-300 font-semibold">ပြီးစီး: ${cycle.totalVideos} / ${cycle.target30} ပုဒ် (${cycle.dailyLimit}/day)</span>
+                    <span class="text-emerald-300/80">1 ပုဒ်နှုန်း: ~${perVideoRate.toLocaleString()} MMK</span>
+                    ${cycle.shortfall > 0
+                      ? `<span class="px-2 py-0.5 rounded-full bg-rose-500/20 text-rose-200 border border-rose-400/35 font-bold">လို ${cycle.shortfall} ပုဒ် (-${autoDed.toLocaleString()} MMK)</span>`
+                      : (cycle.extraVideos > 0
+                        ? `<span class="px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-200 border border-amber-400/35 font-bold">ပို +${cycle.extraVideos} ပုဒ် (+${autoBonus.toLocaleString()} MMK)</span>`
+                        : '<span class="px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 font-bold">Target ပြည့် ✓</span>')}
+                  </div>
+
+                  <div class="grid grid-cols-2 sm:grid-cols-12 gap-2.5 items-end">
+                    <div class="col-span-1 sm:col-span-2">
+                      <label class="block text-[10.5px] font-semibold text-cyan-300 mb-1">Start Date (30d)</label>
+                      <input type="date" data-pay-start="${escapeHtml(adm.username)}" value="${escapeHtml(cycle.startDate)}" class="w-full px-2 py-1.5 rounded-xl bg-[#02120e] border border-cyan-500/35 text-xs font-mono text-white" />
                     </div>
-                    <div class="sm:col-span-2">
-                      <label class="block text-[11px] font-semibold text-amber-300 mb-1">Bonus (MMK)</label>
-                      <input type="number" min="0" step="500" data-pay-bonus="${escapeHtml(adm.username)}" value="${bonusVal}" class="w-full px-3 py-2 rounded-xl bg-[#02120e] border border-amber-400/40 text-sm font-bold text-amber-300" />
+                    <div class="col-span-1 sm:col-span-1">
+                      <label class="block text-[10.5px] font-semibold text-emerald-300 mb-1">Ep/Day</label>
+                      <input type="number" min="1" max="50" data-pay-limit="${escapeHtml(adm.username)}" value="${cycle.dailyLimit}" class="w-full px-2 py-1.5 rounded-xl bg-[#02120e] border border-emerald-500/30 text-xs font-bold text-white text-center" />
                     </div>
-                    <div class="sm:col-span-3">
-                      <label class="block text-[11px] font-semibold text-emerald-300 mb-1">မှတ်ချက် (Owner Note)</label>
-                      <input type="text" data-pay-note="${escapeHtml(adm.username)}" value="${escapeHtml(noteVal)}" placeholder="ဥပမာ - Target ပြည့် Bonus" class="w-full px-3 py-2 rounded-xl bg-[#02120e] border border-emerald-500/30 text-sm text-white" />
+                    <div class="col-span-1 sm:col-span-2">
+                      <label class="block text-[10.5px] font-semibold text-emerald-300 mb-1">Base (MMK)</label>
+                      <input type="number" min="0" step="500" data-pay-base="${escapeHtml(adm.username)}" value="${baseVal}" class="w-full px-2.5 py-1.5 rounded-xl bg-[#02120e] border border-emerald-500/30 text-xs font-bold text-white" />
                     </div>
-                    <div class="sm:col-span-2 text-center sm:text-left">
-                      <div class="text-[11px] text-emerald-300/80">Total Salary</div>
-                      <div data-pay-total="${escapeHtml(adm.username)}" class="text-base font-extrabold text-emerald-300">${totalVal.toLocaleString()} MMK</div>
+                    <div class="col-span-1 sm:col-span-2">
+                      <label class="block text-[10.5px] font-semibold text-rose-300 mb-1">လစာဖြတ် (Deduct)</label>
+                      <input type="number" min="0" step="100" data-pay-deduct="${escapeHtml(adm.username)}" value="${dedVal}" class="w-full px-2.5 py-1.5 rounded-xl bg-[#02120e] border border-rose-400/40 text-xs font-bold text-rose-300" />
                     </div>
-                    <div class="sm:col-span-3">
-                      <button type="button" data-pay-send="${escapeHtml(adm.username)}" class="w-full py-2.5 px-3 rounded-xl ${existing ? 'bg-emerald-600/80 hover:bg-emerald-500 text-white' : 'bg-amber-400 hover:bg-amber-300 text-emerald-950'} font-extrabold text-xs sm:text-sm transition">
+                    <div class="col-span-1 sm:col-span-2">
+                      <label class="block text-[10.5px] font-semibold text-amber-300 mb-1">Bonus (MMK)</label>
+                      <input type="number" min="0" step="100" data-pay-bonus="${escapeHtml(adm.username)}" value="${bonusVal}" class="w-full px-2.5 py-1.5 rounded-xl bg-[#02120e] border border-amber-400/40 text-xs font-bold text-amber-300" />
+                    </div>
+                    <div class="col-span-1 sm:col-span-3 flex flex-col justify-end">
+                      <div class="text-[10.5px] text-emerald-300/80">Total Pay</div>
+                      <div data-pay-total="${escapeHtml(adm.username)}" class="text-sm sm:text-base font-extrabold text-emerald-300">${totalVal.toLocaleString()} MMK</div>
+                    </div>
+                  </div>
+
+                  <div class="grid grid-cols-1 sm:grid-cols-12 gap-2 items-center">
+                    <div class="sm:col-span-8">
+                      <input type="text" data-pay-note="${escapeHtml(adm.username)}" value="${escapeHtml(noteVal)}" placeholder="မှတ်ချက် (ဥပမာ - ၁၂ ရက်နေ့စက်ဝန်း၊ အစားပြန်လုပ်)" class="w-full px-2.5 py-1.5 rounded-xl bg-[#02120e] border border-emerald-500/25 text-xs text-white" />
+                    </div>
+                    <div class="sm:col-span-4 flex gap-1.5">
+                      <button type="button" data-pay-send="${escapeHtml(adm.username)}" class="flex-1 py-2 px-2.5 rounded-xl ${existing ? 'bg-emerald-600/80 hover:bg-emerald-500 text-white' : 'bg-amber-400 hover:bg-amber-300 text-emerald-950'} font-extrabold text-[11px] sm:text-xs transition">
                         ${existing ? 'Update & Re-Send' : 'လစာပေးပြီးကြောင်း ပို့မည်'}
+                      </button>
+                      <button type="button" data-pay-nextcycle="${escapeHtml(adm.username)}" title="Start next 30-day cycle" class="px-2.5 py-2 rounded-xl bg-cyan-950/70 hover:bg-cyan-900/80 border border-cyan-500/35 text-cyan-200 font-bold text-[11px] whitespace-nowrap transition">
+                        +30d
                       </button>
                     </div>
                   </div>
@@ -6789,13 +6883,13 @@
               staffHistList.innerHTML = '<p class="text-sm text-emerald-300/70">လစာပေးချေမှု မှတ်တမ်း မရှိသေးပါ။</p>';
             } else {
               staffHistList.innerHTML = mySlips.map((p) => `
-                <div class="rounded-xl bg-[#031913]/80 border border-emerald-500/25 p-4 flex flex-wrap items-center justify-between gap-3">
+                <div class="rounded-xl bg-[#031913]/80 border border-emerald-500/25 p-3.5 flex flex-wrap items-center justify-between gap-3">
                   <div>
-                    <div class="text-sm sm:text-base font-bold text-white">${escapeHtml(p.month)} • ${escapeHtml(p.statusLabel)}</div>
-                    <div class="text-xs text-emerald-300/80 mt-0.5">Base: ${Number(p.baseSalary).toLocaleString()} MMK + Bonus: ${Number(p.bonusAmount).toLocaleString()} MMK ${p.note ? `• ${escapeHtml(p.note)}` : ''}</div>
-                    <div class="text-[11px] text-emerald-400/70 mt-0.5">Paid: ${escapeHtml(p.paidAt)}</div>
+                    <div class="text-xs sm:text-sm font-bold text-white">${escapeHtml(p.month)} • ${escapeHtml(p.statusLabel)}</div>
+                    <div class="text-[11px] text-emerald-300/80 mt-0.5">Base: ${Number(p.baseSalary).toLocaleString()} ${Number(p.deductionAmount || 0) > 0 ? `- ဖြတ်: ${Number(p.deductionAmount).toLocaleString()} ` : ''}+ Bonus: ${Number(p.bonusAmount).toLocaleString()} MMK ${p.note ? `• ${escapeHtml(p.note)}` : ''}</div>
+                    <div class="text-[10.5px] text-emerald-400/70 mt-0.5">Done: ${Number(p.totalVideos || 0)}/${Number(p.target30 || 0)} • Paid: ${escapeHtml(p.paidAt)}</div>
                   </div>
-                  <div class="px-3.5 py-2 rounded-xl bg-emerald-500/20 border border-emerald-400/40 text-base font-extrabold text-emerald-200">
+                  <div class="px-3 py-1.5 rounded-xl bg-emerald-500/20 border border-emerald-400/40 text-sm sm:text-base font-extrabold text-emerald-200">
                     ${Number(p.totalSalary).toLocaleString()} MMK
                   </div>
                 </div>
@@ -6819,45 +6913,77 @@
       });
 
       document.getElementById('ownerPayrollList')?.addEventListener('input', (e) => {
-        const inp = e.target.closest('[data-pay-base], [data-pay-bonus]');
-        if (!inp) return;
-        const uname = inp.dataset.payBase || inp.dataset.payBonus;
-        const baseEl = document.querySelector(`[data-pay-base="${CSS.escape(uname)}"]`);
-        const bonusEl = document.querySelector(`[data-pay-bonus="${CSS.escape(uname)}"]`);
-        const totalEl = document.querySelector(`[data-pay-total="${CSS.escape(uname)}"]`);
-        if (baseEl && bonusEl && totalEl) {
-          const total = Math.max(0, Number(baseEl.value || 0)) + Math.max(0, Number(bonusEl.value || 0));
-          totalEl.textContent = `${total.toLocaleString()} MMK`;
+        const baseOrDedOrBonus = e.target.closest('[data-pay-base], [data-pay-deduct], [data-pay-bonus]');
+        if (baseOrDedOrBonus) {
+          const uname = baseOrDedOrBonus.dataset.payBase || baseOrDedOrBonus.dataset.payDeduct || baseOrDedOrBonus.dataset.payBonus;
+          const baseEl = document.querySelector(`[data-pay-base="${CSS.escape(uname)}"]`);
+          const dedEl = document.querySelector(`[data-pay-deduct="${CSS.escape(uname)}"]`);
+          const bonusEl = document.querySelector(`[data-pay-bonus="${CSS.escape(uname)}"]`);
+          const totalEl = document.querySelector(`[data-pay-total="${CSS.escape(uname)}"]`);
+          if (baseEl && dedEl && bonusEl && totalEl) {
+            const total = Math.max(0, Number(baseEl.value || 0) - Math.max(0, Number(dedEl.value || 0)) + Math.max(0, Number(bonusEl.value || 0)));
+            totalEl.textContent = `${total.toLocaleString()} MMK`;
+          }
+        }
+      });
+
+      document.getElementById('ownerPayrollList')?.addEventListener('change', (e) => {
+        const startInp = e.target.closest('[data-pay-start]');
+        if (startInp) {
+          const adm = adminAccounts.find((a) => a.username === startInp.dataset.payStart);
+          if (adm && startInp.value) {
+            adm.payrollStartDate = startInp.value;
+            saveStorage(STORAGE_ACCOUNTS_KEY, adminAccounts);
+            renderPayrollSection();
+            showToast(`${adm.displayName} ၏ 30-day cycle စတင်ရက်ကို ${startInp.value} သို့ ပြောင်းပြီးပါပြီ။`);
+          }
+          return;
+        }
+        const limitInp = e.target.closest('[data-pay-limit]');
+        if (limitInp) {
+          const adm = adminAccounts.find((a) => a.username === limitInp.dataset.payLimit);
+          if (adm) {
+            adm.dailyLimit = Math.max(1, Math.min(50, Math.floor(Number(limitInp.value) || 7)));
+            saveStorage(STORAGE_ACCOUNTS_KEY, adminAccounts);
+            renderPayrollSection();
+            showToast(`${adm.displayName} ၏ တစ်ရက်ပစ်မှတ်ကို ${adm.dailyLimit} ပုဒ် (${adm.dailyLimit * 30}/30d) သတ်မှတ်ပြီးပါပြီ။`);
+          }
         }
       });
 
       function sendPayrollForUser(uname) {
-        const selectedYM = document.getElementById('monthlySummarySelect')?.value || getTodayISO().slice(0, 7);
         const adm = adminAccounts.find((a) => a.username === uname);
         if (!adm) return false;
+        const cycle = getCycleStatsForAccount(adm);
         const baseEl = document.querySelector(`[data-pay-base="${CSS.escape(uname)}"]`);
+        const dedEl = document.querySelector(`[data-pay-deduct="${CSS.escape(uname)}"]`);
         const bonusEl = document.querySelector(`[data-pay-bonus="${CSS.escape(uname)}"]`);
         const noteEl = document.querySelector(`[data-pay-note="${CSS.escape(uname)}"]`);
         const baseSalary = Math.max(0, Number(baseEl?.value || 0));
+        const deductionAmount = Math.max(0, Number(dedEl?.value || 0));
         const bonusAmount = Math.max(0, Number(bonusEl?.value || 0));
+        const totalSalary = Math.max(0, baseSalary - deductionAmount + bonusAmount);
         const note = (noteEl?.value || '').trim();
         const info = computeTenureInfo(adm.joinDate, adm.employmentStatus);
-        const stats = getMonthStatsForAccount(adm, selectedYM);
         const nowParts = getMyanmarNowParts();
         const paidAt = `${nowParts.isoDate} ${nowParts.hhmm} MMT`;
+        const cycleLabel = `${cycle.startDate} ~ ${cycle.endDate}`;
 
-        const existingIdx = payrollRecords.findIndex((p) => p.username.toLowerCase() === uname.toLowerCase() && p.month === selectedYM);
+        const existingIdx = payrollRecords.findIndex((p) => p.username.toLowerCase() === uname.toLowerCase() && (p.cycleKey === cycle.cycleKey || p.month === cycleLabel));
         const payload = {
           id: existingIdx >= 0 ? payrollRecords[existingIdx].id : ('pay-' + Date.now() + '-' + uname),
-          month: selectedYM,
+          cycleKey: cycle.cycleKey,
+          month: cycleLabel,
           username: adm.username,
           displayName: adm.displayName,
           statusLabel: info.shortStatus,
           baseSalary,
+          deductionAmount,
           bonusAmount,
-          totalSalary: baseSalary + bonusAmount,
-          bonusVideos: stats.bonusVideos,
-          totalVideos: stats.totalVideos,
+          totalSalary,
+          bonusVideos: cycle.extraVideos,
+          totalVideos: cycle.totalVideos,
+          target30: cycle.target30,
           note,
           paidAt,
           acknowledged: false
@@ -6871,31 +6997,44 @@
       }
 
       document.getElementById('ownerPayrollList')?.addEventListener('click', (e) => {
+        const nextBtn = e.target.closest('[data-pay-nextcycle]');
+        if (nextBtn && currentUser?.isOwner) {
+          const adm = adminAccounts.find((a) => a.username === nextBtn.dataset.payNextcycle);
+          if (adm) {
+            const cur = getCycleStatsForAccount(adm);
+            adm.payrollStartDate = cur.paydayDate;
+            saveStorage(STORAGE_ACCOUNTS_KEY, adminAccounts);
+            renderPayrollSection();
+            showToast(`${adm.displayName} အတွက် စက်ဝန်းအသစ် (${adm.payrollStartDate} မှ ရက် ၃၀) စတင်ပြီးပါပြီ။`);
+          }
+          return;
+        }
         const btn = e.target.closest('[data-pay-send]');
         if (!btn || !currentUser?.isOwner) return;
         const uname = btn.dataset.paySend;
         if (sendPayrollForUser(uname)) {
           saveStorage(STORAGE_PAYROLL_KEY, payrollRecords);
           renderPayrollSection();
-          showToast(`${uname} ထံသို့ လစာနှင့် Bonus Notification ပေးပို့ပြီးပါပြီ!`);
+          showToast(`${uname} ထံသို့ 30-day လစာ Notification ပေးပို့ပြီးပါပြီ!`);
         }
       });
 
       document.getElementById('sendAllPayrollBtn')?.addEventListener('click', () => {
         if (!currentUser?.isOwner) return;
-        const selectedYM = document.getElementById('monthlySummarySelect')?.value || getTodayISO().slice(0, 7);
         let count = 0;
         adminAccounts.filter((a) => !a.isOwner).forEach((adm) => {
-          const already = payrollRecords.some((p) => p.username.toLowerCase() === adm.username.toLowerCase() && p.month === selectedYM);
+          const cycle = getCycleStatsForAccount(adm);
+          const cycleLabel = `${cycle.startDate} ~ ${cycle.endDate}`;
+          const already = payrollRecords.some((p) => p.username.toLowerCase() === adm.username.toLowerCase() && (p.cycleKey === cycle.cycleKey || p.month === cycleLabel));
           if (!already && sendPayrollForUser(adm.username)) count++;
         });
         if (count === 0) {
-          showToast(`${selectedYM} အတွက် ဝန်ထမ်းအားလုံး လစာပေးပြီးသား ဖြစ်ပါသည်။`);
+          showToast('လက်ရှိ 30-day စက်ဝန်းအတွက် ဝန်ထမ်းအားလုံး လစာပေးပြီးသား ဖြစ်ပါသည်။');
           return;
         }
         saveStorage(STORAGE_PAYROLL_KEY, payrollRecords);
         renderPayrollSection();
-        showToast(`ဝန်ထမ်း ${count} ဦးထံ လစာ Notification အားလုံး ပေးပို့ပြီးပါပြီ!`);
+        showToast(`ဝန်ထမ်း ${count} ဦးထံ 30-day လစာ Notification အားလုံး ပေးပို့ပြီးပါပြီ!`);
       });
 
       // Load Owner Card from Firestore on startup if signed in
